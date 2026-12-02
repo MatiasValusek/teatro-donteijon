@@ -22,6 +22,9 @@ type NewsDetailPageProps = {
   }>;
 };
 
+// Refresca la cartelera cada 5 minutos para que las fechas pasadas dejen de aparecer.
+export const revalidate = 300;
+
 export async function generateStaticParams() {
   const slugs = await getPublishedNewsSlugs();
 

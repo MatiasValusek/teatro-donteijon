@@ -1,0 +1,13 @@
+<svg width="800" height="1000" viewBox="0 0 800 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="1000" fill="#C3262D"/>
+  <circle cx="640" cy="150" r="230" fill="#E2A62B"/>
+  <circle cx="120" cy="880" r="200" fill="#8F1D24"/>
+  <!-- dos globos de dialogo que no se encuentran -->
+  <path d="M150 300h250a40 40 0 0 1 40 40v120a40 40 0 0 1-40 40H240l-60 55 10-55h-40a40 40 0 0 1-40-40V340a40 40 0 0 1 40-40z" fill="#FBF6EF"/>
+  <path d="M400 470h250a40 40 0 0 1 40 40v120a40 40 0 0 1-40 40h-40l10 55-60-55H400a40 40 0 0 1-40-40V510a40 40 0 0 1 40-40z" fill="#1E1916"/>
+  <text x="185" y="420" fill="#C3262D" font-family="Georgia, serif" font-size="64" font-weight="700">¿?!</text>
+  <text x="440" y="592" fill="#E2A62B" font-family="Georgia, serif" font-size="64" font-weight="700">…¡¿</text>
+  <text x="80" y="175" fill="#FBF6EF" font-family="Georgia, serif" font-size="24" letter-spacing="7">VAMOS DE NUEVO</text>
+  <text x="80" y="850" fill="#FBF6EF" font-family="Georgia, serif" font-size="104" font-weight="700" letter-spacing="2">DISPARATE</text>
+  <text x="84" y="906" fill="#FBF6EF" fill-opacity="0.85" font-family="Georgia, serif" font-size="26" letter-spacing="5">DE GUILLERMO YANÍCOLA</text>
+</svg>

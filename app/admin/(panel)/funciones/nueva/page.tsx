@@ -24,13 +24,13 @@ export default async function NewFunctionPage() {
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link
               href="/admin/obras/nueva"
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-[linear-gradient(135deg,#f45c2c,#ff8e3c)] px-5 text-sm font-semibold text-zinc-950 shadow-[0_18px_60px_rgba(244,92,44,0.2)] hover:brightness-105 focus-visible:outline-none"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-5 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(195,38,45,0.22)] hover:bg-accent-deep focus-visible:outline-none"
             >
               Crear obra
             </Link>
             <Link
               href="/admin/obras"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/12 bg-white/6 px-5 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-none"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-surface-soft px-5 text-sm font-semibold text-foreground hover:bg-foreground/5 focus-visible:outline-none"
             >
               Ver obras
             </Link>

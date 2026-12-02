@@ -7,11 +7,11 @@ type ReservationSummaryProps = {
 
 export function ReservationSummary({ item }: ReservationSummaryProps) {
   return (
-    <div className="rounded-[2rem] border border-white/10 bg-[linear-gradient(145deg,rgba(138,30,44,0.2),rgba(18,18,18,0.96))] p-6 sm:p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.35em] text-orange-200/80">
+    <div className="rounded-[2rem] border border-line surface-warm p-6 sm:p-8">
+      <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
         Reserva interna
       </p>
-      <h1 className="mt-4 text-balance text-4xl leading-none text-white sm:text-5xl">
+      <h1 className="mt-4 text-balance text-4xl leading-none text-foreground sm:text-5xl">
         {item.workTitle}
       </h1>
       <p className="mt-5 text-base leading-8 text-muted">
@@ -28,16 +28,16 @@ export function ReservationSummary({ item }: ReservationSummaryProps) {
 
       <dl className="mt-8 grid gap-4 text-sm leading-7 text-muted">
         <div>
-          <dt className="text-xs font-semibold uppercase tracking-[0.28em] text-orange-200/75">
+          <dt className="text-xs font-semibold uppercase tracking-[0.28em] text-eyebrow">
             Sala
           </dt>
-          <dd className="mt-1 text-base text-white">{item.venueName}</dd>
+          <dd className="mt-1 text-base text-foreground">{item.venueName}</dd>
         </div>
         <div>
-          <dt className="text-xs font-semibold uppercase tracking-[0.28em] text-orange-200/75">
-            Direccion
+          <dt className="text-xs font-semibold uppercase tracking-[0.28em] text-eyebrow">
+            Dirección
           </dt>
-          <dd className="mt-1 text-base text-white">{item.venueAddress}</dd>
+          <dd className="mt-1 text-base text-foreground">{item.venueAddress}</dd>
         </div>
       </dl>
     </div>

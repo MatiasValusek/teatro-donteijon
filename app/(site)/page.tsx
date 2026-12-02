@@ -8,6 +8,9 @@ import { WorkPreviewSection } from "@/components/sections/home/work-preview";
 import { getPublishedNews, getPublishedWorks, getUpcomingFunctions } from "@/lib/queries";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
+// Refresca la cartelera cada 5 minutos para que las fechas pasadas dejen de aparecer.
+export const revalidate = 300;
+
 export const metadata: Metadata = createPageMetadata({
   title: "Inicio",
   description:

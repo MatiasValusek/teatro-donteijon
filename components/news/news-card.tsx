@@ -13,7 +13,7 @@ export function NewsCard({ post }: NewsCardProps) {
 
   return (
     <article
-      className={`group flex h-full flex-col overflow-hidden rounded-[2rem] border ${categoryStyle.surface} transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-white/14 hover:shadow-[0_18px_50px_rgba(0,0,0,0.22)]`}
+      className={`group flex h-full flex-col overflow-hidden rounded-[2rem] border ${categoryStyle.surface} transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-[0_18px_50px_rgba(60,35,20,0.08)]`}
     >
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image
@@ -38,14 +38,14 @@ export function NewsCard({ post }: NewsCardProps) {
           </span>
         </div>
 
-        <h3 className="mt-5 text-balance text-3xl leading-none text-white">
+        <h3 className="mt-5 text-balance text-3xl leading-none text-foreground">
           {post.title}
         </h3>
         <p className="mt-4 text-sm leading-7 text-muted">{post.excerpt}</p>
 
         <div className="mt-8">
           <ButtonLink href={`/novedades/${post.slug}`} variant="secondary" size="md">
-            Leer mas
+            Leer más
           </ButtonLink>
         </div>
       </div>

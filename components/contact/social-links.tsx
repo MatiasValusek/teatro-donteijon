@@ -21,7 +21,7 @@ export function SocialLinks({
           target={link.external ? "_blank" : undefined}
           rel={link.external ? "noreferrer" : undefined}
           className={cn(
-            "inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white hover:bg-white/8 focus-visible:outline-none",
+            "inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface-soft px-4 py-2 text-sm text-foreground hover:bg-foreground/5 focus-visible:outline-none",
             itemClassName,
           )}
         >

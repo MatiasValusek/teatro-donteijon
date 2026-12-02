@@ -6,8 +6,8 @@ export const workStatusLabel: Record<WorkStatus, string> = {
 };
 
 export const workStatusStyles: Record<WorkStatus, string> = {
-  active: "border border-orange-300/20 bg-orange-400/10 text-orange-100",
-  archive: "border border-white/12 bg-white/8 text-white",
+  active: "border border-accent/25 bg-accent/10 text-accent-text",
+  archive: "border border-line bg-surface-soft text-foreground",
 };
 
 export const newsCategoryLabel: Record<NewsCategory, string> = {
@@ -26,28 +26,28 @@ export const newsCategoryStyles: Record<
   }
 > = {
   estreno: {
-    chip: "border border-orange-300/20 bg-orange-400/10 text-orange-100",
+    chip: "border border-accent/25 bg-accent/10 text-accent-text",
     surface:
-      "border-orange-400/15 bg-[linear-gradient(145deg,rgba(244,92,44,0.16),rgba(18,18,18,0.96))]",
+      "border-accent/25 bg-[linear-gradient(145deg,rgba(244,92,44,0.08),#fffdf9)]",
   },
   festival: {
-    chip: "border border-rose-300/20 bg-rose-400/10 text-rose-100",
+    chip: "border border-accent/25 bg-accent/10 text-accent-text",
     surface:
-      "border-rose-400/15 bg-[linear-gradient(145deg,rgba(138,30,44,0.24),rgba(16,16,16,0.96))]",
+      "border-accent/25 bg-[linear-gradient(145deg,rgba(138,30,44,0.08),#fffdf9)]",
   },
   taller: {
-    chip: "border border-amber-300/20 bg-amber-300/10 text-amber-100",
+    chip: "border border-accent/25 bg-accent/10 text-accent-text",
     surface:
-      "border-amber-300/15 bg-[linear-gradient(145deg,rgba(255,176,89,0.16),rgba(16,16,16,0.95))]",
+      "border-accent/25 bg-[linear-gradient(145deg,rgba(255,176,89,0.08),#fffdf9)]",
   },
   prensa: {
-    chip: "border border-white/15 bg-white/8 text-white",
+    chip: "border border-line bg-surface-soft text-foreground",
     surface:
-      "border-white/10 bg-[linear-gradient(145deg,rgba(255,255,255,0.05),rgba(16,16,16,0.96))]",
+      "border-line bg-[linear-gradient(145deg,rgba(255,255,255,0.08),#fffdf9)]",
   },
   anuncio: {
-    chip: "border border-orange-300/18 bg-orange-300/10 text-orange-50",
+    chip: "border border-accent/25 bg-accent/10 text-accent-text",
     surface:
-      "border-orange-300/14 bg-[linear-gradient(145deg,rgba(161,28,33,0.2),rgba(17,17,17,0.96))]",
+      "border-accent/25 bg-[linear-gradient(145deg,rgba(161,28,33,0.08),#fffdf9)]",
   },
 };

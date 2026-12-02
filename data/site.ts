@@ -5,17 +5,15 @@ export const siteConfig: SiteConfig = {
   groupName: "Vamos de Nuevo",
   name: "Vamos de Nuevo",
   shortName: "VdN",
-  tagline: "Teatro independiente",
+  tagline: "Grupo de teatro · Bolívar",
   description:
-    "Grupo de teatro independiente dedicado a la creacion colectiva, la exploracion escenica y el encuentro con el publico.",
+    "Grupo de teatro de San Carlos de Bolívar. Estrenos, funciones para escuelas y obras en nuestra sala de la Biblioteca Cabrera.",
   footerDescription:
-    "Funciones, prensa, talleres y propuestas artisticas en una presencia digital pensada para crecer sin perder identidad.",
-  email: "hola@vamosdenuevo.ar",
-  pressEmail: "prensa@vamosdenuevo.ar",
-  instagramUrl: "https://instagram.com/vamosdenuevo.teatro",
-  instagramHandle: "@vamosdenuevo.teatro",
-  phone: "+54 221 555 0148",
-  city: "La Plata, Buenos Aires",
+    "Grupo de teatro de Bolívar. Nuestra sala: Biblioteca Cabrera, Falucho 780.",
+  instagramUrl: "https://www.instagram.com/vamos_de_nuevo_grupodeteatro/",
+  instagramHandle: "@vamos_de_nuevo_grupodeteatro",
+  phone: "2314-610010",
+  city: "San Carlos de Bolívar, Buenos Aires",
 };
 
 export const socialLinks: SocialLink[] = [
@@ -29,42 +27,42 @@ export const socialLinks: SocialLink[] = [
 
 export const companyHighlights: SiteHighlight[] = [
   {
-    kicker: "Presencia",
-    title: "Escena cercana",
+    kicker: "Nuestra sala",
+    title: "Biblioteca Cabrera",
     description:
-      "Funciones pensadas para conservar intensidad y detalle tanto en salas como en espacios culturales de escala media.",
+      "Ensayamos y hacemos funciones en Falucho 780, Bolívar. Una sala chica, cercana, donde el público está a un paso de la escena.",
   },
   {
-    kicker: "Proceso",
-    title: "Ensayo vivo",
+    kicker: "Escuelas",
+    title: "Teatro para jóvenes",
     description:
-      "Cada montaje nace del cruce entre texto, improvisacion, revision formal y escucha del presente.",
+      "Llevamos funciones gratuitas a colegios: para muchos chicos y chicas es su primer encuentro con una obra de teatro.",
   },
   {
-    kicker: "Territorio",
-    title: "Red independiente",
+    kicker: "Comunidad",
+    title: "Red de grupos",
     description:
-      "El grupo piensa circulacion, alianzas y giras sin perder una voz estetica definida.",
+      "Trabajamos junto a otros grupos de la ciudad, como Artecon, compartiendo salas, público y ganas de hacer teatro.",
   },
 ];
 
 export const contactTopics: ContactChannel[] = [
   {
-    label: "Funciones",
-    title: "Programacion, funciones y reservas futuras",
+    label: "Reservas",
+    title: "Entradas y reservas",
     description:
-      "Un canal pensado para coordinar agenda, propuestas de salas, invitaciones, festivales y futuras reservas del grupo.",
+      "Reservá tu lugar para cualquier función llamando al 2314-610010.",
   },
   {
-    label: "Prensa",
-    title: "Notas, entrevistas y materiales de difusion",
+    label: "Escuelas",
+    title: "Funciones para colegios e instituciones",
     description:
-      "El sitio ya sostiene una base ordenada para sumar dossier, imagenes, gacetillas y consultas de medios cuando la operacion lo requiera.",
+      "Si querés llevar a tus alumnos al teatro o que vayamos con una obra, escribinos y coordinamos una fecha.",
   },
   {
-    label: "Talleres",
-    title: "Actividades, laboratorios y espacios de formacion",
+    label: "Sumarte",
+    title: "Prensa, propuestas y ganas de actuar",
     description:
-      "Ideal para abrir conversacion sobre talleres, encuentros, clinicas y propuestas artisticas vinculadas al trabajo de VdN.",
+      "Notas, entrevistas, propuestas de salas o ganas de sumarte al grupo: contanos y te respondemos.",
   },
 ];

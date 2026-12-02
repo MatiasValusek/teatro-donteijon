@@ -14,9 +14,9 @@ export function PerformancePreviewSection({
 }: PerformancePreviewSectionProps) {
   return (
     <SectionShell
-      eyebrow="Proximas funciones"
-      title="Fechas destacadas con lectura rapida y CTA claros."
-      description="Tarjetas mobile first, pensadas para agenda real, reservas y estados de disponibilidad sin duplicar logica entre secciones."
+      eyebrow="Próximas funciones"
+      title="Vení a vernos."
+      description="Las próximas fechas en cartel. Reservá tu lugar antes de que se agoten."
       action={
         <ButtonLink href="/funciones" size="md">
           Ver toda la agenda
@@ -35,8 +35,8 @@ export function PerformancePreviewSection({
         ) : (
           <div className="md:col-span-2 xl:col-span-3">
             <EmptyState
-              title="Todavia no hay funciones publicadas."
-              description="La agenda publica ya esta conectada para mostrar nuevas fechas apenas queden activas en el panel."
+              title="Todavía no hay funciones publicadas."
+              description="Seguinos en Instagram para enterarte de las próximas fechas."
               action={
                 <ButtonLink href="/contacto" variant="secondary" size="md">
                   Contactar al grupo

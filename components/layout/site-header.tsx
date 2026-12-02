@@ -42,8 +42,8 @@ export function SiteHeader() {
       className={cn(
         "sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300",
         isScrolled
-          ? "border-white/12 bg-black/78 shadow-[0_14px_40px_rgba(0,0,0,0.32)] backdrop-blur-2xl"
-          : "border-white/8 bg-black/52 backdrop-blur-xl",
+          ? "border-line bg-background/90 shadow-[0_10px_30px_rgba(60,35,20,0.08)] backdrop-blur-xl"
+          : "border-transparent bg-background/70 backdrop-blur-lg",
       )}
     >
       <Container className={cn("transition-[padding] duration-300", isScrolled ? "py-2.5" : "py-3.5")}>
@@ -53,11 +53,11 @@ export function SiteHeader() {
             onClick={closeMenu}
             className="flex min-w-0 items-center gap-3 rounded-full focus-visible:outline-none"
           >
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-orange-300/25 bg-[radial-gradient(circle_at_top,rgba(255,170,110,0.48),transparent_58%),linear-gradient(160deg,#2d110e,#0c0c0c)] text-sm font-semibold uppercase tracking-[0.28em] text-orange-50 sm:size-12">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold uppercase tracking-[0.2em] text-white shadow-[0_6px_16px_rgba(195,38,45,0.25)] sm:size-12">
               {siteConfig.shortName}
             </span>
             <span className="min-w-0">
-              <span className="block truncate font-display text-2xl leading-none text-white">
+              <span className="block truncate font-display text-2xl leading-none text-foreground">
                 {siteConfig.name}
               </span>
               <span className="mt-1 block truncate text-[0.64rem] uppercase tracking-[0.34em] text-muted">
@@ -67,7 +67,7 @@ export function SiteHeader() {
           </Link>
 
           <div className="hidden items-center gap-4 lg:flex">
-            <nav className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1">
+            <nav className="flex items-center gap-1 rounded-full border border-line bg-surface-soft p-1">
               {primaryNavigation.map((item) => {
                 const active = isActivePath(pathname, item.href);
 
@@ -80,8 +80,8 @@ export function SiteHeader() {
                     className={cn(
                       "rounded-full px-4 py-3 text-sm font-medium focus-visible:outline-none",
                       active
-                        ? "bg-[linear-gradient(135deg,rgba(244,92,44,0.18),rgba(255,255,255,0.08))] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]"
-                        : "text-muted hover:bg-white/6 hover:text-white",
+                        ? "bg-accent/10 text-accent-deep"
+                        : "text-muted hover:bg-foreground/5 hover:text-foreground",
                     )}
                   >
                     {item.label}
@@ -101,7 +101,7 @@ export function SiteHeader() {
             aria-controls="mobile-menu"
             aria-label={isOpen ? "Cerrar menu" : "Abrir menu"}
             onClick={() => setIsOpen((current) => !current)}
-            className="flex min-h-12 min-w-12 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white lg:hidden"
+            className="flex min-h-12 min-w-12 items-center justify-center rounded-full border border-line bg-surface-soft text-foreground lg:hidden"
           >
             <span className="relative block h-4 w-5">
               <span
@@ -133,13 +133,13 @@ export function SiteHeader() {
             isOpen ? "max-h-[40rem] pt-4 opacity-100" : "max-h-0 opacity-0",
           )}
         >
-          <div className="surface-panel-strong rounded-[1.9rem] border border-white/10 p-4">
-            <div className="flex items-center justify-between gap-4 rounded-[1.4rem] border border-white/10 bg-black/25 px-4 py-3">
+          <div className="surface-panel-strong rounded-[1.9rem] border border-line p-4">
+            <div className="flex items-center justify-between gap-4 rounded-[1.4rem] border border-line bg-inset px-4 py-3">
               <div>
-                <p className="text-xs uppercase tracking-[0.3em] text-orange-200/75">
+                <p className="text-xs uppercase tracking-[0.3em] text-eyebrow">
                   {siteConfig.shortName}
                 </p>
-                <p className="mt-1 text-sm text-white">{siteConfig.description}</p>
+                <p className="mt-1 text-sm text-foreground">{siteConfig.description}</p>
               </div>
             </div>
 
@@ -156,8 +156,8 @@ export function SiteHeader() {
                     className={cn(
                       "rounded-[1.25rem] px-4 py-4 text-base font-medium focus-visible:outline-none",
                       active
-                        ? "bg-[linear-gradient(135deg,rgba(244,92,44,0.18),rgba(255,255,255,0.08))] text-white"
-                        : "text-muted hover:bg-white/6 hover:text-white",
+                        ? "bg-accent/10 text-accent-deep"
+                        : "text-muted hover:bg-foreground/5 hover:text-foreground",
                     )}
                   >
                     {item.label}

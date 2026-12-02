@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import type { DatabaseEnum } from "@/types/database";
 import type { AdminFormState } from "./form-state";
 import {
@@ -67,6 +67,9 @@ function parseNewsPayload(formData: FormData) {
 }
 
 function newsErrorState(error: unknown): AdminFormState {
+  // redirect() lanza una excepcion interna de Next: hay que dejarla pasar.
+  unstable_rethrow(error);
+
   const message = getSupabaseErrorMessage(
     error,
     "No se pudo guardar la novedad.",
@@ -108,6 +111,8 @@ export async function createNewsPost(
     }
 
     revalidatePath("/admin");
+
+    revalidatePath("/", "layout");
     revalidatePath("/admin/novedades");
     revalidatePath("/novedades");
     revalidatePath(`/novedades/${data.slug}`);
@@ -155,6 +160,8 @@ export async function updateNewsPost(
     }
 
     revalidatePath("/admin");
+
+    revalidatePath("/", "layout");
     revalidatePath("/admin/novedades");
     revalidatePath("/novedades");
     revalidatePath(`/novedades/${data.slug}`);

@@ -24,8 +24,8 @@ export function AdminList({
 }: AdminListProps) {
   if (items.length === 0) {
     return (
-      <div className="rounded-[1.8rem] border border-dashed border-white/12 bg-white/[0.03] p-6 sm:p-8">
-        <h3 className="text-2xl text-white">{emptyTitle}</h3>
+      <div className="rounded-[1.8rem] border border-dashed border-line bg-surface-soft p-6 sm:p-8">
+        <h3 className="text-2xl text-foreground">{emptyTitle}</h3>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
           {emptyDescription}
         </p>
@@ -38,17 +38,17 @@ export function AdminList({
       {items.map((item) => (
         <article
           key={item.id}
-          className="rounded-[1.8rem] border border-white/10 bg-[linear-gradient(160deg,rgba(255,255,255,0.04),rgba(10,10,10,0.98))] p-5 sm:p-6"
+          className="rounded-[1.8rem] border border-line surface-card p-5 sm:p-6"
         >
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0">
               {item.eyebrow ? (
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange-200/75">
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-eyebrow">
                   {item.eyebrow}
                 </p>
               ) : null}
 
-              <h3 className="mt-2 text-balance text-3xl leading-none text-white">
+              <h3 className="mt-2 text-balance text-3xl leading-none text-foreground">
                 {item.title}
               </h3>
 

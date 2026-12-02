@@ -16,10 +16,10 @@ export function AdminPageTitle({
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.32em] text-orange-200/80">
+        <p className="text-xs font-semibold uppercase tracking-[0.32em] text-eyebrow">
           Panel
         </p>
-        <h2 className="mt-3 font-display text-balance text-4xl leading-none text-white sm:text-5xl">
+        <h2 className="mt-3 font-display text-balance text-4xl leading-none text-foreground sm:text-5xl">
           {title}
         </h2>
         {description ? (

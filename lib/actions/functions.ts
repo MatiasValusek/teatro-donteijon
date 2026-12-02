@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import type { AdminFormState } from "./form-state";
 import {
   ensureRequired,
@@ -43,6 +43,9 @@ async function getFunctionWorkId(
 }
 
 function functionErrorState(error: unknown): AdminFormState {
+  // redirect() lanza una excepcion interna de Next: hay que dejarla pasar.
+  unstable_rethrow(error);
+
   return {
     error: getSupabaseErrorMessage(error, "No se pudo guardar la funcion."),
   };
@@ -108,6 +111,8 @@ export async function createFunction(
     const workSlug = await getWorkSlug(client, workId);
 
     revalidatePath("/admin");
+
+    revalidatePath("/", "layout");
     revalidatePath("/admin/funciones");
     revalidatePath("/funciones");
 
@@ -167,6 +172,8 @@ export async function updateFunction(
     );
 
     revalidatePath("/admin");
+
+    revalidatePath("/", "layout");
     revalidatePath("/admin/funciones");
     revalidatePath("/funciones");
 

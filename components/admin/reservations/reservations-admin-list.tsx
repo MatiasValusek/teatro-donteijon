@@ -19,8 +19,8 @@ type ReservationsAdminListProps = {
 export function ReservationsAdminList({ items }: ReservationsAdminListProps) {
   if (items.length === 0) {
     return (
-      <div className="rounded-[1.8rem] border border-dashed border-white/12 bg-white/[0.03] p-6 sm:p-8">
-        <h3 className="text-2xl text-white">Todavia no hay reservas internas.</h3>
+      <div className="rounded-[1.8rem] border border-dashed border-line bg-surface-soft p-6 sm:p-8">
+        <h3 className="text-2xl text-foreground">Todavia no hay reservas internas.</h3>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
           Cuando una funcion use reserva interna desde la web, las solicitudes
           van a aparecer automaticamente en este listado.
@@ -34,14 +34,14 @@ export function ReservationsAdminList({ items }: ReservationsAdminListProps) {
       {items.map((item) => (
         <article
           key={item.id}
-          className="rounded-[1.8rem] border border-white/10 bg-[linear-gradient(160deg,rgba(255,255,255,0.04),rgba(10,10,10,0.98))] p-5 sm:p-6"
+          className="rounded-[1.8rem] border border-line surface-card p-5 sm:p-6"
         >
           <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange-200/75">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-eyebrow">
                 {item.workTitle}
               </p>
-              <h3 className="mt-2 text-balance text-3xl leading-none text-white">
+              <h3 className="mt-2 text-balance text-3xl leading-none text-foreground">
                 {item.fullName}
               </h3>
               <p className="mt-3 text-sm leading-7 text-muted">
@@ -64,11 +64,11 @@ export function ReservationsAdminList({ items }: ReservationsAdminListProps) {
             <form action={updateReservationStatus} className="grid gap-3 xl:w-56">
               <input type="hidden" name="id" value={item.id} />
               <label className="grid gap-2">
-                <span className="text-sm font-medium text-white">Estado</span>
+                <span className="text-sm font-medium text-foreground">Estado</span>
                 <select
                   name="status"
                   defaultValue={item.status}
-                  className="min-h-12 rounded-[1.1rem] border border-white/10 bg-black/35 px-4 text-sm text-white"
+                  className="min-h-12 rounded-[1.1rem] border border-line bg-inset px-4 text-sm text-foreground"
                 >
                   {statusOptions.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -80,7 +80,7 @@ export function ReservationsAdminList({ items }: ReservationsAdminListProps) {
 
               <button
                 type="submit"
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/12 bg-white/6 px-4 text-sm font-semibold text-white hover:bg-white/10"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-surface-soft px-4 text-sm font-semibold text-foreground hover:bg-foreground/5"
               >
                 Guardar estado
               </button>

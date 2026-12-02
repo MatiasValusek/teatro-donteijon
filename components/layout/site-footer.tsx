@@ -8,17 +8,17 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="section-divider mt-10 border-t border-white/10 py-14 sm:py-16">
+    <footer className="section-divider mt-10 border-t border-line py-14 sm:py-16">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[1.15fr,0.75fr,1fr]">
+        <div className="grid gap-10 lg:grid-cols-[1.15fr_0.75fr_1fr]">
           <div className="max-w-md">
-            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-orange-200/80">
+            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
               {siteConfig.shortName}
             </p>
-            <h2 className="mt-4 text-4xl leading-none text-white sm:text-5xl">
+            <h2 className="mt-4 text-4xl leading-none text-foreground sm:text-5xl">
               {siteConfig.groupName}
             </h2>
-            <p className="mt-3 text-sm uppercase tracking-[0.3em] text-orange-100/70">
+            <p className="mt-3 text-sm uppercase tracking-[0.3em] text-accent-text">
               {siteConfig.tagline}
             </p>
             <p className="mt-4 text-sm leading-7 text-muted">
@@ -27,15 +27,15 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-orange-200/80">
-              Navegacion
+            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
+              Navegación
             </p>
             <nav className="mt-4 grid gap-2">
               {footerNavigation.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="rounded-xl px-3 py-3 text-sm text-muted hover:bg-white/5 hover:text-white"
+                  className="rounded-xl px-3 py-3 text-sm text-muted hover:bg-foreground/5 hover:text-foreground"
                 >
                   {item.label}
                 </Link>
@@ -44,16 +44,18 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-orange-200/80">
+            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
               Contacto y redes
             </p>
             <div className="mt-4 space-y-4">
-              <ContactItem
-                label="Email"
-                value={siteConfig.email}
-                href={`mailto:${siteConfig.email}`}
-                variant="inline"
-              />
+              {siteConfig.email ? (
+                <ContactItem
+                  label="Email"
+                  value={siteConfig.email}
+                  href={`mailto:${siteConfig.email}`}
+                  variant="inline"
+                />
+              ) : null}
               {siteConfig.pressEmail ? (
                 <ContactItem
                   label="Prensa"
@@ -64,9 +66,9 @@ export function SiteFooter() {
               ) : null}
               {siteConfig.phone ? (
                 <ContactItem
-                  label="Telefono"
+                  label="Reservas"
                   value={siteConfig.phone}
-                  href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
+                  href={`tel:+54${siteConfig.phone.replace(/\D/g, "")}`}
                   variant="inline"
                 />
               ) : null}
@@ -80,9 +82,9 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            Copyright {year} {siteConfig.groupName}. Todos los derechos
+            © {year} {siteConfig.groupName}. Todos los derechos
             reservados.
           </p>
           <p>{siteConfig.city}</p>

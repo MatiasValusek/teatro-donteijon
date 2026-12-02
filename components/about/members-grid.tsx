@@ -13,8 +13,8 @@ export function MembersGrid({ members }: MembersGridProps) {
     <SectionShell
       id="integrantes"
       eyebrow="Quienes hacemos VdN"
-      title="Un grupo sostenido por escena, tecnica y produccion."
-      description="Las obras se construyen desde un entramado de miradas complementarias. Cada integrante sostiene una parte del proceso y, al mismo tiempo, participa de una identidad comun."
+      title="Quienes hacemos Vamos de Nuevo."
+      description="Cada obra se arma entre todos: actuación, dirección, escenografía, técnica y producción."
     >
       <Container className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {members.length > 0 ? (
@@ -22,8 +22,8 @@ export function MembersGrid({ members }: MembersGridProps) {
         ) : (
           <div className="md:col-span-2 xl:col-span-3">
             <EmptyState
-              title="Todavia no hay integrantes visibles."
-              description="Los perfiles activos del grupo van a aparecer aca en cuanto esten publicados."
+              title="Todavía no hay integrantes visibles."
+              description="Muy pronto vas a conocer acá a quienes integran el grupo."
             />
           </div>
         )}

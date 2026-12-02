@@ -5,7 +5,7 @@ export type SiteConfig = {
   tagline: string;
   description: string;
   footerDescription: string;
-  email: string;
+  email?: string;
   pressEmail?: string;
   instagramUrl: string;
   instagramHandle: string;

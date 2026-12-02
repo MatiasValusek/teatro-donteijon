@@ -16,8 +16,8 @@ export function RelatedNews({ posts }: RelatedNewsProps) {
   return (
     <SectionShell
       eyebrow="Relacionadas"
-      title="Otras novedades para seguir el movimiento del grupo."
-      description="Una seleccion de publicaciones recientes o cercanas por tema para sostener lectura y navegacion dentro de la seccion."
+      title="Seguí leyendo"
+      description="Otras novedades recientes del grupo."
       action={
         <ButtonLink href="/novedades" variant="secondary" size="md">
           Ver todas

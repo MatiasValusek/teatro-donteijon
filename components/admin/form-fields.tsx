@@ -30,9 +30,9 @@ export function AdminInputField({
 }: AdminInputFieldProps) {
   return (
     <label className="grid gap-2">
-      <span className="text-sm font-medium text-white">
+      <span className="text-sm font-medium text-foreground">
         {label}
-        {required ? <span className="text-orange-200"> *</span> : null}
+        {required ? <span className="text-eyebrow"> *</span> : null}
       </span>
       <input
         name={name}
@@ -44,12 +44,12 @@ export function AdminInputField({
         required={required}
         aria-invalid={error ? true : undefined}
         className={cn(
-          "min-h-12 rounded-[1.1rem] border bg-black/35 px-4 text-sm text-white placeholder:text-muted/55",
-          error ? "border-red-400/60" : "border-white/10",
+          "min-h-12 rounded-[1.1rem] border bg-inset px-4 text-sm text-foreground placeholder:text-muted/55",
+          error ? "border-red-400/60" : "border-line",
         )}
       />
       {hint ? <span className="text-xs leading-6 text-muted">{hint}</span> : null}
-      {error ? <span className="text-xs leading-6 text-red-200">{error}</span> : null}
+      {error ? <span className="text-xs leading-6 text-red-700">{error}</span> : null}
     </label>
   );
 }
@@ -72,9 +72,9 @@ export function AdminTextareaField({
 }: AdminTextareaFieldProps) {
   return (
     <label className="grid gap-2">
-      <span className="text-sm font-medium text-white">
+      <span className="text-sm font-medium text-foreground">
         {label}
-        {required ? <span className="text-orange-200"> *</span> : null}
+        {required ? <span className="text-eyebrow"> *</span> : null}
       </span>
       <textarea
         name={name}
@@ -84,12 +84,12 @@ export function AdminTextareaField({
         required={required}
         aria-invalid={error ? true : undefined}
         className={cn(
-          "rounded-[1.1rem] border bg-black/35 px-4 py-3 text-sm leading-7 text-white placeholder:text-muted/55",
-          error ? "border-red-400/60" : "border-white/10",
+          "rounded-[1.1rem] border bg-inset px-4 py-3 text-sm leading-7 text-foreground placeholder:text-muted/55",
+          error ? "border-red-400/60" : "border-line",
         )}
       />
       {hint ? <span className="text-xs leading-6 text-muted">{hint}</span> : null}
-      {error ? <span className="text-xs leading-6 text-red-200">{error}</span> : null}
+      {error ? <span className="text-xs leading-6 text-red-700">{error}</span> : null}
     </label>
   );
 }
@@ -113,9 +113,9 @@ export function AdminSelectField({
 }: AdminSelectFieldProps) {
   return (
     <label className="grid gap-2">
-      <span className="text-sm font-medium text-white">
+      <span className="text-sm font-medium text-foreground">
         {label}
-        {required ? <span className="text-orange-200"> *</span> : null}
+        {required ? <span className="text-eyebrow"> *</span> : null}
       </span>
       <select
         name={name}
@@ -123,8 +123,8 @@ export function AdminSelectField({
         required={required}
         aria-invalid={error ? true : undefined}
         className={cn(
-          "min-h-12 rounded-[1.1rem] border bg-black/35 px-4 text-sm text-white",
-          error ? "border-red-400/60" : "border-white/10",
+          "min-h-12 rounded-[1.1rem] border bg-inset px-4 text-sm text-foreground",
+          error ? "border-red-400/60" : "border-line",
         )}
       >
         {options.map((option) => (
@@ -134,7 +134,7 @@ export function AdminSelectField({
         ))}
       </select>
       {hint ? <span className="text-xs leading-6 text-muted">{hint}</span> : null}
-      {error ? <span className="text-xs leading-6 text-red-200">{error}</span> : null}
+      {error ? <span className="text-xs leading-6 text-red-700">{error}</span> : null}
     </label>
   );
 }
@@ -153,15 +153,15 @@ export function AdminCheckboxField({
   defaultChecked,
 }: AdminCheckboxFieldProps) {
   return (
-    <label className="flex items-start gap-3 rounded-[1.1rem] border border-white/10 bg-black/20 px-4 py-3">
+    <label className="flex items-start gap-3 rounded-[1.1rem] border border-line bg-inset px-4 py-3">
       <input
         name={name}
         type="checkbox"
         defaultChecked={defaultChecked}
-        className="mt-1 size-4 rounded border-white/20 bg-black/40"
+        className="mt-1 size-4 rounded border-foreground/20 bg-inset"
       />
       <span className="min-w-0">
-        <span className="block text-sm font-medium text-white">{label}</span>
+        <span className="block text-sm font-medium text-foreground">{label}</span>
         {hint ? <span className="mt-1 block text-xs leading-6 text-muted">{hint}</span> : null}
       </span>
     </label>
@@ -192,8 +192,8 @@ export function AdminFormNotice({
       className={cn(
         "rounded-[1.2rem] border px-4 py-3 text-sm leading-7",
         error || hasFieldErrors
-          ? "border-red-400/40 bg-red-500/10 text-red-100"
-          : "border-emerald-400/30 bg-emerald-500/10 text-emerald-100",
+          ? "border-red-400/40 bg-red-500/10 text-red-700"
+          : "border-emerald-400/30 bg-emerald-500/10 text-emerald-800",
       )}
     >
       {error ??

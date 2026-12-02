@@ -14,9 +14,9 @@ type ButtonLinkProps = {
 
 const variantStyles = {
   primary:
-    "bg-[linear-gradient(135deg,#f45c2c,#ff8e3c)] text-zinc-950 shadow-[0_18px_60px_rgba(244,92,44,0.25)] hover:brightness-105",
+    "bg-accent text-white shadow-[0_12px_32px_rgba(195,38,45,0.22)] hover:bg-accent-deep",
   secondary:
-    "border border-white/12 bg-white/6 text-white hover:bg-white/10 hover:text-white",
+    "border border-foreground/15 bg-white text-foreground hover:border-foreground/30 hover:bg-white",
 };
 
 const sizeStyles = {
@@ -40,7 +40,7 @@ export function ButtonLink({
       rel={external ? "noreferrer" : undefined}
       onClick={onClick}
       className={cn(
-        "inline-flex items-center justify-center rounded-full font-semibold transition-transform hover:-translate-y-0.5 focus-visible:outline-none",
+        "inline-flex items-center justify-center whitespace-nowrap rounded-full font-semibold transition-transform hover:-translate-y-0.5 focus-visible:outline-none",
         variantStyles[variant],
         sizeStyles[size],
         className,

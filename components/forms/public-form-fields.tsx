@@ -13,7 +13,7 @@ type BaseFieldProps = {
 };
 
 const inputClassName =
-  "mt-2 min-h-12 w-full rounded-[1.1rem] border bg-black/30 px-4 text-base text-white outline-none transition placeholder:text-muted/55 focus:border-orange-300/35 focus:bg-black/40";
+  "mt-2 min-h-12 w-full rounded-[1.1rem] border border-line bg-white px-4 text-base text-foreground outline-none transition placeholder:text-muted/55 focus:border-accent/25 focus:bg-white";
 
 export function PublicInputField({
   name,
@@ -27,7 +27,7 @@ export function PublicInputField({
 }: BaseFieldProps) {
   return (
     <label className="block">
-      <span className="text-sm font-medium text-white">{label}</span>
+      <span className="text-sm font-medium text-foreground">{label}</span>
       <input
         name={name}
         type={type}
@@ -36,11 +36,11 @@ export function PublicInputField({
         min={min}
         className={cn(
           inputClassName,
-          error ? "border-red-400/60" : "border-white/10",
+          error ? "border-red-400/60" : "border-line",
         )}
       />
       {hint ? <span className="mt-2 block text-xs leading-6 text-muted">{hint}</span> : null}
-      {error ? <span className="mt-2 block text-xs leading-6 text-red-200">{error}</span> : null}
+      {error ? <span className="mt-2 block text-xs leading-6 text-red-700">{error}</span> : null}
     </label>
   );
 }
@@ -56,7 +56,7 @@ export function PublicTextareaField({
 }: BaseFieldProps) {
   return (
     <label className="block">
-      <span className="text-sm font-medium text-white">{label}</span>
+      <span className="text-sm font-medium text-foreground">{label}</span>
       <textarea
         name={name}
         rows={rows}
@@ -64,11 +64,11 @@ export function PublicTextareaField({
         defaultValue={defaultValue as string | undefined}
         className={cn(
           `${inputClassName} min-h-40 py-3`,
-          error ? "border-red-400/60" : "border-white/10",
+          error ? "border-red-400/60" : "border-line",
         )}
       />
       {hint ? <span className="mt-2 block text-xs leading-6 text-muted">{hint}</span> : null}
-      {error ? <span className="mt-2 block text-xs leading-6 text-red-200">{error}</span> : null}
+      {error ? <span className="mt-2 block text-xs leading-6 text-red-700">{error}</span> : null}
     </label>
   );
 }
@@ -91,8 +91,8 @@ export function PublicFormNotice({
       className={cn(
         "rounded-[1.4rem] border px-4 py-3 text-sm leading-7",
         status === "success"
-          ? "border-emerald-400/30 bg-emerald-500/10 text-emerald-100"
-          : "border-red-400/40 bg-red-500/10 text-red-100",
+          ? "border-emerald-400/30 bg-emerald-500/10 text-emerald-800"
+          : "border-red-400/40 bg-red-500/10 text-red-700",
       )}
     >
       {message}

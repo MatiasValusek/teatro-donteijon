@@ -2,16 +2,17 @@ import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
-  variant?: "warm" | "soft" | "active" | "archive" | "success";
+  variant?: "warm" | "soft" | "active" | "archive" | "success" | "solid";
   size?: "sm" | "md";
 };
 
 const variantStyles = {
-  warm: "border border-orange-300/20 bg-orange-400/10 text-orange-100",
-  soft: "border border-white/10 bg-white/6 text-muted-strong",
-  active: "border border-orange-300/20 bg-orange-400/10 text-orange-100",
-  archive: "border border-white/12 bg-white/8 text-white",
-  success: "border border-emerald-300/20 bg-emerald-400/10 text-emerald-100",
+  warm: "border border-accent/25 bg-accent/10 text-accent-text",
+  soft: "border border-line bg-surface-soft text-muted-strong backdrop-blur-sm",
+  active: "border border-accent/25 bg-accent/10 text-accent-text",
+  archive: "border border-line bg-surface-soft text-foreground",
+  solid: "border border-transparent bg-accent text-white shadow-sm",
+  success: "border border-emerald-300/20 bg-emerald-400/10 text-emerald-800",
 };
 
 export function Badge({

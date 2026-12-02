@@ -14,7 +14,7 @@ export function FunctionsEmptyState({
       description={
         hasFilter
           ? "No encontramos fechas visibles para la obra seleccionada. Puedes limpiar el filtro o explorar el resto del repertorio."
-          : "Cuando haya nuevas fechas activas, la agenda las va a mostrar automaticamente en orden cronologico."
+          : "Seguinos en Instagram para enterarte de las próximas fechas."
       }
       action={
         <div className="flex flex-col gap-3 sm:flex-row">

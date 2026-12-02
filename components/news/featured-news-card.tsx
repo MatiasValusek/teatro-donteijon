@@ -15,7 +15,7 @@ export function FeaturedNewsCard({ post }: FeaturedNewsCardProps) {
     <article
       className={`grain-mask overflow-hidden rounded-[2.4rem] border ${categoryStyle.surface}`}
     >
-      <div className="grid gap-0 lg:grid-cols-[1.08fr,0.92fr]">
+      <div className="grid gap-0 lg:grid-cols-[1.08fr_0.92fr]">
         <div className="relative min-h-[18rem] sm:min-h-[24rem]">
           <Image
             src={post.coverImage}
@@ -40,7 +40,7 @@ export function FeaturedNewsCard({ post }: FeaturedNewsCardProps) {
             </span>
           </div>
 
-          <h2 className="mt-6 max-w-xl text-4xl leading-none text-white sm:text-5xl">
+          <h2 className="mt-6 max-w-xl text-4xl leading-none text-foreground sm:text-5xl">
             {post.title}
           </h2>
           <p className="mt-5 max-w-xl text-base leading-8 text-muted sm:text-lg">

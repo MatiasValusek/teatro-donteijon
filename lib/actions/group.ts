@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import type { AdminFormState } from "./form-state";
 import {
   ensureEmail,
@@ -68,6 +68,9 @@ function parseGroupPayload(formData: FormData) {
 }
 
 function groupErrorState(error: unknown): AdminFormState {
+  // redirect() lanza una excepcion interna de Next: hay que dejarla pasar.
+  unstable_rethrow(error);
+
   return {
     error: getSupabaseErrorMessage(
       error,
@@ -133,6 +136,8 @@ export async function saveGroupInfo(
     }
 
     revalidatePath("/admin");
+
+    revalidatePath("/", "layout");
     revalidatePath("/admin/grupo");
     revalidatePath("/nosotros");
     redirect("/admin/grupo?saved=1");

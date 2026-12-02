@@ -9,13 +9,13 @@ type GroupHistoryProps = {
 export function GroupHistory({ group }: GroupHistoryProps) {
   return (
     <section className="section-divider section-space">
-      <Container className="grid gap-10 lg:grid-cols-[1.02fr,0.98fr] lg:items-start">
+      <Container className="grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-start">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-orange-200/80">
+          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
             Historia del grupo
           </p>
-          <h2 className="mt-4 text-4xl leading-none text-white sm:text-5xl lg:text-[3.8rem]">
-            Un recorrido hecho de ensayo, comunidad y escena.
+          <h2 className="mt-4 text-4xl leading-none text-foreground sm:text-5xl lg:text-[3.8rem]">
+            De la sala de la Biblioteca Cabrera a las escuelas de la ciudad.
           </h2>
 
           <div className="mt-6 space-y-5">
@@ -34,12 +34,12 @@ export function GroupHistory({ group }: GroupHistoryProps) {
               {group.milestones.map((item) => (
                 <article
                   key={item.title}
-                  className="rounded-[1.5rem] border border-white/10 bg-[linear-gradient(155deg,rgba(255,255,255,0.05),rgba(12,12,12,0.95))] p-4 sm:p-5"
+                  className="rounded-[1.5rem] border border-line surface-card p-4 sm:p-5"
                 >
-                  <p className="text-xs font-semibold uppercase tracking-[0.32em] text-orange-200/75">
+                  <p className="text-xs font-semibold uppercase tracking-[0.32em] text-eyebrow">
                     {item.label}
                   </p>
-                  <h3 className="mt-3 text-2xl leading-none text-white">
+                  <h3 className="mt-3 text-2xl leading-none text-foreground">
                     {item.title}
                   </h3>
                   <p className="mt-3 text-sm leading-7 text-muted">
@@ -52,7 +52,7 @@ export function GroupHistory({ group }: GroupHistoryProps) {
         </div>
 
         <div className="lg:sticky lg:top-28">
-          <div className="grain-mask overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(145deg,rgba(138,30,44,0.18),rgba(10,10,10,0.96))]">
+          <div className="grain-mask overflow-hidden rounded-[2rem] border border-line surface-warm">
             <div className="relative aspect-[4/5] sm:aspect-[16/10] lg:aspect-[4/5]">
               <Image
                 src={group.historyImage}
@@ -64,14 +64,14 @@ export function GroupHistory({ group }: GroupHistoryProps) {
               <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.06),rgba(0,0,0,0.56))]" />
             </div>
 
-            <div className="border-t border-white/10 p-5 sm:p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.35em] text-orange-200/75">
-                Proceso abierto
+            <div className="border-t border-line p-5 sm:p-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
+                Nuestra sala
               </p>
               <p className="mt-3 text-sm leading-7 text-muted">
-                Cada obra se construye desde materiales vivos: notas, escenas en
-                prueba, cuerpos disponibles y decisiones que aparecen al poner el
-                trabajo en comun.
+                Ensayamos y hacemos funciones en la Biblioteca Cabrera, Falucho
+                780. Cuando la sala nos queda chica, otros grupos amigos nos
+                abren sus puertas.
               </p>
             </div>
           </div>

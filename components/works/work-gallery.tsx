@@ -17,9 +17,9 @@ export function WorkGallery({ work }: WorkGalleryProps) {
     <section className="section-divider section-space">
       <Container>
         <SectionHeader
-          eyebrow="Galeria"
-          title="Imagenes de escena, proceso y atmosfera de la obra."
-          description="La grilla se mantiene flexible para crecer con registros de escena, prensa o proceso sin cambiar la estructura base."
+          eyebrow="Galería"
+          title="Imágenes de la obra."
+          description="Escenas, ensayos y detrás de escena."
         />
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -27,7 +27,7 @@ export function WorkGallery({ work }: WorkGalleryProps) {
             <figure
               key={image.src}
               className={cn(
-                "overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/5",
+                "overflow-hidden rounded-[1.75rem] border border-line bg-surface-soft",
                 index === 0 && "sm:col-span-2",
               )}
             >

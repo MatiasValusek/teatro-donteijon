@@ -60,15 +60,15 @@ export default async function ReservationPage({ params }: ReservationPageProps) 
 
   return (
     <section className="section-space">
-      <Container className="grid gap-6 lg:grid-cols-[0.92fr,1.08fr]">
+      <Container className="grid gap-6 lg:grid-cols-[0.92fr_1.08fr]">
         <ReservationSummary item={item} />
         <ReservationForm item={item} />
       </Container>
 
       <Container className="mt-6">
         <EmptyState
-          title="Necesitas otra via de contacto?"
-          description={`Si prefieres resolver la reserva por correo o conversar primero con el grupo, tambien puedes escribir a ${siteConfig.email}.`}
+          title="¿Preferís reservar por teléfono?"
+          description={`También podés reservar llamando al ${siteConfig.phone ?? "teléfono del grupo"}.`}
           action={
             <div className="flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/funciones" variant="secondary" size="md">

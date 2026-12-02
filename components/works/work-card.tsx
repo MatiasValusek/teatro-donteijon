@@ -18,7 +18,7 @@ export function WorkCard({ work }: WorkCardProps) {
       interactive
       className="group flex h-full flex-col overflow-hidden"
     >
-      <div className="relative overflow-hidden rounded-[1.6rem] border border-white/10">
+      <div className="relative overflow-hidden rounded-[1.6rem] border border-line">
         <div className="relative aspect-[4/5]">
           <Image
             src={work.coverImage}
@@ -27,9 +27,9 @@ export function WorkCard({ work }: WorkCardProps) {
             sizes="(min-width: 1280px) 360px, (min-width: 640px) calc(50vw - 2.5rem), calc(100vw - 3rem)"
             className="object-cover transition duration-500 group-hover:scale-[1.04]"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,8,0.08),rgba(8,8,8,0.78))]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,8,0),rgba(8,8,8,0.18))]" />
           <div className="absolute left-4 top-4">
-            <Badge variant={work.status === "active" ? "active" : "archive"}>
+            <Badge variant={work.status === "active" ? "solid" : "soft"}>
               {workStatusLabel[work.status]}
             </Badge>
           </div>
@@ -41,7 +41,7 @@ export function WorkCard({ work }: WorkCardProps) {
           <Badge>{work.genre}</Badge>
           <Badge>{work.durationMinutes} min</Badge>
         </div>
-        <h3 className="mt-4 text-balance text-[2.3rem] leading-none text-white sm:text-4xl">
+        <h3 className="mt-4 text-balance text-[2.3rem] leading-none text-foreground sm:text-4xl">
           {work.title}
         </h3>
         <p className="mt-3 text-sm leading-7 text-muted">

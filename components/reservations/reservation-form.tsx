@@ -31,16 +31,16 @@ export function ReservationForm({ item }: ReservationFormProps) {
   }, [state.status]);
 
   return (
-    <div className="rounded-[2rem] border border-white/10 bg-white/5 p-6 sm:p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.35em] text-orange-200/80">
+    <div className="rounded-[2rem] border border-line bg-surface-soft p-6 sm:p-8">
+      <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
         Datos de reserva
       </p>
-      <h2 className="mt-4 text-4xl leading-none text-white sm:text-5xl">
-        Envia tu consulta.
+      <h2 className="mt-4 text-4xl leading-none text-foreground sm:text-5xl">
+        Reservá tu lugar.
       </h2>
       <p className="mt-5 max-w-2xl text-base leading-8 text-muted">
-        La reserva queda registrada en el panel interno del grupo. Luego VdN
-        puede responder y confirmar por mail, telefono o mensaje directo.
+        Dejanos tus datos y te confirmamos la reserva por mensaje,
+        llamada o mail.
       </p>
 
       <form ref={formRef} action={formAction} className="mt-8 space-y-5">
@@ -67,7 +67,7 @@ export function ReservationForm({ item }: ReservationFormProps) {
         <div className="grid gap-5 sm:grid-cols-2">
           <PublicInputField
             name="phone"
-            label="Telefono"
+            label="Teléfono"
             type="tel"
             placeholder="11 5555 5555"
             error={state.fieldErrors?.phone}
@@ -91,18 +91,17 @@ export function ReservationForm({ item }: ReservationFormProps) {
           error={state.fieldErrors?.message}
         />
 
-        <div className="rounded-[1.5rem] border border-white/10 bg-black/25 p-4">
+        <div className="rounded-[1.5rem] border border-line bg-inset p-4">
           <p className="text-sm leading-7 text-muted">
-            La web registra la solicitud, pero la confirmacion final sigue siendo
-            manual. Si necesitas una respuesta urgente, tambien puedes escribir
-            por los canales generales del grupo.
+            La reserva queda confirmada cuando te respondemos. Si es urgente,
+            llamá al 2314-610010.
           </p>
         </div>
 
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex min-h-12 items-center justify-center rounded-full bg-[linear-gradient(135deg,#f45c2c,#ff8e3c)] px-6 text-base font-semibold text-zinc-950 transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-75"
+          className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 text-base font-semibold text-white transition hover:bg-accent-deep disabled:cursor-not-allowed disabled:opacity-75"
         >
           {isPending ? "Enviando..." : "Enviar reserva"}
         </button>

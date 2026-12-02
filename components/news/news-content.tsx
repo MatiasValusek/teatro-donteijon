@@ -36,7 +36,7 @@ export function NewsContent({ post }: NewsContentProps) {
               {post.gallery.map((image) => (
                 <div
                   key={image.src}
-                  className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-black/40"
+                  className="overflow-hidden rounded-[1.75rem] border border-line bg-inset"
                 >
                   <div className="relative aspect-[4/3]">
                     <Image

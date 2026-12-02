@@ -7,7 +7,7 @@ export default function NotFound() {
     <section className="section-space">
       <Container>
         <EmptyState
-          title="No encontramos la pagina que buscas."
+          title="No encontramos la página que buscas."
           description="Puede que la ruta haya cambiado, el contenido ya no este publicado o el enlace este incompleto."
           action={
             <div className="flex flex-col gap-3 sm:flex-row">

@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site";
 
-const siteUrl = "https://vamosdenuevo.ar";
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://teatro-donteijon.vercel.app")
+).replace(/\/$/, "");
 const locale = "es_AR";
 const defaultOgImagePath = "/opengraph-image";
 const defaultTwitterImagePath = "/twitter-image";

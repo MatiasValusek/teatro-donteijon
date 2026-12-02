@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import type { AdminFormState } from "./form-state";
 import {
   ensureRequired,
@@ -46,6 +46,9 @@ function parseMemberPayload(formData: FormData) {
 }
 
 function memberErrorState(error: unknown): AdminFormState {
+  // redirect() lanza una excepcion interna de Next: hay que dejarla pasar.
+  unstable_rethrow(error);
+
   return {
     error: getSupabaseErrorMessage(error, "No se pudo guardar el integrante."),
   };
@@ -74,6 +77,8 @@ export async function createMember(
     }
 
     revalidatePath("/admin");
+
+    revalidatePath("/", "layout");
     revalidatePath("/admin/integrantes");
     revalidatePath("/nosotros");
     redirect(`/admin/integrantes/${data.id}?saved=1`);
@@ -120,6 +125,8 @@ export async function updateMember(
     }
 
     revalidatePath("/admin");
+
+    revalidatePath("/", "layout");
     revalidatePath("/admin/integrantes");
     revalidatePath("/nosotros");
     redirect(`/admin/integrantes/${data.id}?saved=1`);

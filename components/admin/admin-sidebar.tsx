@@ -13,12 +13,12 @@ export function AdminSidebar({ onNavigate }: AdminSidebarProps) {
   const pathname = usePathname();
 
   return (
-    <aside className="rounded-[2rem] border border-white/10 bg-[linear-gradient(180deg,rgba(15,15,15,0.96),rgba(10,10,10,0.92))] p-4 shadow-[0_22px_70px_rgba(0,0,0,0.24)]">
-      <div className="border-b border-white/10 px-2 pb-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.32em] text-orange-200/80">
+    <aside className="rounded-[2rem] border border-line surface-card p-4 shadow-[0_22px_70px_rgba(60,35,20,0.08)]">
+      <div className="border-b border-line px-2 pb-4">
+        <p className="text-xs font-semibold uppercase tracking-[0.32em] text-eyebrow">
           VdN admin
         </p>
-        <h1 className="mt-3 font-display text-4xl leading-none text-white">
+        <h1 className="mt-3 font-display text-4xl leading-none text-foreground">
           Panel interno
         </h1>
         <p className="mt-3 text-sm leading-7 text-muted">
@@ -39,8 +39,8 @@ export function AdminSidebar({ onNavigate }: AdminSidebarProps) {
               className={cn(
                 "rounded-[1.2rem] px-4 py-3 text-sm font-medium transition-colors focus-visible:outline-none",
                 active
-                  ? "bg-[linear-gradient(135deg,rgba(244,92,44,0.18),rgba(255,255,255,0.08))] text-white"
-                  : "text-muted hover:bg-white/6 hover:text-white",
+                  ? "bg-accent/10 text-accent-deep text-foreground"
+                  : "text-muted hover:bg-foreground/5 hover:text-foreground",
               )}
             >
               <span className="block">{item.label}</span>

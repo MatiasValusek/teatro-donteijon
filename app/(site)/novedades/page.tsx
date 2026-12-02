@@ -8,6 +8,9 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { getPublishedNews } from "@/lib/queries";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
+// Refresca la cartelera cada 5 minutos para que las fechas pasadas dejen de aparecer.
+export const revalidate = 300;
+
 export const metadata: Metadata = createPageMetadata({
   title: "Novedades",
   description:
@@ -41,7 +44,7 @@ export default async function NovedadesPage() {
           ) : !hasPosts ? (
             <EmptyState
               title="No hay novedades publicadas en este momento."
-              description="Las publicaciones visibles van a aparecer aca apenas queden listas desde el panel."
+              description="Seguinos en Instagram para enterarte de todo."
               action={
                 <ButtonLink href="/contacto" variant="secondary" size="md">
                   Contactar al grupo

@@ -7,6 +7,9 @@ import { PageIntro } from "@/components/ui/page-intro";
 import { getPublishedWorks } from "@/lib/queries";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
+// Refresca la cartelera cada 5 minutos para que las fechas pasadas dejen de aparecer.
+export const revalidate = 300;
+
 export const metadata: Metadata = createPageMetadata({
   title: "Obras",
   description:
@@ -21,8 +24,8 @@ export default async function ObrasPage() {
     <>
       <PageIntro
         eyebrow="Obras"
-        title="Obras en cartel y archivo reciente del grupo."
-        description="Un repertorio ordenado para navegar obras publicadas con cards reutilizables, rutas claras y una base consistente entre UI y datos."
+        title="Obras en cartel y repertorio del grupo."
+        description="Las obras que estamos presentando y las que ya pasaron por nuestra sala."
       />
 
       <section className="section-divider section-space">
@@ -32,7 +35,7 @@ export default async function ObrasPage() {
           ) : (
             <EmptyState
               title="No hay obras publicadas en este momento."
-              description="Cuando el repertorio tenga contenido visible, esta pagina lo va a mostrar automaticamente dentro del mismo sistema visual."
+              description="Muy pronto vas a encontrar acá el repertorio del grupo."
               action={
                 <ButtonLink href="/contacto" variant="secondary" size="md">
                   Contactar al grupo

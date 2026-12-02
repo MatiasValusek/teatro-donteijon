@@ -5,7 +5,7 @@ import { Panel } from "@/components/ui/panel";
 import {
   getFunctionReservationHref,
   getFunctionReservationLabel,
-  hasExternalReservation,
+  isWebReservationLink,
 } from "@/lib/reservations";
 import { formatLongDate } from "@/lib/utils";
 import type { FunctionEventWithWork } from "@/types/content";
@@ -25,8 +25,8 @@ export function FunctionCard({ item }: FunctionCardProps) {
       interactive
       className="h-full overflow-hidden"
     >
-      <div className="grid gap-4 sm:grid-cols-[6.5rem,1fr] sm:items-start">
-        <div className="relative overflow-hidden rounded-[1.4rem] border border-white/10">
+      <div className="grid gap-4 sm:grid-cols-[6.5rem_1fr] sm:items-start">
+        <div className="relative overflow-hidden rounded-[1.4rem] border border-line">
           <div className="relative aspect-[4/5]">
             <Image
               src={work.coverImage}
@@ -45,13 +45,13 @@ export function FunctionCard({ item }: FunctionCardProps) {
             <Badge>{work.genre}</Badge>
           </div>
 
-          <h3 className="mt-4 text-balance text-3xl leading-none text-white">
+          <h3 className="mt-4 text-balance text-3xl leading-none text-foreground">
             {work.title}
           </h3>
-          <p className="mt-3 text-sm uppercase tracking-[0.28em] text-orange-100">
+          <p className="mt-3 text-sm uppercase tracking-[0.28em] text-accent-text">
             {formatLongDate(event.date)}
           </p>
-          <p className="mt-3 text-lg text-white">{event.venueName}</p>
+          <p className="mt-3 text-lg text-foreground">{event.venueName}</p>
           <p className="mt-2 text-sm leading-7 text-muted">
             {event.venueAddress}
           </p>
@@ -61,7 +61,7 @@ export function FunctionCard({ item }: FunctionCardProps) {
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <ButtonLink
           href={getFunctionReservationHref(event)}
-          external={hasExternalReservation(event)}
+          external={isWebReservationLink(getFunctionReservationHref(event))}
           size="md"
         >
           {getFunctionReservationLabel(event)}

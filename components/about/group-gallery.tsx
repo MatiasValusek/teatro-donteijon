@@ -41,8 +41,8 @@ export function GroupGallery({ images }: GroupGalleryProps) {
     <SectionShell
       id="galeria"
       eyebrow="Ensayos, escena y backstage"
-      title="Imagenes del grupo cuando la obra todavia esta ocurriendo."
-      description="Una grilla sobria y flexible para mostrar ensayos, materiales de proceso, escena y encuentros del grupo sin depender de sliders pesados."
+      title="El grupo en escena y detrás de escena."
+      description="Ensayos, funciones y momentos compartidos."
     >
       <Container className="grid gap-4 md:grid-cols-2 xl:grid-cols-12">
         {images.length > 0 ? (
@@ -50,7 +50,7 @@ export function GroupGallery({ images }: GroupGalleryProps) {
             <article
               key={image.id}
               className={cn(
-                "group overflow-hidden rounded-[1.8rem] border border-white/10 bg-black/40",
+                "group overflow-hidden rounded-[1.8rem] border border-line bg-inset",
                 layoutClasses[index] ?? "xl:col-span-4",
               )}
             >
@@ -72,10 +72,10 @@ export function GroupGallery({ images }: GroupGalleryProps) {
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.06),rgba(0,0,0,0.68))]" />
                 <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.32em] text-orange-200/75">
+                  <p className="text-xs font-semibold uppercase tracking-[0.32em] text-eyebrow">
                     {image.category}
                   </p>
-                  <p className="mt-3 max-w-xl text-sm leading-7 text-white/88">
+                  <p className="mt-3 max-w-xl text-sm leading-7 text-foreground/90">
                     {image.caption}
                   </p>
                 </div>
@@ -85,8 +85,8 @@ export function GroupGallery({ images }: GroupGalleryProps) {
         ) : (
           <div className="md:col-span-2 xl:col-span-12">
             <EmptyState
-              title="Todavia no hay imagenes publicadas."
-              description="La galeria del grupo va a aparecer aca en cuanto haya material visible cargado."
+              title="Todavía no hay imágenes publicadas."
+              description="Muy pronto vas a ver acá fotos del grupo."
             />
           </div>
         )}

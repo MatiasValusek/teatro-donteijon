@@ -17,10 +17,10 @@ export function AdminActions({
   pendingLabel,
 }: AdminActionsProps) {
   return (
-    <div className="flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:justify-end">
+    <div className="flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:justify-end">
       <Link
         href={cancelHref}
-        className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/12 bg-white/6 px-5 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-none"
+        className="inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-surface-soft px-5 text-sm font-semibold text-foreground hover:bg-foreground/5 focus-visible:outline-none"
       >
         {cancelLabel}
       </Link>
@@ -47,7 +47,7 @@ function AdminSubmitButton({
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex min-h-11 items-center justify-center rounded-full bg-[linear-gradient(135deg,#f45c2c,#ff8e3c)] px-5 text-sm font-semibold text-zinc-950 shadow-[0_18px_60px_rgba(244,92,44,0.2)] hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-65"
+      className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-5 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(195,38,45,0.22)] hover:bg-accent-deep disabled:cursor-not-allowed disabled:opacity-65"
     >
       {pending ? pendingLabel : submitLabel}
     </button>

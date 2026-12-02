@@ -22,18 +22,18 @@ export function ContactItem({
       href={href}
       target={href.startsWith("http") ? "_blank" : undefined}
       rel={href.startsWith("http") ? "noreferrer" : undefined}
-      className="text-base leading-7 text-white hover:text-orange-100 focus-visible:outline-none"
+      className="text-base leading-7 text-foreground hover:text-accent-text focus-visible:outline-none"
     >
       {value}
     </a>
   ) : (
-    <p className="text-base leading-7 text-white">{value}</p>
+    <p className="text-base leading-7 text-foreground">{value}</p>
   );
 
   if (variant === "inline") {
     return (
       <div className={cn("space-y-1", className)}>
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange-200/70">
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-eyebrow">
           {label}
         </p>
         {content}
@@ -45,11 +45,11 @@ export function ContactItem({
   return (
     <article
       className={cn(
-        "rounded-[1.5rem] border border-white/10 bg-[linear-gradient(145deg,rgba(255,255,255,0.05),rgba(12,12,12,0.95))] p-5",
+        "rounded-[1.5rem] border border-line surface-card p-5",
         className,
       )}
     >
-      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange-200/70">
+      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-eyebrow">
         {label}
       </p>
       <div className="mt-3">{content}</div>

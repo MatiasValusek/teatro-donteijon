@@ -11,13 +11,13 @@ export function ContactHero({ topics }: ContactHeroProps) {
     <PageHero
       eyebrow="Contacto"
       title="Contacto"
-      description="Queres comunicarte con Vamos de Nuevo? Escribinos para funciones, prensa, talleres o propuestas. La pagina queda clara hoy y lista para sumar logica real despues."
+      description="¿Querés comunicarte con Vamos de Nuevo? Escribinos para reservas, funciones, prensa o propuestas. Para reservar, también podés llamar al 2314-610010."
       aside={
         <Panel className="max-w-sm rounded-[1.8rem]" variant="warm">
           <p className="section-eyebrow">Canales</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {topics.map((topic) => (
-              <Badge key={topic} variant="soft" className="bg-black/30 text-orange-100/85">
+              <Badge key={topic} variant="soft" className="bg-inset text-accent-text">
                 {topic}
               </Badge>
             ))}

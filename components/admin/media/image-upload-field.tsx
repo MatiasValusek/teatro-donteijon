@@ -71,17 +71,17 @@ export function ImageUploadField({
 
   return (
     <div className="grid gap-2">
-      <span className="text-sm font-medium text-white">
+      <span className="text-sm font-medium text-foreground">
         {label}
-        {required ? <span className="text-orange-200"> *</span> : null}
+        {required ? <span className="text-eyebrow"> *</span> : null}
       </span>
 
       <input name={name} type="hidden" value={value} />
 
       <div
         className={cn(
-          "grid gap-4 rounded-[1.35rem] border bg-black/20 p-4 lg:grid-cols-[minmax(0,1fr),18rem]",
-          error ? "border-red-400/50" : "border-white/10",
+          "grid gap-4 rounded-[1.35rem] border bg-inset p-4 lg:grid-cols-[minmax(0,1fr)_18rem]",
+          error ? "border-red-400/50" : "border-line",
         )}
       >
         <div className="grid gap-3">
@@ -96,8 +96,8 @@ export function ImageUploadField({
             required={required}
             placeholder={`Pega una URL o usa Storage en ${folder}/...`}
             className={cn(
-              "min-h-12 rounded-[1.1rem] border bg-black/35 px-4 text-sm text-white placeholder:text-muted/55",
-              error ? "border-red-400/60" : "border-white/10",
+              "min-h-12 rounded-[1.1rem] border bg-inset px-4 text-sm text-foreground placeholder:text-muted/55",
+              error ? "border-red-400/60" : "border-line",
             )}
             aria-invalid={error || uploadError ? true : undefined}
           />
@@ -108,8 +108,8 @@ export function ImageUploadField({
               className={cn(
                 "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border px-4 text-sm font-medium transition",
                 isUploading
-                  ? "cursor-progress border-white/10 bg-white/5 text-muted"
-                  : "border-white/15 bg-white/8 text-white hover:border-white/20 hover:bg-white/12",
+                  ? "cursor-progress border-line bg-surface-soft text-muted"
+                  : "border-line bg-surface-soft text-foreground hover:border-foreground/25 hover:bg-foreground/5",
               )}
             >
               {isUploading ? "Subiendo..." : "Subir imagen"}
@@ -164,7 +164,7 @@ export function ImageUploadField({
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-black/35">
+        <div className="overflow-hidden rounded-[1.2rem] border border-line bg-inset">
           <div className="relative aspect-[4/3]">
             {previewUrl ? (
               <>
@@ -186,9 +186,9 @@ export function ImageUploadField({
       </div>
 
       {uploadError ? (
-        <span className="text-xs leading-6 text-red-200">{uploadError}</span>
+        <span className="text-xs leading-6 text-red-700">{uploadError}</span>
       ) : null}
-      {error ? <span className="text-xs leading-6 text-red-200">{error}</span> : null}
+      {error ? <span className="text-xs leading-6 text-red-700">{error}</span> : null}
     </div>
   );
 }

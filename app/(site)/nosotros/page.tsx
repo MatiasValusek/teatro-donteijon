@@ -9,10 +9,13 @@ import { MembersGrid } from "@/components/about/members-grid";
 import { getGroupGallery, getGroupInfo, getMembers } from "@/lib/queries";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
+// Refresca la cartelera cada 5 minutos para que las fechas pasadas dejen de aparecer.
+export const revalidate = 300;
+
 export const metadata: Metadata = createPageMetadata({
   title: "Nosotros",
   description:
-    "Historia, identidad, integrantes y mirada artistica de Vamos de Nuevo.",
+    "Historia, sala e integrantes de Vamos de Nuevo, grupo de teatro de Bolívar.",
   path: "/nosotros",
   image: "/images/about/about-hero.svg",
   imageAlt: "Imagen institucional de Vamos de Nuevo",

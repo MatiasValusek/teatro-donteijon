@@ -16,8 +16,8 @@ export function WorkFunctions({ work, events }: WorkFunctionsProps) {
       <Container>
         <SectionHeader
           eyebrow="Funciones"
-          title={`Proximas funciones de ${work.title}.`}
-          description="La agenda de cada obra conserva el mismo sistema visual que la cartelera general para que la navegacion se sienta continua."
+          title={`Próximas funciones de ${work.title}.`}
+          description="Fechas, lugar y reservas para ver esta obra."
         />
 
         <div className="mt-8">
@@ -30,7 +30,7 @@ export function WorkFunctions({ work, events }: WorkFunctionsProps) {
           ) : (
             <EmptyState
               title="No hay funciones futuras programadas para esta obra."
-              description="Cuando haya nuevas fechas activas, van a aparecer automaticamente en esta seccion sin cambiar la estructura de la ficha."
+              description="Seguinos en Instagram para enterarte de las próximas fechas."
               action={
                 <ButtonLink href="/funciones" variant="secondary" size="md">
                   Ver funciones generales

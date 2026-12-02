@@ -41,7 +41,7 @@ export function AdminShell({ children }: AdminShellProps) {
         aria-hidden="true"
         onClick={() => setMobileNavOpen(false)}
         className={cn(
-          "fixed inset-0 z-40 bg-black/70 transition-opacity duration-200 lg:hidden",
+          "fixed inset-0 z-40 bg-foreground/40 transition-opacity duration-200 lg:hidden",
           mobileNavOpen
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0",
@@ -63,7 +63,7 @@ export function AdminShell({ children }: AdminShellProps) {
           <button
             type="button"
             onClick={() => setMobileNavOpen(false)}
-            className="absolute right-4 top-4 inline-flex size-10 items-center justify-center rounded-full border border-white/12 bg-black/40 text-white"
+            className="absolute right-4 top-4 inline-flex size-10 items-center justify-center rounded-full border border-line bg-inset text-foreground"
           >
             <span className="sr-only">Cerrar navegacion</span>
             <span aria-hidden="true" className="text-lg leading-none">

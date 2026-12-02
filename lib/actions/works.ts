@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import type { DatabaseEnum } from "@/types/database";
 import type { AdminFormState } from "./form-state";
 import {
@@ -75,6 +75,9 @@ function parseWorkPayload(formData: FormData) {
 }
 
 function workErrorState(error: unknown): AdminFormState {
+  // redirect() lanza una excepcion interna de Next: hay que dejarla pasar.
+  unstable_rethrow(error);
+
   const message = getSupabaseErrorMessage(
     error,
     "No se pudo guardar la obra.",
@@ -116,6 +119,8 @@ export async function createWork(
     }
 
     revalidatePath("/admin");
+
+    revalidatePath("/", "layout");
     revalidatePath("/admin/obras");
     revalidatePath("/obras");
     revalidatePath(`/obras/${data.slug}`);
@@ -163,6 +168,8 @@ export async function updateWork(
     }
 
     revalidatePath("/admin");
+
+    revalidatePath("/", "layout");
     revalidatePath("/admin/obras");
     revalidatePath("/obras");
     revalidatePath(`/obras/${data.slug}`);

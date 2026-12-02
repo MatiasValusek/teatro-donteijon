@@ -20,7 +20,7 @@ export const groupInfo: GroupInfo = {
     "Entendemos la escena como busqueda, repeticion, riesgo y encuentro.",
   heroImage: "/images/about/about-hero.svg",
   historyImage: "/images/about/about-history.svg",
-  contactEmail: siteConfig.email,
+  contactEmail: siteConfig.email ?? "",
   instagramUrl: siteConfig.instagramUrl,
   focusAreas: [
     "Creacion colectiva",

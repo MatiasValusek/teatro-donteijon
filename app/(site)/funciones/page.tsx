@@ -7,6 +7,9 @@ import { Panel } from "@/components/ui/panel";
 import { getUpcomingFunctions } from "@/lib/queries";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
+// Refresca la cartelera cada 5 minutos para que las fechas pasadas dejen de aparecer.
+export const revalidate = 300;
+
 export const metadata: Metadata = createPageMetadata({
   title: "Funciones",
   description:
@@ -45,12 +48,12 @@ export default async function FuncionesPage() {
       <section className="section-divider section-space">
         <Container>
           <Panel variant="cta" padding="lg">
-            <div className="grid gap-6 lg:grid-cols-[1fr,auto] lg:items-end">
+            <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
               <div className="max-w-3xl">
                 <p className="section-eyebrow">
                   Siguiente paso
                 </p>
-                <h2 className="mt-4 text-4xl leading-none text-white sm:text-5xl">
+                <h2 className="mt-4 text-4xl leading-none text-foreground sm:text-5xl">
                   Explora el repertorio o contacta al grupo para funciones,
                   programacion y nuevas fechas.
                 </h2>

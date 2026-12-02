@@ -25,6 +25,9 @@ type WorkDetailPageProps = {
   }>;
 };
 
+// Refresca la cartelera cada 5 minutos para que las fechas pasadas dejen de aparecer.
+export const revalidate = 300;
+
 export async function generateStaticParams() {
   const slugs = await getPublishedWorkSlugs();
 
@@ -81,13 +84,13 @@ export default async function ObraDetallePage({
       <section className="section-divider section-space">
         <Container>
           <Panel variant="cta" padding="lg">
-            <div className="grid gap-6 lg:grid-cols-[1fr,auto] lg:items-end">
+            <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
               <div className="max-w-3xl">
                 <p className="section-eyebrow">
-                  Cierre
+                  Reservas
                 </p>
-                <h2 className="mt-4 text-4xl leading-none text-white sm:text-5xl">
-                  Una ficha lista para crecer con prensa, dossier y reservas reales.
+                <h2 className="mt-4 text-4xl leading-none text-foreground sm:text-5xl">
+                  Reservá llamando al 2314-610010.
                 </h2>
               </div>
 
@@ -95,7 +98,7 @@ export default async function ObraDetallePage({
                 <ButtonLink href="/obras" variant="secondary">
                   Volver a obras
                 </ButtonLink>
-                <ButtonLink href="/funciones">Ver funciones generales</ButtonLink>
+                <ButtonLink href="/funciones">Ver toda la agenda</ButtonLink>
               </div>
             </div>
           </Panel>

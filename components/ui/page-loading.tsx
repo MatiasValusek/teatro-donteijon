@@ -8,7 +8,7 @@ type PageLoadingProps = {
 
 function LoadingCard() {
   return (
-    <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(155deg,rgba(255,255,255,0.04),rgba(12,12,12,0.94))] p-4">
+    <div className="overflow-hidden rounded-[2rem] border border-line surface-card p-4">
       <Skeleton className="aspect-[4/5] w-full rounded-[1.6rem]" />
       <div className="mt-5 space-y-3">
         <Skeleton className="h-4 w-24 rounded-full" />
@@ -36,7 +36,7 @@ export function PageLoading({ variant = "overview" }: PageLoadingProps) {
           <div
             className={cn(
               "grid gap-8",
-              isDetail ? "" : "lg:grid-cols-[1.05fr,0.95fr] lg:items-center",
+              isDetail ? "" : "lg:grid-cols-[1.05fr_0.95fr] lg:items-center",
             )}
           >
             {isDetail ? (

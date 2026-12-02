@@ -13,8 +13,8 @@ export function WorkPreviewSection({ works }: WorkPreviewSectionProps) {
   return (
     <SectionShell
       eyebrow="Obras"
-      title="Piezas pensadas como fichas visuales, no como listados frios."
-      description="La seccion reutiliza cards, rutas por slug y metadatos consistentes para sostener un catalogo claro tambien en mobile."
+      title="Las obras que estamos haciendo."
+      description="Conocé de qué se trata cada obra, quiénes la hacen y cuándo podés verla."
       action={
         <ButtonLink href="/obras" variant="secondary" size="md">
           Entrar a obras
@@ -27,8 +27,8 @@ export function WorkPreviewSection({ works }: WorkPreviewSectionProps) {
         ) : (
           <div className="md:col-span-2 xl:col-span-3">
             <EmptyState
-              title="Todavia no hay obras publicadas."
-              description="Cuando el repertorio tenga contenido visible, esta seccion lo va a reflejar sin cambiar la estructura de la home."
+              title="Todavía no hay obras publicadas."
+              description="Pronto vas a encontrar acá las obras en cartel."
               action={
                 <ButtonLink href="/contacto" variant="secondary" size="md">
                   Contactar al grupo

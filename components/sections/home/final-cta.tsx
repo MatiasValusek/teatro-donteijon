@@ -11,23 +11,22 @@ export function FinalCtaSection() {
           variant="cta"
           padding="lg"
         >
-          <div className="grid gap-8 lg:grid-cols-[1.1fr,0.9fr] lg:items-end">
+          <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
             <div className="max-w-3xl">
-              <p className="section-eyebrow">Cierre de home</p>
-              <h2 className="mt-4 text-4xl leading-none text-white sm:text-5xl lg:text-6xl">
-                Una base firme para seguir sumando agenda, prensa y comunidad.
+              <p className="section-eyebrow">Vamos de nuevo</p>
+              <h2 className="mt-4 text-4xl leading-none text-foreground sm:text-5xl lg:text-6xl">
+                ¿Querés que llevemos una obra a tu escuela o institución?
               </h2>
               <p className="mt-5 max-w-2xl text-base leading-8 text-muted">
-                El sitio ya integra frontend publico, panel admin y Supabase.
-                Desde aca puede crecer con reservas, imagenes y nuevas capas
-                editoriales sin rehacer la base.
+                Hacemos funciones especiales para colegios, bibliotecas y
+                espacios culturales. Escribinos y armamos una fecha juntos.
               </p>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
               <ButtonLink href="/contacto">Contactar al grupo</ButtonLink>
               <ButtonLink href="/nosotros" variant="secondary">
-                Ver identidad del grupo
+                Conocer al grupo
               </ButtonLink>
             </div>
           </div>

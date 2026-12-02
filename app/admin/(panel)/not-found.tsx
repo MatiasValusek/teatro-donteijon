@@ -10,7 +10,7 @@ export default function AdminNotFound() {
         description="El recurso que intentaste abrir no existe o ya no esta disponible en el panel."
       />
 
-      <Panel variant="soft" padding="lg" className="border-dashed border-white/15">
+      <Panel variant="soft" padding="lg" className="border-dashed border-line">
         <p className="max-w-2xl text-sm leading-7 text-muted">
           Revisa el enlace o vuelve al listado correspondiente para seguir
           trabajando.

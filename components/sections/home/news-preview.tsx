@@ -13,8 +13,8 @@ export function NewsPreviewSection({ posts }: NewsPreviewSectionProps) {
   return (
     <SectionShell
       eyebrow="Novedades"
-      title="Noticias, estrenos y movimientos para sostener conversacion."
-      description="La home toma las publicaciones mas recientes y las presenta con la misma estructura editorial que usara la seccion completa."
+      title="Lo que está pasando en el grupo."
+      description="Estrenos, funciones especiales, ensayos y todo lo que vamos haciendo arriba y abajo del escenario."
       action={
         <ButtonLink href="/novedades" variant="secondary" size="md">
           Ir a novedades
@@ -26,8 +26,8 @@ export function NewsPreviewSection({ posts }: NewsPreviewSectionProps) {
           <NewsGrid posts={posts} />
         ) : (
           <EmptyState
-            title="Todavia no hay novedades publicadas."
-            description="La seccion editorial ya esta preparada para mostrar estrenos, anuncios y prensa apenas haya contenido visible."
+            title="Todavía no hay novedades publicadas."
+            description="Muy pronto vas a encontrar acá estrenos, anuncios y novedades del grupo."
             action={
               <ButtonLink href="/contacto" variant="secondary" size="md">
                 Contactar al grupo

@@ -14,12 +14,12 @@ export function NewsHeader({ posts }: NewsHeaderProps) {
   return (
     <PageHero
       eyebrow="Novedades"
-      title="Noticias, estrenos y movimiento del grupo en clave editorial."
-      description="Un espacio para publicar anuncios, festivales, talleres, prensa y procesos con una presencia visual coherente con la identidad de VdN."
+      title="Novedades del grupo"
+      description="Estrenos, funciones especiales, ensayos y anuncios de Vamos de Nuevo."
       aside={
         <div className="grid grid-cols-2 gap-3 sm:max-w-sm">
           <Panel className="rounded-[1.5rem] px-4 py-4" padding="none">
-            <p className="text-2xl font-semibold text-white sm:text-3xl">
+            <p className="text-2xl font-semibold text-foreground sm:text-3xl">
               {String(posts.length).padStart(2, "0")}
             </p>
             <p className="mt-1 text-xs uppercase tracking-[0.24em] text-muted">
@@ -27,7 +27,7 @@ export function NewsHeader({ posts }: NewsHeaderProps) {
             </p>
           </Panel>
           <Panel className="rounded-[1.5rem] px-4 py-4" padding="none">
-            <p className="text-2xl font-semibold text-white sm:text-3xl">
+            <p className="text-2xl font-semibold text-foreground sm:text-3xl">
               {String(categoryCount).padStart(2, "0")}
             </p>
             <p className="mt-1 text-xs uppercase tracking-[0.24em] text-muted">
@@ -39,10 +39,10 @@ export function NewsHeader({ posts }: NewsHeaderProps) {
             padding="none"
             variant="strong"
           >
-            <p className="text-xs uppercase tracking-[0.24em] text-orange-200/75">
+            <p className="text-xs uppercase tracking-[0.24em] text-eyebrow">
               Ultima publicacion
             </p>
-            <p className="mt-2 text-sm leading-7 text-white">
+            <p className="mt-2 text-sm leading-7 text-foreground">
               {latestDate ?? "Sin publicaciones"}
             </p>
           </Panel>

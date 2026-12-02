@@ -2,7 +2,6 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { Panel } from "@/components/ui/panel";
-import { siteConfig } from "@/lib/site";
 import { workStatusLabel } from "@/lib/theme";
 import { formatLongDate } from "@/lib/utils";
 import type { FunctionEventWithWork, Work } from "@/types/content";
@@ -27,24 +26,24 @@ export function HeroSection({ works, upcomingItems }: HeroSectionProps) {
 
   return (
     <section className="relative overflow-hidden page-hero-space">
-      <Container className="grid gap-10 lg:grid-cols-[1.05fr,0.95fr] lg:items-center">
+      <Container className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
         <div className="max-w-2xl">
           <p className="section-eyebrow">
-            Teatro independiente en movimiento
+            Grupo de teatro · Bolívar
           </p>
-          <h1 className="mt-5 text-balance text-[3rem] leading-[0.92] text-white sm:text-[4.4rem] lg:text-[5.5rem]">
-            Una presencia digital para una escena intensa, movil y viva.
+          <h1 className="mt-5 text-balance text-[3rem] leading-[0.92] text-foreground sm:text-[4.4rem] lg:text-[5.5rem]">
+            Vamos de <span className="text-accent">Nuevo</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-8 text-muted sm:text-lg">
-            {siteConfig.name} sostiene una web pensada primero para celular, con
-            una identidad teatral contemporanea, calida y una base tecnica lista
-            para crecer sin perder claridad.
+            Hacemos teatro en Bolívar desde nuestra sala de la Biblioteca
+            Cabrera. Estrenos, funciones para escuelas y obras que van y
+            vuelven a escena, una y otra vez.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/funciones">Proximas funciones</ButtonLink>
+            <ButtonLink href="/funciones">Próximas funciones</ButtonLink>
             <ButtonLink href="/obras" variant="secondary">
-              Explorar obras
+              Ver obras
             </ButtonLink>
           </div>
 
@@ -59,7 +58,7 @@ export function HeroSection({ works, upcomingItems }: HeroSectionProps) {
                 }
                 padding="none"
               >
-                <p className="text-2xl font-semibold text-white sm:text-3xl">
+                <p className="text-2xl font-semibold text-foreground sm:text-3xl">
                   {item.value}
                 </p>
                 <p className="mt-1 text-xs uppercase tracking-[0.24em] text-muted">
@@ -71,15 +70,14 @@ export function HeroSection({ works, upcomingItems }: HeroSectionProps) {
         </div>
 
         <div className="relative">
-          <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(255,135,67,0.32),transparent_65%)] blur-3xl" />
           <Panel className="grain-mask relative overflow-hidden rounded-[2.4rem] p-5 sm:p-7" variant="warm">
-            <Panel className="rounded-[1.8rem]" variant="inset">
+            <Panel className="rounded-[1.8rem]" variant="strong">
               <p className="section-eyebrow">
                 En foco
               </p>
               {featuredWork ? (
                 <>
-                  <h2 className="mt-3 text-balance text-3xl leading-none text-white sm:text-4xl">
+                  <h2 className="mt-3 text-balance text-3xl leading-none text-foreground sm:text-4xl">
                     {featuredWork.title}
                   </h2>
                   <p className="mt-3 text-sm leading-7 text-muted">
@@ -94,54 +92,52 @@ export function HeroSection({ works, upcomingItems }: HeroSectionProps) {
                 </>
               ) : (
                 <>
-                  <h2 className="mt-3 text-balance text-3xl leading-none text-white sm:text-4xl">
-                    Catalogo en actualizacion
+                  <h2 className="mt-3 text-balance text-3xl leading-none text-foreground sm:text-4xl">
+                    Nuevas obras en camino
                   </h2>
                   <p className="mt-3 text-sm leading-7 text-muted">
-                    La home ya esta preparada para mostrar repertorio y agenda en
-                    cuanto haya contenido publico disponible.
+                    Estamos ensayando lo próximo. Seguinos en Instagram para
+                    enterarte primero.
                   </p>
                 </>
               )}
             </Panel>
 
-            <div className="mt-4 grid gap-4 sm:grid-cols-[0.9fr,1.1fr]">
+            <div className="mt-4 grid gap-4 sm:grid-cols-[0.9fr_1.1fr]">
               <Panel className="rounded-[1.8rem]" variant="soft">
                 <p className="section-eyebrow">
-                  Proxima fecha
+                  Próxima fecha
                 </p>
                 {nextItem ? (
                   <>
-                    <p className="mt-3 text-xl text-white">
+                    <p className="mt-3 text-xl text-foreground">
                       {formatLongDate(nextItem.event.date)}
                     </p>
                     <p className="mt-1 text-sm text-muted">
                       {nextItem.event.venueName}
                     </p>
-                    <p className="mt-4 text-sm uppercase tracking-[0.28em] text-orange-100">
+                    <p className="mt-4 text-sm uppercase tracking-[0.28em] text-accent-text">
                       {nextItem.event.time} hs
                     </p>
                   </>
                 ) : (
                   <>
-                    <p className="mt-3 text-xl text-white">
-                      Agenda en actualizacion
+                    <p className="mt-3 text-xl text-foreground">
+                      Pronto, nuevas fechas
                     </p>
                     <p className="mt-1 text-sm text-muted">
-                      Las proximas fechas apareceran automaticamente cuando haya
-                      funciones activas publicadas.
+                      Estamos armando la próxima temporada.
                     </p>
                   </>
                 )}
               </Panel>
 
-              <blockquote className="rounded-[1.8rem] border border-white/10 bg-[linear-gradient(145deg,rgba(244,92,44,0.14),rgba(18,18,18,0.9))] p-5">
-                <p className="text-2xl leading-tight text-white sm:text-[2rem]">
-                  Cada obra busca encender una conversacion antes, durante y
-                  despues del aplauso.
+              <blockquote className="rounded-[1.8rem] border border-line surface-warm p-5">
+                <p className="text-2xl leading-tight text-foreground sm:text-[2rem]">
+                  Cada función es una excusa para volver a encontrarnos.
                 </p>
-                <footer className="mt-4 text-xs uppercase tracking-[0.32em] text-orange-200/75">
-                  Manifiesto VdN
+                <footer className="mt-4 text-xs uppercase tracking-[0.32em] text-eyebrow">
+                  Vamos de Nuevo
                 </footer>
               </blockquote>
             </div>
