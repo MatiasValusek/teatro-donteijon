@@ -27,7 +27,7 @@ export function SectionHeader({
   return (
     <div
       className={cn(
-        "flex flex-col gap-6 md:flex-row md:items-end md:justify-between",
+        "flex flex-col gap-4 sm:gap-6 md:flex-row md:items-end md:justify-between",
         className,
       )}
     >
@@ -35,7 +35,7 @@ export function SectionHeader({
         <p className="section-eyebrow">{eyebrow}</p>
         <Heading
           className={cn(
-            "mt-4 text-balance text-3xl leading-tight text-foreground sm:text-4xl lg:text-[2.75rem]",
+            "mt-3 text-balance text-[1.7rem] leading-tight text-foreground sm:mt-4 sm:text-4xl lg:text-[2.75rem]",
             titleClassName,
           )}
         >
@@ -43,7 +43,7 @@ export function SectionHeader({
         </Heading>
         <p
           className={cn(
-            "mt-4 max-w-2xl text-base leading-7 text-muted",
+            "mt-2 max-w-2xl text-sm leading-6 text-muted sm:mt-4 sm:text-base sm:leading-7",
             descriptionClassName,
           )}
         >

@@ -4,7 +4,6 @@ import { FinalCtaSection } from "@/components/sections/home/final-cta";
 import { HeroSection } from "@/components/sections/home/hero-section";
 import { NewsPreviewSection } from "@/components/sections/home/news-preview";
 import { PerformancePreviewSection } from "@/components/sections/home/performance-preview";
-import { WorkPreviewSection } from "@/components/sections/home/work-preview";
 import { getPublishedNews, getPublishedWorks, getUpcomingFunctions } from "@/lib/queries";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
@@ -30,9 +29,8 @@ export default async function HomePage() {
     <>
       <HeroSection works={activeWorks} upcomingItems={upcomingItems} />
       <CompanyPreviewSection />
-      <PerformancePreviewSection items={upcomingItems.slice(0, 3)} />
-      <WorkPreviewSection works={activeWorks.slice(0, 3)} />
-      <NewsPreviewSection posts={newsPosts.slice(0, 3)} />
+      <PerformancePreviewSection items={upcomingItems.slice(0, 6)} />
+      <NewsPreviewSection posts={newsPosts.slice(0, 6)} />
       <FinalCtaSection />
     </>
   );

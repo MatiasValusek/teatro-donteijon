@@ -21,7 +21,7 @@ export function SectionShell({
 }: SectionShellProps) {
   return (
     <section id={id} className="section-divider section-space">
-      <Container className="mb-10 md:mb-12">
+      <Container className="mb-6 sm:mb-10 md:mb-12">
         <SectionHeader
           eyebrow={eyebrow}
           title={title}

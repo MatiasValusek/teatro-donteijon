@@ -135,19 +135,29 @@ html {
 }
 
 @layer components {
+  /* En celular el espaciado es más compacto; desde sm se restablece. */
   .page-hero-space {
-    padding-top: 3rem;
-    padding-bottom: 2rem;
+    padding-top: 2rem;
+    padding-bottom: 1.5rem;
   }
 
   .page-hero-space-compact {
-    padding-top: 2rem;
-    padding-bottom: 2rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
   }
 
   .section-space {
-    padding-top: 4rem;
-    padding-bottom: 4rem;
+    padding-top: 2.75rem;
+    padding-bottom: 2.75rem;
+  }
+
+  /* Oculta la barra de scroll sin perder el desplazamiento (carruseles). */
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 
   /* Etiqueta pequeña tipo "pill" sobre los títulos de sección. */

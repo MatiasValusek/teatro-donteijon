@@ -1,5 +1,6 @@
-import { NewsGrid } from "@/components/news/news-grid";
+import { NewsCompactCard } from "@/components/news/news-compact-card";
 import { ButtonLink } from "@/components/ui/button-link";
+import { Carousel } from "@/components/ui/carousel";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SectionShell } from "@/components/ui/section-shell";
@@ -23,7 +24,11 @@ export function NewsPreviewSection({ posts }: NewsPreviewSectionProps) {
     >
       <Container>
         {posts.length > 0 ? (
-          <NewsGrid posts={posts} />
+          <Carousel label="Últimas novedades">
+            {posts.map((post) => (
+              <NewsCompactCard key={post.id} post={post} />
+            ))}
+          </Carousel>
         ) : (
           <EmptyState
             title="Todavía no hay novedades publicadas."

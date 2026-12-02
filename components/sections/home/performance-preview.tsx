@@ -1,5 +1,6 @@
-import { FunctionEventCard } from "@/components/functions/function-event-card";
+import { FunctionCompactCard } from "@/components/functions/function-compact-card";
 import { ButtonLink } from "@/components/ui/button-link";
+import { Carousel } from "@/components/ui/carousel";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SectionShell } from "@/components/ui/section-shell";
@@ -23,27 +24,26 @@ export function PerformancePreviewSection({
         </ButtonLink>
       }
     >
-      <Container className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <Container>
         {items.length > 0 ? (
-          items.map((item) => (
-            <FunctionEventCard
-              key={item.event.id}
-              event={item.event}
-              workTitle={item.work.title}
-            />
-          ))
+          <Carousel
+            label="Próximas funciones"
+            itemClassName="basis-[78%] sm:basis-[45%] lg:basis-[calc((100%-3rem)/4)]"
+          >
+            {items.map((item) => (
+              <FunctionCompactCard key={item.event.id} item={item} />
+            ))}
+          </Carousel>
         ) : (
-          <div className="md:col-span-2 xl:col-span-3">
-            <EmptyState
-              title="Todavía no hay funciones publicadas."
-              description="Seguinos en Instagram para enterarte de las próximas fechas."
-              action={
-                <ButtonLink href="/contacto" variant="secondary" size="md">
-                  Contactar al grupo
-                </ButtonLink>
-              }
-            />
-          </div>
+          <EmptyState
+            title="Todavía no hay funciones publicadas."
+            description="Seguinos en Instagram para enterarte de las próximas fechas."
+            action={
+              <ButtonLink href="/contacto" variant="secondary" size="md">
+                Contactar al grupo
+              </ButtonLink>
+            }
+          />
         )}
       </Container>
     </SectionShell>
