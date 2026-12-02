@@ -4,7 +4,7 @@ import { FunctionsList } from "@/components/functions/functions-list";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { Panel } from "@/components/ui/panel";
-import { getUpcomingFunctions } from "@/lib/queries";
+import { getGroupPhone, getUpcomingFunctions } from "@/lib/queries";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 // Refresca la cartelera cada 5 minutos para que las fechas pasadas dejen de aparecer.
@@ -18,7 +18,10 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 export default async function FuncionesPage() {
-  const upcomingItems = await getUpcomingFunctions();
+  const [upcomingItems, phone] = await Promise.all([
+    getUpcomingFunctions(),
+    getGroupPhone(),
+  ]);
 
   const filterWorks = Array.from(
     new Map(
@@ -41,7 +44,7 @@ export default async function FuncionesPage() {
 
       <section className="section-divider section-space">
         <Container>
-          <FunctionsList items={upcomingItems} works={filterWorks} />
+          <FunctionsList items={upcomingItems} works={filterWorks} phone={phone} />
         </Container>
       </section>
 

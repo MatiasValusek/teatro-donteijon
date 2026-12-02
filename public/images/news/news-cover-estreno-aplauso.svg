@@ -1,48 +1,32 @@
 <svg width="1400" height="900" viewBox="0 0 1400 900" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1400" height="900" fill="#090909"/>
-  <rect width="1400" height="900" fill="url(#bg)"/>
-  <ellipse cx="320" cy="168" rx="250" ry="150" fill="url(#warmGlow)" opacity="0.82"/>
-  <ellipse cx="1080" cy="206" rx="240" ry="160" fill="url(#emberGlow)" opacity="0.58"/>
-  <path d="M0 616C164 566 336 540 560 552C776 564 1004 614 1400 736V900H0V616Z" fill="url(#floor)"/>
-  <path d="M164 0H288V900H164V0Z" fill="url(#curtainLeft)" opacity="0.64"/>
-  <path d="M1112 0H1236V900H1112V0Z" fill="url(#curtainRight)" opacity="0.64"/>
-  <path d="M530 126C620 126 706 166 804 242L670 620C540 524 444 410 420 288C446 186 486 126 530 126Z" fill="url(#beam)" opacity="0.58"/>
-  <path d="M266 790C286 656 338 548 408 548C476 548 530 656 548 790H266Z" fill="#2A1714"/>
-  <path d="M536 812C562 620 652 470 760 470C866 470 956 620 982 812H536Z" fill="#3B1815"/>
-  <path d="M964 798C984 676 1036 578 1102 578C1166 578 1218 676 1238 798H964Z" fill="#261514"/>
-  <circle cx="410" cy="486" r="78" fill="#D48A63"/>
-  <circle cx="760" cy="392" r="100" fill="#E6A46E"/>
-  <circle cx="1102" cy="520" r="72" fill="#C56850"/>
-  <path d="M0 774C222 708 456 684 718 690C946 694 1168 726 1400 810V900H0V774Z" fill="#0C0C0C"/>
-  <defs>
-    <linearGradient id="bg" x1="700" y1="0" x2="700" y2="900" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#1A1010"/>
-      <stop offset="0.46" stop-color="#121010"/>
-      <stop offset="1" stop-color="#090909"/>
-    </linearGradient>
-    <radialGradient id="warmGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(320 168) rotate(90) scale(150 250)">
-      <stop stop-color="#FFB56D"/>
-      <stop offset="1" stop-color="#FFB56D" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="emberGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1080 206) rotate(90) scale(160 240)">
-      <stop stop-color="#A92D31"/>
-      <stop offset="1" stop-color="#A92D31" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="floor" x1="700" y1="552" x2="700" y2="900" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#1B1311"/>
-      <stop offset="1" stop-color="#0B0B0B"/>
-    </linearGradient>
-    <linearGradient id="curtainLeft" x1="226" y1="0" x2="226" y2="900" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#601B1F"/>
-      <stop offset="1" stop-color="#170C0D"/>
-    </linearGradient>
-    <linearGradient id="curtainRight" x1="1174" y1="0" x2="1174" y2="900" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#601B1F"/>
-      <stop offset="1" stop-color="#170C0D"/>
-    </linearGradient>
-    <linearGradient id="beam" x1="612" y1="126" x2="612" y2="620" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#F5B76A"/>
-      <stop offset="1" stop-color="#F5B76A" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
+  <rect width="1400" height="900" fill="#F3E4C7"/>
+  <!-- luz de escena -->
+  <circle cx="700" cy="360" r="300" fill="#E2A62B"/>
+  <circle cx="700" cy="360" r="230" fill="#FBF6EF"/>
+  <!-- telón -->
+  <path d="M0 0h360c-30 160-40 420 0 700H0V0z" fill="#C3262D"/>
+  <path d="M1400 0h-360c30 160 40 420 0 700h360V0z" fill="#C3262D"/>
+  <path d="M120 0c-20 220-20 480 0 700M240 0c-24 220-24 480 0 700M1160 0c20 220 20 480 0 700M1280 0c24 220 24 480 0 700" stroke="#8F1D24" stroke-width="10" stroke-linecap="round"/>
+  <path d="M0 0h1400v70c-120 30-240 30-350 0-120 30-240 30-350 0-120 30-240 30-350 0-120 30-240 30-350 0V0z" fill="#8F1D24"/>
+  <!-- escenario -->
+  <rect y="700" width="1400" height="200" fill="#8F1D24"/>
+  <rect y="700" width="1400" height="18" fill="#E2A62B"/>
+  <!-- manos que aplauden -->
+  <g transform="translate(560 300) rotate(-14 90 110)">
+    <rect x="40" y="20" width="96" height="190" rx="48" fill="#C3262D"/>
+    <rect x="40" y="170" width="96" height="70" rx="20" fill="#8F1D24"/>
+  </g>
+  <g transform="translate(660 300) rotate(14 90 110)">
+    <rect x="40" y="20" width="96" height="190" rx="48" fill="#1E1916"/>
+    <rect x="40" y="170" width="96" height="70" rx="20" fill="#8F1D24"/>
+  </g>
+  <path d="M600 250l-30-50M700 230v-60M800 250l30-50M560 320l-60-20M840 320l60-20" stroke="#C3262D" stroke-width="12" stroke-linecap="round"/>
+  <!-- público -->
+  <circle cx="200" cy="800" r="56" fill="#1E1916"/>
+  <circle cx="380" cy="820" r="60" fill="#C3262D"/>
+  <circle cx="560" cy="806" r="54" fill="#E2A62B"/>
+  <circle cx="840" cy="812" r="58" fill="#1E1916"/>
+  <circle cx="1020" cy="800" r="54" fill="#E2A62B"/>
+  <circle cx="1200" cy="820" r="60" fill="#C3262D"/>
+  <rect y="840" width="1400" height="60" fill="#F3E4C7"/>
 </svg>

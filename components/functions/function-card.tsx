@@ -2,19 +2,17 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Badge } from "@/components/ui/badge";
 import { Panel } from "@/components/ui/panel";
-import {
-  getFunctionReservationHref,
-  getFunctionReservationLabel,
-  isWebReservationLink,
-} from "@/lib/reservations";
+import { ReservationButton } from "@/components/functions/reservation-button";
 import { formatLongDate } from "@/lib/utils";
 import type { FunctionEventWithWork } from "@/types/content";
 
 type FunctionCardProps = {
   item: FunctionEventWithWork;
+  /** Teléfono del admin para WhatsApp (leído en el servidor). */
+  phone?: string | null;
 };
 
-export function FunctionCard({ item }: FunctionCardProps) {
+export function FunctionCard({ item, phone }: FunctionCardProps) {
   const { event, work } = item;
 
   return (
@@ -59,13 +57,7 @@ export function FunctionCard({ item }: FunctionCardProps) {
       </div>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-        <ButtonLink
-          href={getFunctionReservationHref(event)}
-          external={isWebReservationLink(getFunctionReservationHref(event))}
-          size="md"
-        >
-          {getFunctionReservationLabel(event)}
-        </ButtonLink>
+        <ReservationButton event={event} workTitle={work.title} phone={phone} />
         <ButtonLink href={`/obras/${work.slug}`} variant="secondary" size="md" arrow>
           Ver obra
         </ButtonLink>

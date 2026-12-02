@@ -68,3 +68,29 @@ export const getGroupInfo = cache(async () => {
 
   return mapGroupInfo(data as GroupInfoBaseRow);
 });
+
+/**
+ * Teléfono cargado desde el admin (group_info.phone), usado para las reservas
+ * por WhatsApp. Si falta o la consulta falla devuelve null y se usa el
+ * respaldo de siteConfig.phone.
+ */
+export const getGroupPhone = cache(async (): Promise<string | null> => {
+  const client = getSupabaseServerClient();
+
+  if (!client) {
+    return null;
+  }
+
+  const { data, error } = await client
+    .from("group_info")
+    .select("phone")
+    .order("updated_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error || !data) {
+    return null;
+  }
+
+  return data.phone?.trim() || null;
+});

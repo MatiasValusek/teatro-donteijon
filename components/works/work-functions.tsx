@@ -8,9 +8,11 @@ import type { FunctionEvent, Work } from "@/types/content";
 type WorkFunctionsProps = {
   work: Work;
   events: FunctionEvent[];
+  /** Teléfono del admin para WhatsApp (leído en el servidor). */
+  phone?: string | null;
 };
 
-export function WorkFunctions({ work, events }: WorkFunctionsProps) {
+export function WorkFunctions({ work, events, phone }: WorkFunctionsProps) {
   return (
     <section className="section-divider section-space">
       <Container>
@@ -24,7 +26,9 @@ export function WorkFunctions({ work, events }: WorkFunctionsProps) {
           {events.length > 0 ? (
             <div className="grid gap-5 lg:grid-cols-2">
               {events.map((event) => (
-                <FunctionEventCard key={event.id} event={event} />
+                <FunctionEventCard key={event.id} event={event} reservationWorkTitle={work.title}
+                  phone={phone}
+                />
               ))}
             </div>
           ) : (

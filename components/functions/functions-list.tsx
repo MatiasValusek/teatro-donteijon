@@ -9,6 +9,8 @@ import type { FunctionEventWithWork, Work } from "@/types/content";
 type FunctionsListProps = {
   items: FunctionEventWithWork[];
   works: Array<Pick<Work, "id" | "title">>;
+  /** Teléfono del admin para WhatsApp (leído en el servidor). */
+  phone?: string | null;
 };
 
 type GroupedItems = {
@@ -36,7 +38,7 @@ function groupItemsByDate(items: FunctionEventWithWork[]) {
   return groups;
 }
 
-export function FunctionsList({ items, works }: FunctionsListProps) {
+export function FunctionsList({ items, works, phone }: FunctionsListProps) {
   const [selectedWorkId, setSelectedWorkId] = useState<Work["id"] | "all">(
     "all",
   );
@@ -60,7 +62,12 @@ export function FunctionsList({ items, works }: FunctionsListProps) {
       {groupedItems.length > 0 ? (
         <div className="space-y-10">
           {groupedItems.map((group) => (
-            <DateGroup key={group.date} date={group.date} items={group.items} />
+            <DateGroup
+              key={group.date}
+              date={group.date}
+              items={group.items}
+              phone={phone}
+            />
           ))}
         </div>
       ) : (

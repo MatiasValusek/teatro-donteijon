@@ -5,9 +5,11 @@ import type { FunctionEventWithWork } from "@/types/content";
 type DateGroupProps = {
   date: string;
   items: FunctionEventWithWork[];
+  /** Teléfono del admin para WhatsApp (leído en el servidor). */
+  phone?: string | null;
 };
 
-export function DateGroup({ date, items }: DateGroupProps) {
+export function DateGroup({ date, items, phone }: DateGroupProps) {
   return (
     <section className="space-y-5">
       <div className="flex items-center gap-4">
@@ -19,7 +21,7 @@ export function DateGroup({ date, items }: DateGroupProps) {
 
       <div className="grid gap-5 xl:grid-cols-2">
         {items.map((item) => (
-          <FunctionCard key={item.event.id} item={item} />
+          <FunctionCard key={item.event.id} item={item} phone={phone} />
         ))}
       </div>
     </section>

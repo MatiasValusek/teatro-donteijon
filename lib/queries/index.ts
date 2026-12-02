@@ -1,5 +1,5 @@
 export { getGroupGallery } from "./about";
-export { getGroupInfo } from "./group";
+export { getGroupInfo, getGroupPhone } from "./group";
 export { getMembers } from "./members";
 export { getFunctions, getFunctionsByWorkId, getUpcomingFunctions } from "./functions";
 export {

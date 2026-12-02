@@ -1,25 +1,21 @@
 import Link from "next/link";
 import { Clock, MapPin, Ticket } from "lucide-react";
-import { ButtonLink } from "@/components/ui/button-link";
-import {
-  getFunctionReservationHref,
-  getFunctionReservationLabel,
-  isWebReservationLink,
-} from "@/lib/reservations";
+import { ReservationButton } from "@/components/functions/reservation-button";
 import { formatDayNumber, formatShortMonth } from "@/lib/utils";
 import type { FunctionEventWithWork } from "@/types/content";
 
 type FunctionCompactCardProps = {
   item: FunctionEventWithWork;
+  /** Teléfono del admin para WhatsApp (leído en el servidor). */
+  phone?: string | null;
 };
 
 /**
  * Tarjeta compacta para carruseles: fecha, obra, hora, precio y reserva.
  * La sala va en una línea chica; la dirección completa queda en el detalle.
  */
-export function FunctionCompactCard({ item }: FunctionCompactCardProps) {
+export function FunctionCompactCard({ item, phone }: FunctionCompactCardProps) {
   const { event, work } = item;
-  const reservationHref = getFunctionReservationHref(event);
   const priceText = event.ticketPriceText?.trim() || "Entrada a confirmar";
 
   return (
@@ -56,15 +52,14 @@ export function FunctionCompactCard({ item }: FunctionCompactCardProps) {
         <span className="line-clamp-1">{priceText}</span>
       </p>
 
-      <ButtonLink
-        href={reservationHref}
-        external={isWebReservationLink(reservationHref)}
+      <ReservationButton
+        event={event}
+        workTitle={work.title}
+        phone={phone}
         variant="secondary"
         size="sm"
         className="mt-3 w-full"
-      >
-        {getFunctionReservationLabel(event)}
-      </ButtonLink>
+      />
     </article>
   );
 }

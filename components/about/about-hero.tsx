@@ -10,28 +10,27 @@ export function AboutHero({ group }: AboutHeroProps) {
   return (
     <section className="page-hero-space-compact">
       <Container>
-        <div className="theme-dark relative overflow-hidden rounded-2xl border border-line bg-black">
-          <div className="absolute inset-0">
+        <div className="overflow-hidden rounded-3xl border border-line bg-white shadow-[0_12px_32px_rgba(24,24,27,0.06)]">
+          <div className="relative aspect-[16/10] bg-[#F3E4C7] sm:aspect-[16/8] lg:aspect-[16/7]">
             <Image
               src={group.heroImage}
               alt={`Escena grupal de ${group.name}`}
               fill
               priority
-              sizes="(min-width: 1280px) 1120px, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2rem)"
+              sizes="(min-width: 1280px) 1216px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
               className="object-cover"
             />
           </div>
-          <div className="absolute inset-0 media-overlay-strong" />
 
-          <div className="relative grid min-h-[30rem] content-end gap-8 p-6 sm:min-h-[34rem] sm:p-8 lg:min-h-[39rem] lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:p-12">
+          <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-10 lg:p-12">
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
                 Grupo de teatro · Bolívar
               </p>
-              <h1 className="mt-5 text-balance text-[2.5rem] leading-[1.05] text-foreground sm:text-[3.25rem] lg:text-[4rem]">
+              <h1 className="mt-4 text-balance text-[2.5rem] leading-[1.05] text-foreground sm:text-[3.25rem] lg:text-[4rem]">
                 Nosotros
               </h1>
-              <p className="mt-5 max-w-2xl text-base leading-8 text-muted-strong sm:text-lg">
+              <p className="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
                 {group.subtitle}
               </p>
 
@@ -40,7 +39,7 @@ export function AboutHero({ group }: AboutHeroProps) {
                   {group.focusAreas.map((item) => (
                     <span
                       key={item}
-                      className="rounded-full border border-line bg-inset px-4 py-2 text-xs uppercase tracking-[0.12em] text-accent-text backdrop-blur-sm"
+                      className="rounded-full border border-accent/15 bg-accent/[0.06] px-3 py-1 text-xs font-medium text-accent-text"
                     >
                       {item}
                     </span>
@@ -50,14 +49,14 @@ export function AboutHero({ group }: AboutHeroProps) {
             </div>
 
             <div className="lg:justify-self-end">
-              <div className="max-w-sm rounded-2xl border border-line bg-black/55 p-5 backdrop-blur-sm sm:p-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
+              <div className="max-w-sm rounded-2xl border border-line bg-white p-5 shadow-sm sm:p-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
                   Lo que nos mueve
                 </p>
-                <blockquote className="mt-4 text-2xl leading-tight text-foreground sm:text-[1.6rem]">
+                <blockquote className="mt-3 text-xl leading-snug text-foreground sm:text-[1.6rem]">
                   {group.highlightedQuote}
                 </blockquote>
-                <p className="mt-4 text-sm leading-7 text-muted">
+                <p className="mt-3 text-sm leading-6 text-muted">
                   Teatro hecho entre amigos, para el público de Bolívar y para
                   quienes se acercan por primera vez a una sala.
                 </p>

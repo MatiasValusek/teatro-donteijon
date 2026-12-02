@@ -3,19 +3,17 @@ import Link from "next/link";
 import { CalendarDays, Clock, MapPin, Theater } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button-link";
-import { Carousel } from "@/components/ui/carousel";
+import { AutoCarousel } from "@/components/ui/auto-carousel";
 import { Container } from "@/components/ui/container";
-import {
-  getFunctionReservationHref,
-  getFunctionReservationLabel,
-  isWebReservationLink,
-} from "@/lib/reservations";
+import { ReservationButton } from "@/components/functions/reservation-button";
 import { formatAgendaDate } from "@/lib/utils";
 import type { FunctionEvent, FunctionEventWithWork, Work } from "@/types/content";
 
 type HeroSectionProps = {
   works: Work[];
   upcomingItems: FunctionEventWithWork[];
+  /** Teléfono del admin para WhatsApp (leído en el servidor). */
+  phone?: string | null;
 };
 
 type BillboardSlide = {
@@ -42,13 +40,14 @@ function buildBillboard(
 function BillboardCard({
   slide,
   priority,
+  phone,
 }: {
   slide: BillboardSlide;
   priority: boolean;
+  phone?: string | null;
 }) {
   const { work, nextEvent } = slide;
   const workHref = `/obras/${work.slug}`;
-  const reservationHref = nextEvent ? getFunctionReservationHref(nextEvent) : null;
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_12px_32px_rgba(24,24,27,0.08)]">
@@ -61,7 +60,7 @@ function BillboardCard({
           alt={work.coverAlt}
           fill
           priority={priority}
-          sizes="(min-width: 1024px) 520px, (min-width: 640px) 60vw, 85vw"
+          sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, calc(100vw - 2rem)"
           className="object-cover transition duration-700 group-hover:scale-[1.03]"
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(0,0,0,0.6))]" />
@@ -87,7 +86,7 @@ function BillboardCard({
         </div>
 
         <div className="mt-auto pt-3">
-          {nextEvent && reservationHref ? (
+          {nextEvent ? (
             <div className="rounded-xl bg-inset p-3">
               <div className="flex items-center gap-3">
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-accent shadow-sm">
@@ -104,14 +103,13 @@ function BillboardCard({
                   </p>
                 </div>
               </div>
-              <ButtonLink
-                href={reservationHref}
-                external={isWebReservationLink(reservationHref)}
+              <ReservationButton
+                event={nextEvent}
+                workTitle={work.title}
+                phone={phone}
                 size="sm"
                 className="mt-3 w-full"
-              >
-                {getFunctionReservationLabel(nextEvent)}
-              </ButtonLink>
+              />
             </div>
           ) : (
             <div className="flex items-center gap-3 rounded-xl bg-inset p-3">
@@ -137,7 +135,7 @@ function BillboardCard({
   );
 }
 
-export function HeroSection({ works, upcomingItems }: HeroSectionProps) {
+export function HeroSection({ works, upcomingItems, phone }: HeroSectionProps) {
   const slides = buildBillboard(works, upcomingItems);
 
   return (
@@ -178,18 +176,16 @@ export function HeroSection({ works, upcomingItems }: HeroSectionProps) {
           </h2>
 
           {slides.length > 0 ? (
-            <Carousel
-              label="Obras en cartel"
-              itemClassName="basis-[85%] sm:basis-[70%] lg:basis-[88%]"
-            >
+            <AutoCarousel label="Obras en cartel">
               {slides.map((slide, index) => (
                 <BillboardCard
                   key={slide.work.id}
                   slide={slide}
                   priority={index === 0}
+                  phone={phone}
                 />
               ))}
-            </Carousel>
+            </AutoCarousel>
           ) : (
             <div className="rounded-2xl border border-line bg-white p-6 shadow-[0_12px_32px_rgba(24,24,27,0.08)]">
               <p className="font-display text-xl font-bold text-foreground">

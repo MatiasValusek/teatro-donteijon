@@ -8,10 +8,13 @@ import type { FunctionEventWithWork } from "@/types/content";
 
 type PerformancePreviewSectionProps = {
   items: FunctionEventWithWork[];
+  /** Teléfono del admin para WhatsApp (leído en el servidor). */
+  phone?: string | null;
 };
 
 export function PerformancePreviewSection({
   items,
+  phone,
 }: PerformancePreviewSectionProps) {
   return (
     <SectionShell
@@ -31,7 +34,7 @@ export function PerformancePreviewSection({
             itemClassName="basis-[78%] sm:basis-[45%] lg:basis-[calc((100%-3rem)/4)]"
           >
             {items.map((item) => (
-              <FunctionCompactCard key={item.event.id} item={item} />
+              <FunctionCompactCard key={item.event.id} item={item} phone={phone} />
             ))}
           </Carousel>
         ) : (

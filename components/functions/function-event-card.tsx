@@ -1,11 +1,6 @@
 import { Badge } from "@/components/ui/badge";
-import { ButtonLink } from "@/components/ui/button-link";
 import { Panel } from "@/components/ui/panel";
-import {
-  getFunctionReservationHref,
-  getFunctionReservationLabel,
-  isWebReservationLink,
-} from "@/lib/reservations";
+import { ReservationButton } from "@/components/functions/reservation-button";
 import {
   formatDayNumber,
   formatLongDate,
@@ -16,11 +11,17 @@ import type { FunctionEvent } from "@/types/content";
 type FunctionEventCardProps = {
   event: FunctionEvent;
   workTitle?: string;
+  /** Nombre de la obra solo para el mensaje de reserva (no se muestra). */
+  reservationWorkTitle?: string;
+  /** Teléfono del admin para WhatsApp (leído en el servidor). */
+  phone?: string | null;
 };
 
 export function FunctionEventCard({
   event,
   workTitle,
+  reservationWorkTitle,
+  phone,
 }: FunctionEventCardProps) {
   return (
     <Panel
@@ -62,14 +63,12 @@ export function FunctionEventCard({
         <Badge variant="warm">
           {event.ticketPriceText?.trim() || "Entrada a confirmar"}
         </Badge>
-        <ButtonLink
-          href={getFunctionReservationHref(event)}
-          external={isWebReservationLink(getFunctionReservationHref(event))}
+        <ReservationButton
+          event={event}
+          workTitle={reservationWorkTitle ?? workTitle}
+          phone={phone}
           variant="secondary"
-          size="md"
-        >
-          {getFunctionReservationLabel(event)}
-        </ButtonLink>
+        />
       </div>
     </Panel>
   );

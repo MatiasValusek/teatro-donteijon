@@ -1,26 +1,26 @@
 <svg width="1400" height="900" viewBox="0 0 1400 900" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1400" height="900" fill="#090909"/>
-  <rect width="1400" height="900" fill="url(#bg)"/>
-  <ellipse cx="294" cy="192" rx="248" ry="150" fill="url(#glow)" opacity="0.78"/>
-  <rect x="126" y="208" width="1148" height="470" rx="32" fill="#141211"/>
-  <rect x="194" y="288" width="156" height="220" rx="18" fill="#251816"/>
-  <rect x="396" y="288" width="156" height="220" rx="18" fill="#201615"/>
-  <rect x="598" y="288" width="156" height="220" rx="18" fill="#291917"/>
-  <rect x="800" y="288" width="156" height="220" rx="18" fill="#231715"/>
-  <rect x="1002" y="288" width="156" height="220" rx="18" fill="#1E1514"/>
-  <circle cx="386" cy="648" r="74" fill="#D68E67"/>
-  <circle cx="694" cy="604" r="86" fill="#E6AA78"/>
-  <circle cx="986" cy="652" r="72" fill="#C66A52"/>
-  <path d="M0 740C218 694 444 680 702 692C964 704 1208 744 1400 812V900H0V740Z" fill="#0A0A0A"/>
-  <defs>
-    <linearGradient id="bg" x1="700" y1="0" x2="700" y2="900" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#171111"/>
-      <stop offset="0.46" stop-color="#111010"/>
-      <stop offset="1" stop-color="#090909"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(294 192) rotate(90) scale(150 248)">
-      <stop stop-color="#FFB16C"/>
-      <stop offset="1" stop-color="#FFB16C" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
+  <rect width="1400" height="900" fill="#FBF6EF"/>
+  <circle cx="1120" cy="170" r="210" fill="#E2A62B"/>
+  <!-- tarima de ensayo -->
+  <rect x="140" y="440" width="1120" height="70" rx="16" fill="#C3262D"/>
+  <rect x="140" y="510" width="1120" height="26" fill="#8F1D24"/>
+  <!-- dos figuras ensayando -->
+  <circle cx="560" cy="250" r="56" fill="#1E1916"/>
+  <path d="M500 440l18-120a42 42 0 0 1 84 0l18 120z" fill="#1E1916"/>
+  <circle cx="840" cy="260" r="56" fill="#8F1D24"/>
+  <path d="M780 440l18-120a42 42 0 0 1 84 0l18 120z" fill="#8F1D24"/>
+  <path d="M630 300c50-30 110-30 160 0" stroke="#E2A62B" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 22"/>
+  <!-- libreto -->
+  <rect x="200" y="300" width="170" height="120" rx="12" fill="#FFFFFF" stroke="#E2A62B" stroke-width="8"/>
+  <path d="M230 340h110M230 370h80" stroke="#C3262D" stroke-width="8" stroke-linecap="round"/>
+  <!-- sillas del público -->
+  <g fill="#E2A62B">
+    <rect x="220" y="640" width="150" height="30" rx="12"/><rect x="240" y="670" width="18" height="110" rx="9"/><rect x="332" y="670" width="18" height="110" rx="9"/><rect x="220" y="580" width="22" height="90" rx="11"/>
+    <rect x="490" y="640" width="150" height="30" rx="12"/><rect x="510" y="670" width="18" height="110" rx="9"/><rect x="602" y="670" width="18" height="110" rx="9"/><rect x="490" y="580" width="22" height="90" rx="11"/>
+    <rect x="760" y="640" width="150" height="30" rx="12"/><rect x="780" y="670" width="18" height="110" rx="9"/><rect x="872" y="670" width="18" height="110" rx="9"/><rect x="760" y="580" width="22" height="90" rx="11"/>
+    <rect x="1030" y="640" width="150" height="30" rx="12"/><rect x="1050" y="670" width="18" height="110" rx="9"/><rect x="1142" y="670" width="18" height="110" rx="9"/><rect x="1030" y="580" width="22" height="90" rx="11"/>
+  </g>
+  <circle cx="565" cy="590" r="44" fill="#C3262D"/>
+  <circle cx="835" cy="596" r="40" fill="#1E1916"/>
+  <rect y="800" width="1400" height="100" fill="#F3E4C7"/>
 </svg>

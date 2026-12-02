@@ -25,7 +25,6 @@ export function FeaturedNewsCard({ post }: FeaturedNewsCardProps) {
             sizes="(min-width: 1280px) 620px, (min-width: 1024px) 56vw, calc(100vw - 2rem)"
             className="object-cover"
           />
-          <div className="absolute inset-0 media-overlay" />
         </div>
 
         <div className="p-6 sm:p-8 lg:p-10">

@@ -46,7 +46,7 @@ export function ButtonLink({
     <Link
       href={href}
       target={external ? "_blank" : undefined}
-      rel={external ? "noreferrer" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
       onClick={onClick}
       className={cn(
         buttonBaseStyles,

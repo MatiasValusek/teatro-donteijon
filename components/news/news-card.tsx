@@ -23,7 +23,6 @@ export function NewsCard({ post }: NewsCardProps) {
           sizes="(min-width: 1280px) 360px, (min-width: 768px) calc(50vw - 2rem), calc(100vw - 2rem)"
           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.06),rgba(0,0,0,0.56))]" />
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">

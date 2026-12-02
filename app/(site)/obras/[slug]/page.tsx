@@ -9,6 +9,7 @@ import { WorkGallery } from "@/components/works/work-gallery";
 import { WorkHero } from "@/components/works/work-hero";
 import {
   getFunctionsByWorkId,
+  getGroupPhone,
   getPublishedWorkSlugs,
   getWorkBySlug,
 } from "@/lib/queries";
@@ -72,14 +73,17 @@ export default async function ObraDetallePage({
     notFound();
   }
 
-  const relatedEvents = await getFunctionsByWorkId(work.id);
+  const [relatedEvents, phone] = await Promise.all([
+    getFunctionsByWorkId(work.id),
+    getGroupPhone(),
+  ]);
 
   return (
     <>
       <WorkHero work={work} />
       <WorkDetails work={work} />
       <WorkGallery work={work} />
-      <WorkFunctions work={work} events={relatedEvents} />
+      <WorkFunctions work={work} events={relatedEvents} phone={phone} />
 
       <section className="section-divider section-space">
         <Container>
