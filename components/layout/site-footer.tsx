@@ -8,17 +8,17 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="section-divider mt-10 border-t border-line py-14 sm:py-16">
+    <footer className="mt-10 border-t border-line bg-white py-12 sm:py-14">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[1.15fr_0.75fr_1fr]">
           <div className="max-w-md">
-            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
+            <p className="text-sm font-semibold text-foreground">
               {siteConfig.shortName}
             </p>
-            <h2 className="mt-4 text-4xl leading-none text-foreground sm:text-5xl">
+            <h2 className="mt-3 text-2xl leading-tight text-foreground">
               {siteConfig.groupName}
             </h2>
-            <p className="mt-3 text-sm uppercase tracking-[0.3em] text-accent-text">
+            <p className="mt-2 text-sm font-medium text-accent-text">
               {siteConfig.tagline}
             </p>
             <p className="mt-4 text-sm leading-7 text-muted">
@@ -27,15 +27,15 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
+            <p className="text-sm font-semibold text-foreground">
               Navegación
             </p>
-            <nav className="mt-4 grid gap-2">
+            <nav className="mt-3 grid gap-0.5">
               {footerNavigation.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="rounded-xl px-3 py-3 text-sm text-muted hover:bg-foreground/5 hover:text-foreground"
+                  className="-mx-2 rounded-lg px-2 py-1.5 text-sm text-muted hover:bg-foreground/[0.04] hover:text-foreground"
                 >
                   {item.label}
                 </Link>
@@ -44,7 +44,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
+            <p className="text-sm font-semibold text-foreground">
               Contacto y redes
             </p>
             <div className="mt-4 space-y-4">

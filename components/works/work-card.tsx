@@ -18,7 +18,7 @@ export function WorkCard({ work }: WorkCardProps) {
       interactive
       className="group flex h-full flex-col overflow-hidden"
     >
-      <div className="relative overflow-hidden rounded-[1.6rem] border border-line">
+      <div className="relative overflow-hidden rounded-2xl border border-line">
         <div className="relative aspect-[4/5]">
           <Image
             src={work.coverImage}
@@ -41,7 +41,7 @@ export function WorkCard({ work }: WorkCardProps) {
           <Badge>{work.genre}</Badge>
           <Badge>{work.durationMinutes} min</Badge>
         </div>
-        <h3 className="mt-4 text-balance text-[2.3rem] leading-none text-foreground sm:text-4xl">
+        <h3 className="mt-4 text-balance text-xl leading-snug text-foreground">
           {work.title}
         </h3>
         <p className="mt-3 text-sm leading-7 text-muted">
@@ -49,7 +49,7 @@ export function WorkCard({ work }: WorkCardProps) {
         </p>
 
         <div className="mt-6">
-          <ButtonLink href={`/obras/${work.slug}`} variant="secondary" size="md">
+          <ButtonLink href={`/obras/${work.slug}`} variant="secondary" size="md" arrow>
             Ver obra
           </ButtonLink>
         </div>

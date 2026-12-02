@@ -1,3 +1,4 @@
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type BaseFieldProps = {
@@ -29,10 +30,10 @@ export function AdminInputField({
   required,
 }: AdminInputFieldProps) {
   return (
-    <label className="grid gap-2">
+    <label className="grid gap-1.5">
       <span className="text-sm font-medium text-foreground">
         {label}
-        {required ? <span className="text-eyebrow"> *</span> : null}
+        {required ? <span className="text-accent"> *</span> : null}
       </span>
       <input
         name={name}
@@ -44,12 +45,12 @@ export function AdminInputField({
         required={required}
         aria-invalid={error ? true : undefined}
         className={cn(
-          "min-h-12 rounded-[1.1rem] border bg-inset px-4 text-sm text-foreground placeholder:text-muted/55",
-          error ? "border-red-400/60" : "border-line",
+          "h-10 rounded-lg border bg-white px-3 text-sm text-foreground shadow-sm placeholder:text-muted/55",
+          error ? "border-red-400" : "border-zinc-200 hover:border-zinc-300",
         )}
       />
-      {hint ? <span className="text-xs leading-6 text-muted">{hint}</span> : null}
-      {error ? <span className="text-xs leading-6 text-red-700">{error}</span> : null}
+      {hint ? <span className="text-xs leading-5 text-muted">{hint}</span> : null}
+      {error ? <span className="text-xs font-medium leading-5 text-red-600">{error}</span> : null}
     </label>
   );
 }
@@ -71,10 +72,10 @@ export function AdminTextareaField({
   rows = 6,
 }: AdminTextareaFieldProps) {
   return (
-    <label className="grid gap-2">
+    <label className="grid gap-1.5">
       <span className="text-sm font-medium text-foreground">
         {label}
-        {required ? <span className="text-eyebrow"> *</span> : null}
+        {required ? <span className="text-accent"> *</span> : null}
       </span>
       <textarea
         name={name}
@@ -84,12 +85,12 @@ export function AdminTextareaField({
         required={required}
         aria-invalid={error ? true : undefined}
         className={cn(
-          "rounded-[1.1rem] border bg-inset px-4 py-3 text-sm leading-7 text-foreground placeholder:text-muted/55",
-          error ? "border-red-400/60" : "border-line",
+          "rounded-lg border bg-white px-3 py-2.5 text-sm leading-6 text-foreground shadow-sm placeholder:text-muted/55",
+          error ? "border-red-400" : "border-zinc-200 hover:border-zinc-300",
         )}
       />
-      {hint ? <span className="text-xs leading-6 text-muted">{hint}</span> : null}
-      {error ? <span className="text-xs leading-6 text-red-700">{error}</span> : null}
+      {hint ? <span className="text-xs leading-5 text-muted">{hint}</span> : null}
+      {error ? <span className="text-xs font-medium leading-5 text-red-600">{error}</span> : null}
     </label>
   );
 }
@@ -112,10 +113,10 @@ export function AdminSelectField({
   options,
 }: AdminSelectFieldProps) {
   return (
-    <label className="grid gap-2">
+    <label className="grid gap-1.5">
       <span className="text-sm font-medium text-foreground">
         {label}
-        {required ? <span className="text-eyebrow"> *</span> : null}
+        {required ? <span className="text-accent"> *</span> : null}
       </span>
       <select
         name={name}
@@ -123,8 +124,8 @@ export function AdminSelectField({
         required={required}
         aria-invalid={error ? true : undefined}
         className={cn(
-          "min-h-12 rounded-[1.1rem] border bg-inset px-4 text-sm text-foreground",
-          error ? "border-red-400/60" : "border-line",
+          "h-10 rounded-lg border bg-white px-3 text-sm text-foreground shadow-sm",
+          error ? "border-red-400" : "border-zinc-200 hover:border-zinc-300",
         )}
       >
         {options.map((option) => (
@@ -133,8 +134,8 @@ export function AdminSelectField({
           </option>
         ))}
       </select>
-      {hint ? <span className="text-xs leading-6 text-muted">{hint}</span> : null}
-      {error ? <span className="text-xs leading-6 text-red-700">{error}</span> : null}
+      {hint ? <span className="text-xs leading-5 text-muted">{hint}</span> : null}
+      {error ? <span className="text-xs font-medium leading-5 text-red-600">{error}</span> : null}
     </label>
   );
 }
@@ -153,16 +154,16 @@ export function AdminCheckboxField({
   defaultChecked,
 }: AdminCheckboxFieldProps) {
   return (
-    <label className="flex items-start gap-3 rounded-[1.1rem] border border-line bg-inset px-4 py-3">
+    <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-zinc-200 bg-white px-4 py-3 shadow-sm hover:border-zinc-300 has-[:checked]:border-accent/30 has-[:checked]:bg-accent/[0.03]">
       <input
         name={name}
         type="checkbox"
         defaultChecked={defaultChecked}
-        className="mt-1 size-4 rounded border-foreground/20 bg-inset"
+        className="mt-0.5 size-4 rounded border-foreground/20"
       />
       <span className="min-w-0">
         <span className="block text-sm font-medium text-foreground">{label}</span>
-        {hint ? <span className="mt-1 block text-xs leading-6 text-muted">{hint}</span> : null}
+        {hint ? <span className="mt-1 block text-xs leading-5 text-muted">{hint}</span> : null}
       </span>
     </label>
   );
@@ -190,16 +191,23 @@ export function AdminFormNotice({
   return (
     <div
       className={cn(
-        "rounded-[1.2rem] border px-4 py-3 text-sm leading-7",
+        "flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm leading-6",
         error || hasFieldErrors
-          ? "border-red-400/40 bg-red-500/10 text-red-700"
-          : "border-emerald-400/30 bg-emerald-500/10 text-emerald-800",
+          ? "border-red-200 bg-red-50 text-red-700"
+          : "border-emerald-200 bg-emerald-50 text-emerald-800",
       )}
     >
+      {error || hasFieldErrors ? (
+        <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+      ) : (
+        <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+      )}
+      <span>
       {error ??
         (hasFieldErrors
           ? "Revisa los campos marcados antes de volver a guardar."
           : successMessage ?? "Cambios guardados correctamente.")}
+      </span>
     </div>
   );
 }

@@ -50,7 +50,7 @@ export function GroupGallery({ images }: GroupGalleryProps) {
             <article
               key={image.id}
               className={cn(
-                "group overflow-hidden rounded-[1.8rem] border border-line bg-inset",
+                "group overflow-hidden rounded-2xl border border-line bg-inset",
                 layoutClasses[index] ?? "xl:col-span-4",
               )}
             >
@@ -72,7 +72,7 @@ export function GroupGallery({ images }: GroupGalleryProps) {
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.06),rgba(0,0,0,0.68))]" />
                 <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.32em] text-eyebrow">
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
                     {image.category}
                   </p>
                   <p className="mt-3 max-w-xl text-sm leading-7 text-foreground/90">

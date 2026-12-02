@@ -1,3 +1,4 @@
+import { AdminEmptyState } from "@/components/admin/admin-list";
 import { updateReservationStatus } from "@/lib/actions/reservations";
 import type { AdminReservationListItem, ReservationStatus } from "@/types/inbox";
 import { Badge } from "@/components/ui/badge";
@@ -19,13 +20,10 @@ type ReservationsAdminListProps = {
 export function ReservationsAdminList({ items }: ReservationsAdminListProps) {
   if (items.length === 0) {
     return (
-      <div className="rounded-[1.8rem] border border-dashed border-line bg-surface-soft p-6 sm:p-8">
-        <h3 className="text-2xl text-foreground">Todavia no hay reservas internas.</h3>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-          Cuando una funcion use reserva interna desde la web, las solicitudes
-          van a aparecer automaticamente en este listado.
-        </p>
-      </div>
+      <AdminEmptyState
+        title="Todavia no hay reservas internas."
+        description="Cuando una función use reserva desde la web, las solicitudes van a aparecer automáticamente en este listado."
+      />
     );
   }
 
@@ -34,17 +32,17 @@ export function ReservationsAdminList({ items }: ReservationsAdminListProps) {
       {items.map((item) => (
         <article
           key={item.id}
-          className="rounded-[1.8rem] border border-line surface-card p-5 sm:p-6"
+          className="rounded-2xl border border-line bg-white p-5 shadow-sm sm:p-6"
         >
           <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-eyebrow">
+              <p className="text-xs font-medium text-muted">
                 {item.workTitle}
               </p>
-              <h3 className="mt-2 text-balance text-3xl leading-none text-foreground">
+              <h3 className="mt-1 font-sans text-base font-semibold tracking-normal text-foreground">
                 {item.fullName}
               </h3>
-              <p className="mt-3 text-sm leading-7 text-muted">
+              <p className="mt-1 text-sm leading-6 text-muted">
                 {item.functionLabel}
               </p>
 
@@ -56,7 +54,7 @@ export function ReservationsAdminList({ items }: ReservationsAdminListProps) {
                 <ReservationStatusBadge status={item.status} />
               </div>
 
-              <p className="mt-4 text-sm leading-7 text-muted">
+              <p className="mt-3 text-sm leading-6 text-muted">
                 {item.message?.trim() || "Sin mensaje adicional."}
               </p>
             </div>
@@ -68,7 +66,7 @@ export function ReservationsAdminList({ items }: ReservationsAdminListProps) {
                 <select
                   name="status"
                   defaultValue={item.status}
-                  className="min-h-12 rounded-[1.1rem] border border-line bg-inset px-4 text-sm text-foreground"
+                  className="h-10 rounded-lg border border-zinc-200 bg-white px-3 text-sm text-foreground shadow-sm"
                 >
                   {statusOptions.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -80,7 +78,7 @@ export function ReservationsAdminList({ items }: ReservationsAdminListProps) {
 
               <button
                 type="submit"
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-surface-soft px-4 text-sm font-semibold text-foreground hover:bg-foreground/5"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-semibold text-foreground shadow-sm hover:bg-zinc-50"
               >
                 Guardar estado
               </button>

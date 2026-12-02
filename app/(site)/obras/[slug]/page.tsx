@@ -89,7 +89,7 @@ export default async function ObraDetallePage({
                 <p className="section-eyebrow">
                   Reservas
                 </p>
-                <h2 className="mt-4 text-4xl leading-none text-foreground sm:text-5xl">
+                <h2 className="mt-4 text-2xl leading-tight text-foreground sm:text-3xl">
                   Reservá llamando al 2314-610010.
                 </h2>
               </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Loader2 } from "lucide-react";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { loginAdmin, type AdminLoginState } from "@/lib/actions/admin-auth";
@@ -10,6 +11,9 @@ type AdminLoginFormProps = {
   redirectTo?: string;
 };
 
+const inputClassName =
+  "h-11 rounded-lg border border-zinc-200 bg-white px-3 text-sm text-foreground shadow-sm placeholder:text-muted/55 hover:border-zinc-300";
+
 function SubmitButton() {
   const { pending } = useFormStatus();
 
@@ -17,9 +21,10 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(195,38,45,0.22)] hover:bg-accent-deep disabled:cursor-not-allowed disabled:opacity-70"
+      className="mt-2 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-accent px-6 text-sm font-semibold text-white shadow-sm hover:bg-accent-deep active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70"
     >
-      {pending ? "Ingresando..." : "Iniciar sesion"}
+      {pending ? <Loader2 aria-hidden="true" className="size-4 animate-spin" /> : null}
+      {pending ? "Ingresando..." : "Iniciar sesión"}
     </button>
   );
 }
@@ -31,36 +36,38 @@ export function AdminLoginForm({ redirectTo = "/admin" }: AdminLoginFormProps) {
     <form action={action} className="mt-8 grid gap-4">
       <input type="hidden" name="redirect_to" value={redirectTo} />
 
-      <label className="grid gap-2">
+      <label className="grid gap-1.5">
         <span className="text-sm font-medium text-foreground">Email</span>
         <input
           name="email"
           type="email"
           autoComplete="email"
-          className="min-h-12 rounded-[1.1rem] border border-line bg-inset px-4 text-sm text-foreground"
+          placeholder="tu@email.com"
+          className={inputClassName}
         />
         {state.fieldErrors?.email ? (
-          <span className="text-sm text-red-700">{state.fieldErrors.email}</span>
+          <span className="text-xs font-medium text-red-600">{state.fieldErrors.email}</span>
         ) : null}
       </label>
 
-      <label className="grid gap-2">
-        <span className="text-sm font-medium text-foreground">Contrasena</span>
+      <label className="grid gap-1.5">
+        <span className="text-sm font-medium text-foreground">Contraseña</span>
         <input
           name="password"
           type="password"
           autoComplete="current-password"
-          className="min-h-12 rounded-[1.1rem] border border-line bg-inset px-4 text-sm text-foreground"
+          placeholder="••••••••"
+          className={inputClassName}
         />
         {state.fieldErrors?.password ? (
-          <span className="text-sm text-red-700">
+          <span className="text-xs font-medium text-red-600">
             {state.fieldErrors.password}
           </span>
         ) : null}
       </label>
 
       {state.error ? (
-        <div className="rounded-[1.2rem] border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {state.error}
         </div>
       ) : null}

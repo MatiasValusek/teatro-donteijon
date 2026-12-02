@@ -80,7 +80,7 @@ export function ImageUploadField({
 
       <div
         className={cn(
-          "grid gap-4 rounded-[1.35rem] border bg-inset p-4 lg:grid-cols-[minmax(0,1fr)_18rem]",
+          "grid gap-4 rounded-xl border bg-inset p-4 lg:grid-cols-[minmax(0,1fr)_18rem]",
           error ? "border-red-400/50" : "border-line",
         )}
       >
@@ -96,7 +96,7 @@ export function ImageUploadField({
             required={required}
             placeholder={`Pega una URL o usa Storage en ${folder}/...`}
             className={cn(
-              "min-h-12 rounded-[1.1rem] border bg-inset px-4 text-sm text-foreground placeholder:text-muted/55",
+              "h-10 rounded-lg border bg-white px-3 text-sm text-foreground shadow-sm placeholder:text-muted/55",
               error ? "border-red-400/60" : "border-line",
             )}
             aria-invalid={error || uploadError ? true : undefined}
@@ -164,7 +164,7 @@ export function ImageUploadField({
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-[1.2rem] border border-line bg-inset">
+        <div className="overflow-hidden rounded-xl border border-line bg-inset">
           <div className="relative aspect-[4/3]">
             {previewUrl ? (
               <>
@@ -177,7 +177,7 @@ export function ImageUploadField({
                 />
               </>
             ) : (
-              <div className="flex h-full items-center justify-center px-4 text-center text-xs uppercase tracking-[0.28em] text-muted">
+              <div className="flex h-full items-center justify-center px-4 text-center text-xs uppercase tracking-[0.12em] text-muted">
                 Sin preview
               </div>
             )}

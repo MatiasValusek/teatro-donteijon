@@ -11,7 +11,7 @@ export function DateGroup({ date, items }: DateGroupProps) {
   return (
     <section className="space-y-5">
       <div className="flex items-center gap-4">
-        <div className="shrink-0 rounded-full border border-accent/25 bg-accent/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-accent-text">
+        <div className="shrink-0 rounded-full border border-accent/25 bg-accent/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
           {formatAgendaDate(date)}
         </div>
         <div className="h-px flex-1 bg-gradient-to-r from-white/16 to-transparent" />

@@ -1,36 +1,39 @@
+import { Mail } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
-import { Panel } from "@/components/ui/panel";
 
 export function FinalCtaSection() {
   return (
-    <section className="section-divider section-space">
+    <section className="section-space">
       <Container>
-        <Panel
-          className="grain-mask overflow-hidden rounded-[2.5rem]"
-          variant="cta"
-          padding="lg"
-        >
-          <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-            <div className="max-w-3xl">
-              <p className="section-eyebrow">Vamos de nuevo</p>
-              <h2 className="mt-4 text-4xl leading-none text-foreground sm:text-5xl lg:text-6xl">
-                ¿Querés que llevemos una obra a tu escuela o institución?
-              </h2>
-              <p className="mt-5 max-w-2xl text-base leading-8 text-muted">
-                Hacemos funciones especiales para colegios, bibliotecas y
-                espacios culturales. Escribinos y armamos una fecha juntos.
-              </p>
-            </div>
+        <div className="relative overflow-hidden rounded-3xl bg-zinc-950 px-6 py-12 text-center sm:px-12 sm:py-16">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(195,38,45,0.45),transparent_45%),radial-gradient(circle_at_85%_100%,rgba(226,166,43,0.3),transparent_45%)]" />
+          <div className="relative mx-auto max-w-2xl">
+            <span className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-white/10 text-white ring-1 ring-white/15">
+              <Mail aria-hidden="true" className="size-5" />
+            </span>
+            <h2 className="mt-6 text-balance text-3xl leading-tight text-white sm:text-4xl">
+              ¿Querés que llevemos una obra a tu escuela o institución?
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-zinc-300">
+              Hacemos funciones especiales para colegios, bibliotecas y
+              espacios culturales. Escribinos y armamos una fecha juntos.
+            </p>
 
-            <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
-              <ButtonLink href="/contacto">Contactar al grupo</ButtonLink>
-              <ButtonLink href="/nosotros" variant="secondary">
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <ButtonLink href="/contacto" arrow>
+                Contactar al grupo
+              </ButtonLink>
+              <ButtonLink
+                href="/nosotros"
+                variant="ghost"
+                className="text-white ring-1 ring-white/20 hover:bg-white/10 hover:text-white"
+              >
                 Conocer al grupo
               </ButtonLink>
             </div>
           </div>
-        </Panel>
+        </div>
       </Container>
     </section>
   );

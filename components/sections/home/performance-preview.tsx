@@ -18,7 +18,7 @@ export function PerformancePreviewSection({
       title="Vení a vernos."
       description="Las próximas fechas en cartel. Reservá tu lugar antes de que se agoten."
       action={
-        <ButtonLink href="/funciones" size="md">
+        <ButtonLink href="/funciones" size="md" arrow>
           Ver toda la agenda
         </ButtonLink>
       }

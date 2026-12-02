@@ -12,7 +12,7 @@ export function WorkHero({ work }: WorkHeroProps) {
   return (
     <section className="page-hero-space-compact">
       <Container>
-        <div className="theme-dark relative overflow-hidden rounded-[2.5rem] border border-line">
+        <div className="theme-dark relative overflow-hidden rounded-2xl border border-line">
           <div className="relative aspect-[4/5] sm:aspect-[16/10] lg:aspect-[21/9]">
             <Image
               src={work.coverImage}
@@ -35,7 +35,7 @@ export function WorkHero({ work }: WorkHeroProps) {
                   </Badge>
                 </div>
 
-                <h1 className="mt-5 text-balance text-[3rem] leading-[0.92] text-foreground sm:text-[4.2rem] lg:text-[5rem]">
+                <h1 className="mt-5 text-balance text-[2.25rem] leading-[1.05] text-foreground sm:text-[3rem] lg:text-[3.5rem]">
                   {work.title}
                 </h1>
                 <p className="mt-4 max-w-2xl text-base leading-8 text-muted-strong sm:text-lg">

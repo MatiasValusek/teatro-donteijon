@@ -33,7 +33,7 @@ export function ContactItem({
   if (variant === "inline") {
     return (
       <div className={cn("space-y-1", className)}>
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-eyebrow">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
           {label}
         </p>
         {content}
@@ -45,11 +45,11 @@ export function ContactItem({
   return (
     <article
       className={cn(
-        "rounded-[1.5rem] border border-line surface-card p-5",
+        "rounded-xl border border-line surface-card p-5",
         className,
       )}
     >
-      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-eyebrow">
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
         {label}
       </p>
       <div className="mt-3">{content}</div>

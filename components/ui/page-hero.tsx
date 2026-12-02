@@ -39,7 +39,7 @@ export function PageHero({
           <p className="section-eyebrow">{eyebrow}</p>
           <h1
             className={cn(
-              "mt-5 text-balance text-[3rem] leading-[0.92] text-foreground sm:text-[4.2rem] lg:text-[5rem]",
+              "mt-5 text-balance text-[2.25rem] leading-[1.05] text-foreground sm:text-[3rem] lg:text-[3.5rem]",
               titleClassName,
             )}
           >
@@ -47,7 +47,7 @@ export function PageHero({
           </h1>
           <p
             className={cn(
-              "mt-5 max-w-2xl text-base leading-8 text-muted sm:text-lg",
+              "mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg",
               descriptionClassName,
             )}
           >

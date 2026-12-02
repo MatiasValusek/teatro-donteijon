@@ -34,7 +34,7 @@ export function FunctionsFilters({
           type="button"
           onClick={onClear}
           disabled={!hasActiveFilter}
-          className="inline-flex min-h-11 items-center justify-center rounded-full border border-line px-4 text-sm font-medium text-foreground disabled:cursor-not-allowed disabled:opacity-40 hover:bg-foreground/5"
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-line px-4 text-sm font-medium text-foreground disabled:cursor-not-allowed disabled:opacity-40 hover:bg-foreground/5"
         >
           Limpiar filtros
         </button>

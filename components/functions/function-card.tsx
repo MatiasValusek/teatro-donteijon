@@ -26,7 +26,7 @@ export function FunctionCard({ item }: FunctionCardProps) {
       className="h-full overflow-hidden"
     >
       <div className="grid gap-4 sm:grid-cols-[6.5rem_1fr] sm:items-start">
-        <div className="relative overflow-hidden rounded-[1.4rem] border border-line">
+        <div className="relative overflow-hidden rounded-xl border border-line">
           <div className="relative aspect-[4/5]">
             <Image
               src={work.coverImage}
@@ -45,10 +45,10 @@ export function FunctionCard({ item }: FunctionCardProps) {
             <Badge>{work.genre}</Badge>
           </div>
 
-          <h3 className="mt-4 text-balance text-3xl leading-none text-foreground">
+          <h3 className="mt-4 text-balance text-2xl leading-tight text-foreground">
             {work.title}
           </h3>
-          <p className="mt-3 text-sm uppercase tracking-[0.28em] text-accent-text">
+          <p className="mt-3 text-sm uppercase tracking-[0.12em] text-accent-text">
             {formatLongDate(event.date)}
           </p>
           <p className="mt-3 text-lg text-foreground">{event.venueName}</p>
@@ -66,7 +66,7 @@ export function FunctionCard({ item }: FunctionCardProps) {
         >
           {getFunctionReservationLabel(event)}
         </ButtonLink>
-        <ButtonLink href={`/obras/${work.slug}`} variant="secondary" size="md">
+        <ButtonLink href={`/obras/${work.slug}`} variant="secondary" size="md" arrow>
           Ver obra
         </ButtonLink>
       </div>

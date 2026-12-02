@@ -1,5 +1,7 @@
 "use client";
 
+import { X } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AdminHeader } from "@/components/admin/admin-header";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
@@ -10,6 +12,7 @@ type AdminShellProps = {
 };
 
 export function AdminShell({ children }: AdminShellProps) {
+  const pathname = usePathname();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   useEffect(() => {
@@ -20,28 +23,42 @@ export function AdminShell({ children }: AdminShellProps) {
     };
   }, [mobileNavOpen]);
 
-  return (
-    <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8 lg:py-8">
-      <div className="flex flex-col gap-6 lg:flex-row">
-        <div className="hidden w-[18rem] shrink-0 lg:block xl:w-[19rem]">
-          <div className="sticky top-6">
-            <AdminSidebar />
-          </div>
-        </div>
+  useEffect(() => {
+    if (!mobileNavOpen) {
+      return;
+    }
 
-        <div className="min-w-0 flex-1">
-          <div className="grid gap-6">
-            <AdminHeader onOpenNavigation={() => setMobileNavOpen(true)} />
-            <main className="grid gap-6">{children}</main>
-          </div>
-        </div>
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileNavOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileNavOpen]);
+
+  return (
+    <div className="min-h-screen bg-zinc-50">
+      <div className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-line lg:block">
+        <AdminSidebar />
+      </div>
+
+      <div className="lg:pl-64">
+        <AdminHeader onOpenNavigation={() => setMobileNavOpen(true)} />
+        <main
+          key={pathname}
+          className="mx-auto grid max-w-6xl animate-fade-up gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8"
+        >
+          {children}
+        </main>
       </div>
 
       <div
         aria-hidden="true"
         onClick={() => setMobileNavOpen(false)}
         className={cn(
-          "fixed inset-0 z-40 bg-foreground/40 transition-opacity duration-200 lg:hidden",
+          "fixed inset-0 z-40 bg-zinc-950/40 backdrop-blur-sm transition-opacity duration-200 lg:hidden",
           mobileNavOpen
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0",
@@ -51,27 +68,23 @@ export function AdminShell({ children }: AdminShellProps) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Navegacion del panel admin"
+        aria-label="Navegación del panel admin"
         className={cn(
-          "fixed inset-y-0 left-0 z-50 w-[min(88vw,22rem)] p-4 transition-transform duration-200 lg:hidden",
+          "fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] border-r border-line shadow-2xl transition-transform duration-200 lg:hidden",
           mobileNavOpen
             ? "pointer-events-auto translate-x-0"
             : "pointer-events-none -translate-x-full",
         )}
       >
-        <div className="relative max-h-full overflow-y-auto">
-          <button
-            type="button"
-            onClick={() => setMobileNavOpen(false)}
-            className="absolute right-4 top-4 inline-flex size-10 items-center justify-center rounded-full border border-line bg-inset text-foreground"
-          >
-            <span className="sr-only">Cerrar navegacion</span>
-            <span aria-hidden="true" className="text-lg leading-none">
-              x
-            </span>
-          </button>
-          <AdminSidebar onNavigate={() => setMobileNavOpen(false)} />
-        </div>
+        <button
+          type="button"
+          onClick={() => setMobileNavOpen(false)}
+          className="absolute right-3 top-3.5 z-10 inline-flex size-9 items-center justify-center rounded-lg text-muted hover:bg-zinc-100 hover:text-foreground"
+        >
+          <span className="sr-only">Cerrar navegación</span>
+          <X aria-hidden="true" className="size-5" />
+        </button>
+        <AdminSidebar onNavigate={() => setMobileNavOpen(false)} />
       </div>
     </div>
   );

@@ -8,11 +8,11 @@ type PageLoadingProps = {
 
 function LoadingCard() {
   return (
-    <div className="overflow-hidden rounded-[2rem] border border-line surface-card p-4">
-      <Skeleton className="aspect-[4/5] w-full rounded-[1.6rem]" />
+    <div className="overflow-hidden rounded-2xl border border-line surface-card p-4">
+      <Skeleton className="aspect-[4/5] w-full rounded-2xl" />
       <div className="mt-5 space-y-3">
         <Skeleton className="h-4 w-24 rounded-full" />
-        <Skeleton className="h-10 w-4/5 rounded-[1rem]" />
+        <Skeleton className="h-10 w-4/5 rounded-xl" />
         <Skeleton className="h-4 w-full" />
         <Skeleton className="h-4 w-11/12" />
         <Skeleton className="h-11 w-32 rounded-full" />
@@ -40,12 +40,12 @@ export function PageLoading({ variant = "overview" }: PageLoadingProps) {
             )}
           >
             {isDetail ? (
-              <Skeleton className="min-h-[26rem] w-full rounded-[2.5rem] sm:min-h-[32rem] lg:min-h-[38rem]" />
+              <Skeleton className="min-h-[26rem] w-full rounded-2xl sm:min-h-[32rem] lg:min-h-[38rem]" />
             ) : (
               <>
                 <div className="space-y-4">
                   <Skeleton className="h-4 w-40 rounded-full" />
-                  <Skeleton className="h-16 w-full max-w-2xl rounded-[1.6rem] sm:h-24" />
+                  <Skeleton className="h-16 w-full max-w-2xl rounded-2xl sm:h-24" />
                   <Skeleton className="h-5 w-full max-w-xl" />
                   <Skeleton className="h-5 w-5/6 max-w-lg" />
                   <div className="flex flex-col gap-3 sm:flex-row">
@@ -53,12 +53,12 @@ export function PageLoading({ variant = "overview" }: PageLoadingProps) {
                     <Skeleton className="h-12 w-40 rounded-full" />
                   </div>
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                    <Skeleton className="h-20 rounded-[1.5rem]" />
-                    <Skeleton className="h-20 rounded-[1.5rem]" />
-                    <Skeleton className="h-20 rounded-[1.5rem] max-sm:col-span-2" />
+                    <Skeleton className="h-20 rounded-xl" />
+                    <Skeleton className="h-20 rounded-xl" />
+                    <Skeleton className="h-20 rounded-xl max-sm:col-span-2" />
                   </div>
                 </div>
-                <Skeleton className="min-h-[26rem] rounded-[2.4rem] sm:min-h-[30rem]" />
+                <Skeleton className="min-h-[26rem] rounded-2xl sm:min-h-[30rem]" />
               </>
             )}
           </div>
@@ -69,15 +69,15 @@ export function PageLoading({ variant = "overview" }: PageLoadingProps) {
         <Container>
           <div className="space-y-4">
             <Skeleton className="h-4 w-28 rounded-full" />
-            <Skeleton className="h-12 w-full max-w-2xl rounded-[1.5rem]" />
+            <Skeleton className="h-12 w-full max-w-2xl rounded-xl" />
             <Skeleton className="h-4 w-full max-w-3xl" />
           </div>
 
           {isDetail ? (
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <Skeleton className="aspect-[16/9] w-full rounded-[1.8rem] sm:col-span-2" />
-              <Skeleton className="aspect-[4/3] w-full rounded-[1.8rem]" />
-              <Skeleton className="aspect-[4/3] w-full rounded-[1.8rem]" />
+              <Skeleton className="aspect-[16/9] w-full rounded-2xl sm:col-span-2" />
+              <Skeleton className="aspect-[4/3] w-full rounded-2xl" />
+              <Skeleton className="aspect-[4/3] w-full rounded-2xl" />
             </div>
           ) : (
             <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">

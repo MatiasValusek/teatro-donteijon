@@ -27,7 +27,7 @@ export function WorkGallery({ work }: WorkGalleryProps) {
             <figure
               key={image.src}
               className={cn(
-                "overflow-hidden rounded-[1.75rem] border border-line bg-surface-soft",
+                "overflow-hidden rounded-2xl border border-line bg-surface-soft",
                 index === 0 && "sm:col-span-2",
               )}
             >

@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { siteMetadata } from "@/lib/seo/metadata";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = siteMetadata;
@@ -24,13 +24,11 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${manrope.variable} ${cormorant.variable} bg-background text-foreground antialiased`}
+        className={`${inter.variable} ${jakarta.variable} bg-background text-foreground antialiased`}
       >
         <div className="relative isolate min-h-screen overflow-x-hidden">
           <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-            <div className="absolute inset-x-0 top-[-12rem] h-[28rem] bg-[radial-gradient(circle_at_top,rgba(226,166,43,0.16),transparent_58%)]" />
-            <div className="absolute right-[-10rem] top-[18rem] h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(195,38,45,0.08),transparent_65%)] blur-3xl" />
-            <div className="absolute bottom-[-14rem] left-[-12rem] h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(226,166,43,0.10),transparent_68%)] blur-3xl" />
+            <div className="absolute inset-x-0 top-[-18rem] h-[34rem] bg-[radial-gradient(ellipse_at_top,rgba(195,38,45,0.07),transparent_62%)]" />
           </div>
           {children}
         </div>

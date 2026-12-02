@@ -11,7 +11,7 @@ export default function AdminRootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,#090909_0%,#111111_100%)]">
+    <div className="min-h-screen bg-zinc-50">
       {children}
     </div>
   );

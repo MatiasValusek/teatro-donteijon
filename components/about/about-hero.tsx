@@ -10,7 +10,7 @@ export function AboutHero({ group }: AboutHeroProps) {
   return (
     <section className="page-hero-space-compact">
       <Container>
-        <div className="theme-dark relative overflow-hidden rounded-[2.4rem] border border-line bg-black">
+        <div className="theme-dark relative overflow-hidden rounded-2xl border border-line bg-black">
           <div className="absolute inset-0">
             <Image
               src={group.heroImage}
@@ -25,10 +25,10 @@ export function AboutHero({ group }: AboutHeroProps) {
 
           <div className="relative grid min-h-[30rem] content-end gap-8 p-6 sm:min-h-[34rem] sm:p-8 lg:min-h-[39rem] lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:p-12">
             <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
                 Grupo de teatro · Bolívar
               </p>
-              <h1 className="mt-5 text-balance text-[3.4rem] leading-[0.9] text-foreground sm:text-[4.6rem] lg:text-[5.8rem]">
+              <h1 className="mt-5 text-balance text-[2.5rem] leading-[1.05] text-foreground sm:text-[3.25rem] lg:text-[4rem]">
                 Nosotros
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-8 text-muted-strong sm:text-lg">
@@ -40,7 +40,7 @@ export function AboutHero({ group }: AboutHeroProps) {
                   {group.focusAreas.map((item) => (
                     <span
                       key={item}
-                      className="rounded-full border border-line bg-inset px-4 py-2 text-xs uppercase tracking-[0.28em] text-accent-text backdrop-blur-sm"
+                      className="rounded-full border border-line bg-inset px-4 py-2 text-xs uppercase tracking-[0.12em] text-accent-text backdrop-blur-sm"
                     >
                       {item}
                     </span>
@@ -50,11 +50,11 @@ export function AboutHero({ group }: AboutHeroProps) {
             </div>
 
             <div className="lg:justify-self-end">
-              <div className="max-w-sm rounded-[1.9rem] border border-line bg-black/55 p-5 backdrop-blur-sm sm:p-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
+              <div className="max-w-sm rounded-2xl border border-line bg-black/55 p-5 backdrop-blur-sm sm:p-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
                   Lo que nos mueve
                 </p>
-                <blockquote className="mt-4 text-2xl leading-tight text-foreground sm:text-[2rem]">
+                <blockquote className="mt-4 text-2xl leading-tight text-foreground sm:text-[1.6rem]">
                   {group.highlightedQuote}
                 </blockquote>
                 <p className="mt-4 text-sm leading-7 text-muted">

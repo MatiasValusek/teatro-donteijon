@@ -13,7 +13,7 @@ type BaseFieldProps = {
 };
 
 const inputClassName =
-  "mt-2 min-h-12 w-full rounded-[1.1rem] border border-line bg-white px-4 text-base text-foreground outline-none transition placeholder:text-muted/55 focus:border-accent/25 focus:bg-white";
+  "mt-2 min-h-12 w-full rounded-xl border border-line bg-white px-4 text-base text-foreground outline-none transition placeholder:text-muted/55 focus:border-accent/25 focus:bg-white";
 
 export function PublicInputField({
   name,
@@ -89,7 +89,7 @@ export function PublicFormNotice({
   return (
     <div
       className={cn(
-        "rounded-[1.4rem] border px-4 py-3 text-sm leading-7",
+        "rounded-xl border px-4 py-3 text-sm leading-7",
         status === "success"
           ? "border-emerald-400/30 bg-emerald-500/10 text-emerald-800"
           : "border-red-400/40 bg-red-500/10 text-red-700",

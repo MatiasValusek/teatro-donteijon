@@ -1,3 +1,4 @@
+import { Plus } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button-link";
 
 type AdminPageTitleProps = {
@@ -14,23 +15,19 @@ export function AdminPageTitle({
   actionLabel,
 }: AdminPageTitleProps) {
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div className="max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.32em] text-eyebrow">
-          Panel
-        </p>
-        <h2 className="mt-3 font-display text-balance text-4xl leading-none text-foreground sm:text-5xl">
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="min-w-0">
+        <h1 className="text-balance text-2xl leading-tight text-foreground sm:text-[1.75rem]">
           {title}
-        </h2>
+        </h1>
         {description ? (
-          <p className="mt-3 text-sm leading-7 text-muted sm:text-base">
-            {description}
-          </p>
+          <p className="mt-1 text-sm leading-6 text-muted">{description}</p>
         ) : null}
       </div>
 
       {actionHref && actionLabel ? (
-        <ButtonLink href={actionHref} size="md">
+        <ButtonLink href={actionHref} size="md" className="shrink-0">
+          <Plus aria-hidden="true" className="size-4" />
           {actionLabel}
         </ButtonLink>
       ) : null}

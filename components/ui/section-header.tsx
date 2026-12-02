@@ -35,7 +35,7 @@ export function SectionHeader({
         <p className="section-eyebrow">{eyebrow}</p>
         <Heading
           className={cn(
-            "mt-4 text-balance text-4xl leading-none text-foreground sm:text-5xl lg:text-[3.7rem]",
+            "mt-4 text-balance text-3xl leading-tight text-foreground sm:text-4xl lg:text-[2.75rem]",
             titleClassName,
           )}
         >
@@ -43,7 +43,7 @@ export function SectionHeader({
         </Heading>
         <p
           className={cn(
-            "mt-4 max-w-2xl text-base leading-8 text-muted",
+            "mt-4 max-w-2xl text-base leading-7 text-muted",
             descriptionClassName,
           )}
         >

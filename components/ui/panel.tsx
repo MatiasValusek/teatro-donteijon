@@ -37,11 +37,11 @@ export function Panel({
   return (
     <Component
       className={cn(
-        "rounded-[2rem] border border-line",
+        "rounded-2xl border border-line",
         variantStyles[variant],
         paddingStyles[padding],
         interactive &&
-          "transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-[0_18px_50px_rgba(60,35,20,0.08)]",
+          "transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-foreground/15 hover:shadow-[0_12px_32px_rgba(24,24,27,0.08)]",
         className,
       )}
       {...props}

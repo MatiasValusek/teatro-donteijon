@@ -7,11 +7,11 @@ type ReservationSummaryProps = {
 
 export function ReservationSummary({ item }: ReservationSummaryProps) {
   return (
-    <div className="rounded-[2rem] border border-line surface-warm p-6 sm:p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
+    <div className="rounded-2xl border border-line surface-warm p-6 sm:p-8">
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
         Reserva interna
       </p>
-      <h1 className="mt-4 text-balance text-4xl leading-none text-foreground sm:text-5xl">
+      <h1 className="mt-4 text-balance text-2xl leading-tight text-foreground sm:text-3xl">
         {item.workTitle}
       </h1>
       <p className="mt-5 text-base leading-8 text-muted">
@@ -28,13 +28,13 @@ export function ReservationSummary({ item }: ReservationSummaryProps) {
 
       <dl className="mt-8 grid gap-4 text-sm leading-7 text-muted">
         <div>
-          <dt className="text-xs font-semibold uppercase tracking-[0.28em] text-eyebrow">
+          <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
             Sala
           </dt>
           <dd className="mt-1 text-base text-foreground">{item.venueName}</dd>
         </div>
         <div>
-          <dt className="text-xs font-semibold uppercase tracking-[0.28em] text-eyebrow">
+          <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
             Dirección
           </dt>
           <dd className="mt-1 text-base text-foreground">{item.venueAddress}</dd>

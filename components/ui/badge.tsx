@@ -7,12 +7,12 @@ type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
 };
 
 const variantStyles = {
-  warm: "border border-accent/25 bg-accent/10 text-accent-text",
+  warm: "border border-accent/20 bg-accent/[0.07] text-accent-text",
   soft: "border border-line bg-surface-soft text-muted-strong backdrop-blur-sm",
-  active: "border border-accent/25 bg-accent/10 text-accent-text",
-  archive: "border border-line bg-surface-soft text-foreground",
+  active: "border border-accent/20 bg-accent/[0.07] text-accent-text",
+  archive: "border border-line bg-inset text-muted-strong",
   solid: "border border-transparent bg-accent text-white shadow-sm",
-  success: "border border-emerald-300/20 bg-emerald-400/10 text-emerald-800",
+  success: "border border-emerald-500/20 bg-emerald-500/10 text-emerald-700",
 };
 
 export function Badge({
@@ -24,10 +24,8 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full font-semibold uppercase",
-        size === "sm"
-          ? "px-3 py-1 text-[0.68rem] tracking-[0.24em]"
-          : "px-4 py-2 text-[0.72rem] tracking-[0.28em]",
+        "inline-flex items-center gap-1 rounded-full font-medium",
+        size === "sm" ? "px-2.5 py-0.5 text-xs" : "px-3 py-1 text-sm",
         variantStyles[variant],
         className,
       )}

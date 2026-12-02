@@ -7,7 +7,7 @@ type MemberCardProps = {
 
 export function MemberCard({ member }: MemberCardProps) {
   return (
-    <article className="group overflow-hidden rounded-[1.8rem] border border-line surface-card">
+    <article className="group overflow-hidden rounded-2xl border border-line surface-card">
       <div className="relative aspect-[4/5] overflow-hidden">
         <Image
           src={member.image}
@@ -20,10 +20,10 @@ export function MemberCard({ member }: MemberCardProps) {
       </div>
 
       <div className="p-5 sm:p-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.32em] text-eyebrow">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
           {member.role}
         </p>
-        <h3 className="mt-3 text-3xl leading-none text-foreground">
+        <h3 className="mt-3 text-2xl leading-tight text-foreground">
           {member.name}
         </h3>
         <p className="mt-3 text-sm leading-7 text-muted">{member.bio}</p>

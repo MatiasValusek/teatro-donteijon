@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ArrowLeft, Lock } from "lucide-react";
 import { AdminLoginForm } from "@/components/admin/admin-login-form";
 import {
   hasAdminSession,
@@ -28,21 +30,30 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   }
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-6xl items-center justify-center px-4 py-10 sm:px-6 lg:px-8">
-      <div className="w-full max-w-xl rounded-[2.4rem] border border-line surface-card p-6 shadow-[0_30px_90px_rgba(60,35,20,0.08)] sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
-          VdN admin
-        </p>
-        <h1 className="mt-4 font-display text-balance text-5xl leading-none text-foreground sm:text-6xl">
-          Iniciar sesion
-        </h1>
-        <p className="mt-4 text-sm leading-7 text-muted sm:text-base">
-          Acceso reservado al panel interno. Los usuarios admin se gestionan de
-          forma manual desde Supabase Auth con email y contrasena.
-        </p>
+    <div className="flex min-h-screen flex-col items-center justify-center px-4 py-10">
+      <Link
+        href="/"
+        className="mb-8 inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-foreground"
+      >
+        <ArrowLeft aria-hidden="true" className="size-4" />
+        Volver al sitio
+      </Link>
+
+      <div className="w-full max-w-md animate-fade-up rounded-2xl border border-line bg-white p-6 shadow-[0_24px_60px_rgba(24,24,27,0.08)] sm:p-8">
+        <div className="flex flex-col items-center text-center">
+          <span className="flex size-12 items-center justify-center rounded-xl bg-accent text-sm font-bold text-white shadow-sm">
+            VdN
+          </span>
+          <h1 className="mt-5 text-2xl leading-tight text-foreground">
+            Bienvenido de nuevo
+          </h1>
+          <p className="mt-1.5 text-sm leading-6 text-muted">
+            Ingresá con tu cuenta para gestionar el sitio.
+          </p>
+        </div>
 
         {!isAdminAccessConfigured() ? (
-          <div className="mt-8 rounded-[1.2rem] border border-accent/25 bg-amber-500/10 px-4 py-3 text-sm leading-7 text-accent-text">
+          <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-800">
             Falta configurar <code>NEXT_PUBLIC_SUPABASE_URL</code> y{" "}
             <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> para usar el acceso
             admin.
@@ -50,12 +61,12 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         ) : (
           <AdminLoginForm redirectTo={nextPath} />
         )}
-
-        <p className="mt-6 text-xs leading-6 text-muted">
-          Para probar localmente, crea el usuario admin en Supabase Auth y usa
-          ese email y contrasena en este formulario.
-        </p>
       </div>
+
+      <p className="mt-6 inline-flex items-center gap-1.5 text-xs text-muted">
+        <Lock aria-hidden="true" className="size-3.5" />
+        Acceso exclusivo para integrantes del grupo.
+      </p>
     </div>
   );
 }

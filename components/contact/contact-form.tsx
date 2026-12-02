@@ -30,11 +30,11 @@ export function ContactForm({ fallbackPhone }: ContactFormProps) {
   }, [state.status]);
 
   return (
-    <div className="rounded-[2rem] border border-line bg-surface-soft p-6 sm:p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
+    <div className="rounded-2xl border border-line bg-surface-soft p-6 sm:p-8">
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
         Formulario de contacto
       </p>
-      <h2 className="mt-4 text-4xl leading-none text-foreground sm:text-5xl">
+      <h2 className="mt-4 text-2xl leading-tight text-foreground sm:text-3xl">
         Dejanos un mensaje.
       </h2>
       <p className="mt-5 max-w-2xl text-base leading-8 text-muted">
@@ -88,7 +88,7 @@ export function ContactForm({ fallbackPhone }: ContactFormProps) {
           error={state.fieldErrors?.message}
         />
 
-        <div className="rounded-[1.5rem] border border-line bg-inset p-4">
+        <div className="rounded-xl border border-line bg-inset p-4">
           <p className="text-sm leading-7 text-muted">
             El mensaje se guarda en el panel interno de VdN para que el grupo
             pueda responder con seguimiento manual.
@@ -98,7 +98,7 @@ export function ContactForm({ fallbackPhone }: ContactFormProps) {
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 text-base font-semibold text-white disabled:cursor-not-allowed disabled:opacity-75"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-accent px-6 text-base font-semibold text-white disabled:cursor-not-allowed disabled:opacity-75"
         >
           {isPending ? "Enviando..." : "Enviar consulta"}
         </button>

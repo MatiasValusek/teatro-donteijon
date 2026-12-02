@@ -15,7 +15,7 @@ export function NewsHero({ post }: NewsHeroProps) {
     <section className="page-hero-space-compact">
       <Container>
         <div
-          className={`theme-dark relative overflow-hidden rounded-[2.5rem] border ${categoryStyle.surface}`}
+          className={`theme-dark relative overflow-hidden rounded-2xl border ${categoryStyle.surface}`}
         >
           <div className="absolute inset-0">
             <Image
@@ -33,16 +33,16 @@ export function NewsHero({ post }: NewsHeroProps) {
             <div className="max-w-4xl">
               <div className="flex flex-wrap items-center gap-3">
                 <span
-                  className={`rounded-full px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.28em] ${categoryStyle.chip}`}
+                  className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${categoryStyle.chip}`}
                 >
                   {newsCategoryLabel[post.category]}
                 </span>
-                <span className="text-xs uppercase tracking-[0.26em] text-accent-text">
+                <span className="text-xs uppercase tracking-[0.12em] text-accent-text">
                   {formatLongDate(post.publishedAt)}
                 </span>
               </div>
 
-              <h1 className="mt-5 text-balance text-[3rem] leading-[0.92] text-foreground sm:text-[4.3rem] lg:text-[5.2rem]">
+              <h1 className="mt-5 text-balance text-[2.25rem] leading-[1.05] text-foreground sm:text-[3rem] lg:text-[3.5rem]">
                 {post.title}
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-8 text-muted-strong sm:text-lg">

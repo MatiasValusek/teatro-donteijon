@@ -40,11 +40,11 @@ export function ContactInfo({ site, socialLinks }: ContactInfoProps) {
   ];
 
   return (
-    <div className="rounded-[2rem] border border-line surface-warm p-6 sm:p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
+    <div className="rounded-2xl border border-line surface-warm p-6 sm:p-8">
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
         Información de contacto
       </p>
-      <h2 className="mt-4 text-4xl leading-none text-foreground sm:text-5xl">
+      <h2 className="mt-4 text-2xl leading-tight text-foreground sm:text-3xl">
         Hablemos.
       </h2>
       <p className="mt-5 max-w-2xl text-base leading-8 text-muted">
@@ -65,7 +65,7 @@ export function ContactInfo({ site, socialLinks }: ContactInfoProps) {
       </div>
 
       <div className="mt-8 border-t border-line pt-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
           También podés seguirnos en redes
         </p>
         <SocialLinks className="mt-4" links={socialLinks} />

@@ -6,13 +6,13 @@ export function NewsCta() {
   return (
     <section className="section-divider section-space">
       <Container>
-        <Panel className="grain-mask overflow-hidden rounded-[2.5rem]" variant="cta" padding="lg">
+        <Panel className="grain-mask overflow-hidden rounded-2xl" variant="cta" padding="lg">
           <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
             <div className="max-w-3xl">
               <p className="section-eyebrow">
                 Seguir leyendo
               </p>
-              <h2 className="mt-4 text-4xl leading-none text-foreground sm:text-5xl lg:text-6xl">
+              <h2 className="mt-4 text-3xl leading-tight text-foreground sm:text-4xl">
                 Te esperamos en la próxima función.
               </h2>
               <p className="mt-5 max-w-2xl text-base leading-8 text-muted">

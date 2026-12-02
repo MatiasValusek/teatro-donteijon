@@ -10,14 +10,18 @@ export function AdminFormSection({
   children,
 }: AdminFormSectionProps) {
   return (
-    <section className="rounded-[1.8rem] border border-line surface-card p-5 sm:p-6">
-      <div className="max-w-3xl">
-        <h3 className="text-3xl leading-none text-foreground">{title}</h3>
+    <section className="grid gap-4 xl:grid-cols-[15rem_minmax(0,1fr)] xl:gap-8">
+      <div className="xl:pt-5">
+        <h2 className="font-sans text-base font-semibold tracking-normal text-foreground">
+          {title}
+        </h2>
         {description ? (
-          <p className="mt-3 text-sm leading-7 text-muted">{description}</p>
+          <p className="mt-1 text-sm leading-6 text-muted">{description}</p>
         ) : null}
       </div>
-      <div className="mt-6 grid gap-5">{children}</div>
+      <div className="grid gap-5 rounded-2xl border border-line bg-white p-5 shadow-sm sm:p-6">
+        {children}
+      </div>
     </section>
   );
 }

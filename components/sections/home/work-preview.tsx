@@ -16,7 +16,7 @@ export function WorkPreviewSection({ works }: WorkPreviewSectionProps) {
       title="Las obras que estamos haciendo."
       description="Conocé de qué se trata cada obra, quiénes la hacen y cuándo podés verla."
       action={
-        <ButtonLink href="/obras" variant="secondary" size="md">
+        <ButtonLink href="/obras" variant="secondary" size="md" arrow>
           Entrar a obras
         </ButtonLink>
       }

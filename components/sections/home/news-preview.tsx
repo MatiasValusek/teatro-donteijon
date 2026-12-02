@@ -16,7 +16,7 @@ export function NewsPreviewSection({ posts }: NewsPreviewSectionProps) {
       title="Lo que está pasando en el grupo."
       description="Estrenos, funciones especiales, ensayos y todo lo que vamos haciendo arriba y abajo del escenario."
       action={
-        <ButtonLink href="/novedades" variant="secondary" size="md">
+        <ButtonLink href="/novedades" variant="secondary" size="md" arrow>
           Ir a novedades
         </ButtonLink>
       }

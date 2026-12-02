@@ -53,7 +53,7 @@ export default async function FuncionesPage() {
                 <p className="section-eyebrow">
                   Siguiente paso
                 </p>
-                <h2 className="mt-4 text-4xl leading-none text-foreground sm:text-5xl">
+                <h2 className="mt-4 text-2xl leading-tight text-foreground sm:text-3xl">
                   Explora el repertorio o contacta al grupo para funciones,
                   programacion y nuevas fechas.
                 </h2>

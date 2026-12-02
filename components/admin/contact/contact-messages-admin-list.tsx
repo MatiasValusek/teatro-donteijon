@@ -1,3 +1,4 @@
+import { AdminEmptyState } from "@/components/admin/admin-list";
 import type { AdminContactMessageListItem } from "@/types/inbox";
 import { Badge } from "@/components/ui/badge";
 
@@ -10,13 +11,10 @@ export function ContactMessagesAdminList({
 }: ContactMessagesAdminListProps) {
   if (items.length === 0) {
     return (
-      <div className="rounded-[1.8rem] border border-dashed border-line bg-surface-soft p-6 sm:p-8">
-        <h3 className="text-2xl text-foreground">Todavia no llegaron mensajes.</h3>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-          Las consultas generales enviadas desde /contacto van a mostrarse aca
-          para que el grupo pueda responderlas desde sus canales habituales.
-        </p>
-      </div>
+      <AdminEmptyState
+        title="Todavia no llegaron mensajes."
+        description="Las consultas enviadas desde el formulario de contacto van a aparecer acá para que el grupo pueda responderlas."
+      />
     );
   }
 
@@ -25,19 +23,19 @@ export function ContactMessagesAdminList({
       {items.map((item) => (
         <article
           key={item.id}
-          className="rounded-[1.8rem] border border-line surface-card p-5 sm:p-6"
+          className="rounded-2xl border border-line bg-white p-5 shadow-sm sm:p-6"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-eyebrow">
+          <p className="text-xs font-medium text-muted">
             {item.createdAtLabel}
           </p>
-          <h3 className="mt-2 text-balance text-3xl leading-none text-foreground">
+          <h3 className="mt-1 font-sans text-base font-semibold tracking-normal text-foreground">
             {item.subject}
           </h3>
           <div className="mt-4 flex flex-wrap gap-2">
             <Badge variant="soft">{item.fullName}</Badge>
             <Badge variant="soft">{item.email}</Badge>
           </div>
-          <p className="mt-4 text-sm leading-7 text-muted">{item.message}</p>
+          <p className="mt-3 text-sm leading-6 text-muted">{item.message}</p>
         </article>
       ))}
     </div>

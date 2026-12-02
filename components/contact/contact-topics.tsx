@@ -17,12 +17,12 @@ export function ContactTopics({ topics }: ContactTopicsProps) {
         {topics.map((topic) => (
           <article
             key={topic.title}
-            className="rounded-[1.75rem] border border-line surface-card p-5 sm:p-6"
+            className="rounded-2xl border border-line surface-card p-5 sm:p-6"
           >
-            <p className="text-xs uppercase tracking-[0.32em] text-eyebrow">
+            <p className="text-xs uppercase tracking-[0.12em] text-eyebrow">
               {topic.label}
             </p>
-            <h3 className="mt-3 text-3xl leading-none text-foreground">
+            <h3 className="mt-3 text-2xl leading-tight text-foreground">
               {topic.title}
             </h3>
             <p className="mt-3 text-sm leading-7 text-muted">

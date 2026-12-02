@@ -37,7 +37,7 @@ export function WorkDetails({ work }: WorkDetailsProps) {
         </div>
 
         <aside className="grid gap-4">
-          <Panel className="rounded-[1.75rem]" variant="inset">
+          <Panel className="rounded-2xl" variant="inset">
             <p className="section-eyebrow">
               Dirección
             </p>
@@ -45,7 +45,7 @@ export function WorkDetails({ work }: WorkDetailsProps) {
           </Panel>
 
           {work.cast.length > 0 ? (
-            <Panel className="rounded-[1.75rem]" variant="inset">
+            <Panel className="rounded-2xl" variant="inset">
               <p className="section-eyebrow">
                 Elenco
               </p>
@@ -58,7 +58,7 @@ export function WorkDetails({ work }: WorkDetailsProps) {
           ) : null}
 
           {work.technicalSheet.length > 0 ? (
-            <Panel className="rounded-[1.75rem]" variant="inset">
+            <Panel className="rounded-2xl" variant="inset">
               <p className="section-eyebrow">
                 Ficha tecnica
               </p>

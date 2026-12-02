@@ -11,10 +11,10 @@ export function GroupHistory({ group }: GroupHistoryProps) {
     <section className="section-divider section-space">
       <Container className="grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-start">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
             Historia del grupo
           </p>
-          <h2 className="mt-4 text-4xl leading-none text-foreground sm:text-5xl lg:text-[3.8rem]">
+          <h2 className="mt-4 text-3xl leading-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
             De la sala de la Biblioteca Cabrera a las escuelas de la ciudad.
           </h2>
 
@@ -34,12 +34,12 @@ export function GroupHistory({ group }: GroupHistoryProps) {
               {group.milestones.map((item) => (
                 <article
                   key={item.title}
-                  className="rounded-[1.5rem] border border-line surface-card p-4 sm:p-5"
+                  className="rounded-xl border border-line surface-card p-4 sm:p-5"
                 >
-                  <p className="text-xs font-semibold uppercase tracking-[0.32em] text-eyebrow">
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
                     {item.label}
                   </p>
-                  <h3 className="mt-3 text-2xl leading-none text-foreground">
+                  <h3 className="mt-3 text-2xl leading-tight text-foreground">
                     {item.title}
                   </h3>
                   <p className="mt-3 text-sm leading-7 text-muted">
@@ -52,7 +52,7 @@ export function GroupHistory({ group }: GroupHistoryProps) {
         </div>
 
         <div className="lg:sticky lg:top-28">
-          <div className="grain-mask overflow-hidden rounded-[2rem] border border-line surface-warm">
+          <div className="grain-mask overflow-hidden rounded-2xl border border-line surface-warm">
             <div className="relative aspect-[4/5] sm:aspect-[16/10] lg:aspect-[4/5]">
               <Image
                 src={group.historyImage}
@@ -65,7 +65,7 @@ export function GroupHistory({ group }: GroupHistoryProps) {
             </div>
 
             <div className="border-t border-line p-5 sm:p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
                 Nuestra sala
               </p>
               <p className="mt-3 text-sm leading-7 text-muted">

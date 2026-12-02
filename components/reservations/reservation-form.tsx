@@ -31,11 +31,11 @@ export function ReservationForm({ item }: ReservationFormProps) {
   }, [state.status]);
 
   return (
-    <div className="rounded-[2rem] border border-line bg-surface-soft p-6 sm:p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.35em] text-eyebrow">
+    <div className="rounded-2xl border border-line bg-surface-soft p-6 sm:p-8">
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
         Datos de reserva
       </p>
-      <h2 className="mt-4 text-4xl leading-none text-foreground sm:text-5xl">
+      <h2 className="mt-4 text-2xl leading-tight text-foreground sm:text-3xl">
         Reservá tu lugar.
       </h2>
       <p className="mt-5 max-w-2xl text-base leading-8 text-muted">
@@ -91,7 +91,7 @@ export function ReservationForm({ item }: ReservationFormProps) {
           error={state.fieldErrors?.message}
         />
 
-        <div className="rounded-[1.5rem] border border-line bg-inset p-4">
+        <div className="rounded-xl border border-line bg-inset p-4">
           <p className="text-sm leading-7 text-muted">
             La reserva queda confirmada cuando te respondemos. Si es urgente,
             llamá al 2314-610010.
@@ -101,7 +101,7 @@ export function ReservationForm({ item }: ReservationFormProps) {
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 text-base font-semibold text-white transition hover:bg-accent-deep disabled:cursor-not-allowed disabled:opacity-75"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-accent px-6 text-base font-semibold text-white transition hover:bg-accent-deep disabled:cursor-not-allowed disabled:opacity-75"
         >
           {isPending ? "Enviando..." : "Enviar reserva"}
         </button>
