@@ -26,7 +26,7 @@ export function formatLongDate(date: string) {
     month: "long",
     year: "numeric",
     timeZone: "America/Argentina/Buenos_Aires",
-  }).format(new Date(`${date}T00:00:00`));
+  }).format(new Date(`${date}T12:00:00-03:00`));
 }
 
 export function formatAgendaDate(date: string) {
@@ -35,19 +35,19 @@ export function formatAgendaDate(date: string) {
     day: "numeric",
     month: "long",
     timeZone: "America/Argentina/Buenos_Aires",
-  }).format(new Date(`${date}T00:00:00`));
+  }).format(new Date(`${date}T12:00:00-03:00`));
 }
 
 export function formatDayNumber(date: string) {
   return new Intl.DateTimeFormat("es-AR", {
     day: "2-digit",
     timeZone: "America/Argentina/Buenos_Aires",
-  }).format(new Date(`${date}T00:00:00`));
+  }).format(new Date(`${date}T12:00:00-03:00`));
 }
 
 export function formatShortMonth(date: string) {
   return new Intl.DateTimeFormat("es-AR", {
     month: "short",
     timeZone: "America/Argentina/Buenos_Aires",
-  }).format(new Date(`${date}T00:00:00`));
+  }).format(new Date(`${date}T12:00:00-03:00`));
 }
