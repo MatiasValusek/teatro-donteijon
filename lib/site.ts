@@ -13,5 +13,3 @@ export const primaryNavigation = [
   { href: "/novedades", label: "Novedades" },
   { href: "/contacto", label: "Contacto" },
 ];
-
-export const footerNavigation = primaryNavigation;

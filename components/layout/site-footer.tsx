@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { ContactItem } from "@/components/contact/contact-item";
 import { SocialLinks } from "@/components/contact/social-links";
 import { Container } from "@/components/ui/container";
-import { footerNavigation, siteConfig, socialLinks } from "@/lib/site";
+import { siteConfig, socialLinks } from "@/lib/site";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -10,7 +9,7 @@ export function SiteFooter() {
   return (
     <footer className="mt-10 border-t border-line bg-white py-12 sm:py-14">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[1.15fr_0.75fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-2 lg:gap-16 [&>*]:min-w-0">
           <div className="max-w-md">
             <p className="text-sm font-semibold text-foreground">
               {siteConfig.shortName}
@@ -26,24 +25,8 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div>
-            <p className="text-sm font-semibold text-foreground">
-              Navegación
-            </p>
-            <nav className="mt-3 grid gap-0.5">
-              {footerNavigation.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="-mx-2 rounded-lg px-2 py-1.5 text-sm text-muted hover:bg-foreground/[0.04] hover:text-foreground"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
 
-          <div>
+          <div className="md:justify-self-end">
             <p className="text-sm font-semibold text-foreground">
               Contacto y redes
             </p>

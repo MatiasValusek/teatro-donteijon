@@ -25,7 +25,7 @@ export function HeroSection({ works, upcomingItems }: HeroSectionProps) {
 
   return (
     <section className="relative overflow-hidden page-hero-space">
-      <Container className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+      <Container className="grid grid-cols-1 gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center [&>*]:min-w-0">
         <div className="max-w-2xl animate-fade-up">
           <p className="section-eyebrow">
             <span className="relative flex size-2">
@@ -52,10 +52,10 @@ export function HeroSection({ works, upcomingItems }: HeroSectionProps) {
             </ButtonLink>
           </div>
 
-          <dl className="mt-10 grid max-w-lg grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-white/70 py-4 shadow-sm backdrop-blur">
+          <dl className="mt-10 grid max-w-lg grid-cols-3 [&>*]:min-w-0 divide-x divide-line rounded-2xl border border-line bg-white/70 py-4 shadow-sm backdrop-blur">
             {heroStats.map((item) => (
-              <div key={item.label} className="px-4 sm:px-5">
-                <dt className="text-xs text-muted">{item.label}</dt>
+              <div key={item.label} className="px-3 sm:px-5">
+                <dt className="text-xs leading-4 text-muted">{item.label}</dt>
                 <dd className="mt-1 font-display text-2xl font-bold tracking-tight text-foreground">
                   {item.value}
                 </dd>
@@ -131,10 +131,10 @@ export function HeroSection({ works, upcomingItems }: HeroSectionProps) {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-medium text-muted">Próxima función</p>
-                  <p className="truncate text-sm font-semibold text-foreground">
+                  <p className="text-sm font-semibold leading-5 text-foreground">
                     {formatLongDate(nextItem.event.date)} · {nextItem.event.time} hs
                   </p>
-                  <p className="flex items-center gap-1 truncate text-xs text-muted">
+                  <p className="mt-0.5 flex items-center gap-1 text-xs text-muted">
                     <MapPin aria-hidden="true" className="size-3" />
                     {nextItem.event.venueName}
                   </p>
