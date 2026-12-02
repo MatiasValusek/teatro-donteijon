@@ -4,7 +4,7 @@ import { ContactHero } from "@/components/contact/contact-hero";
 import { ContactInfo } from "@/components/contact/contact-info";
 import { ContactTopics } from "@/components/contact/contact-topics";
 import { Container } from "@/components/ui/container";
-import { contactTopics, siteConfig, socialLinks } from "@/lib/site";
+import { contactTopics, siteConfig } from "@/lib/site";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = createPageMetadata({
@@ -22,7 +22,7 @@ export default function ContactoPage() {
       <section className="section-divider section-space">
         {/* El formulario (ContactForm) vuelve cuando exista la tabla contact_messages en la base. */}
         <Container>
-          <ContactInfo site={siteConfig} socialLinks={socialLinks} />
+          <ContactInfo site={siteConfig} />
         </Container>
       </section>
 

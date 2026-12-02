@@ -1,77 +1,102 @@
-import { ContactItem } from "@/components/contact/contact-item";
-import { SocialLinks } from "@/components/contact/social-links";
+import type { LucideIcon } from "lucide-react";
+import { AtSign, Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { siteConfig, socialLinks } from "@/lib/site";
+import { siteConfig } from "@/lib/site";
+
+const VENUE_LABEL = "Biblioteca Cabrera · Falucho 780";
+const VENUE_MAP_URL =
+  "https://www.google.com/maps/search/?api=1&query=Biblioteca+Cabrera+Falucho+780+Bol%C3%ADvar";
+
+type FooterLink = {
+  icon: LucideIcon;
+  label: string;
+  value: string;
+  href: string;
+};
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
 
+  const links: FooterLink[] = [
+    ...(siteConfig.phone
+      ? [
+          {
+            icon: Phone,
+            label: "Reservas",
+            value: siteConfig.phone,
+            href: `tel:+54${siteConfig.phone.replace(/\D/g, "")}`,
+          },
+        ]
+      : []),
+    {
+      icon: AtSign,
+      label: "Instagram",
+      value: siteConfig.instagramHandle,
+      href: siteConfig.instagramUrl,
+    },
+    ...(siteConfig.email
+      ? [
+          {
+            icon: Mail,
+            label: "Email",
+            value: siteConfig.email,
+            href: `mailto:${siteConfig.email}`,
+          },
+        ]
+      : []),
+    {
+      icon: MapPin,
+      label: "Sala",
+      value: VENUE_LABEL,
+      href: VENUE_MAP_URL,
+    },
+  ];
+
   return (
-    <footer className="mt-10 border-t border-line bg-white py-12 sm:py-14">
+    <footer className="mt-10 border-t border-line bg-white py-10 sm:py-12">
       <Container>
-        <div className="grid gap-10 md:grid-cols-2 lg:gap-16 [&>*]:min-w-0">
-          <div className="max-w-md">
-            <p className="text-sm font-semibold text-foreground">
-              {siteConfig.shortName}
-            </p>
-            <h2 className="mt-3 text-2xl leading-tight text-foreground">
+        <div className="grid gap-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 [&>*]:min-w-0">
+          <div className="max-w-sm">
+            <p className="text-xl font-semibold leading-tight text-foreground">
               {siteConfig.groupName}
-            </h2>
-            <p className="mt-2 text-sm font-medium text-accent-text">
-              {siteConfig.tagline}
             </p>
-            <p className="mt-4 text-sm leading-7 text-muted">
-              {siteConfig.footerDescription}
+            <p className="mt-2 text-sm leading-6 text-muted">
+              Grupo de teatro de {siteConfig.city}.
             </p>
           </div>
 
-
-          <div className="md:justify-self-end">
-            <p className="text-sm font-semibold text-foreground">
-              Contacto y redes
-            </p>
-            <div className="mt-4 space-y-4">
-              {siteConfig.email ? (
-                <ContactItem
-                  label="Email"
-                  value={siteConfig.email}
-                  href={`mailto:${siteConfig.email}`}
-                  variant="inline"
-                />
-              ) : null}
-              {siteConfig.pressEmail ? (
-                <ContactItem
-                  label="Prensa"
-                  value={siteConfig.pressEmail}
-                  href={`mailto:${siteConfig.pressEmail}`}
-                  variant="inline"
-                />
-              ) : null}
-              {siteConfig.phone ? (
-                <ContactItem
-                  label="Reservas"
-                  value={siteConfig.phone}
-                  href={`tel:+54${siteConfig.phone.replace(/\D/g, "")}`}
-                  variant="inline"
-                />
-              ) : null}
-              <ContactItem
-                label="Ciudad"
-                value={siteConfig.city}
-                variant="inline"
-              />
-              <SocialLinks links={socialLinks} itemClassName="bg-transparent" />
-            </div>
-          </div>
+          <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            {links.map(({ icon: Icon, label, value, href }) => {
+              const external = href.startsWith("http");
+              return (
+                <li key={label} className="min-w-0">
+                  <a
+                    href={href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    className="group flex items-start gap-3 rounded-lg focus-visible:outline-none"
+                  >
+                    <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(195,38,45,0.08)] text-accent">
+                      <Icon className="size-4" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
+                        {label}
+                      </span>
+                      <span className="block break-words text-sm text-foreground group-hover:text-accent-text">
+                        {value}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {year} {siteConfig.groupName}. Todos los derechos
-            reservados.
-          </p>
-          <p>{siteConfig.city}</p>
-        </div>
+        <p className="mt-8 border-t border-line pt-5 text-sm text-muted">
+          © {year} {siteConfig.groupName}
+        </p>
       </Container>
     </footer>
   );

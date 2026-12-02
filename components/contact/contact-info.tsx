@@ -1,13 +1,11 @@
 import { ContactItem } from "@/components/contact/contact-item";
-import { SocialLinks } from "@/components/contact/social-links";
-import type { SiteConfig, SocialLink } from "@/types/site";
+import type { SiteConfig } from "@/types/site";
 
 type ContactInfoProps = {
   site: SiteConfig;
-  socialLinks: SocialLink[];
 };
 
-export function ContactInfo({ site, socialLinks }: ContactInfoProps) {
+export function ContactInfo({ site }: ContactInfoProps) {
   const infoItems = [
     {
       label: "Reservas",
@@ -62,13 +60,6 @@ export function ContactInfo({ site, socialLinks }: ContactInfoProps) {
             note={item.note}
           />
         ))}
-      </div>
-
-      <div className="mt-8 border-t border-line pt-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
-          También podés seguirnos en redes
-        </p>
-        <SocialLinks className="mt-4" links={socialLinks} />
       </div>
     </div>
   );
