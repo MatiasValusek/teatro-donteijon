@@ -28,19 +28,19 @@ const visitItems: VisitItem[] = [
     icon: Ticket,
     title: "Reservá y pagá antes",
     description:
-      "Reservá por WhatsApp, por teléfono o por nuestras redes. Podés pagar por adelantado con transferencia o en la boletería.",
+      "Reservá por WhatsApp, por teléfono o por nuestras redes. Podés pagar por adelantado con transferencia (te pasamos los datos por WhatsApp cuando reservás) o en la boletería el día de la función.",
   },
   {
     icon: TicketPercent,
     title: "Precios especiales",
     description:
-      "Según la obra, puede haber precio para jubilados y estudiantes. Lo aclaramos en cada función.",
+      "Depende de cada obra: en algunas hay precio para jubilados y estudiantes. Lo aclaramos en cada función.",
   },
   {
     icon: DoorOpen,
     title: "Llegá a horario",
     description:
-      "Abrimos la sala un rato antes de cada función. Te pedimos puntualidad, y si no vas a poder venir, avisanos para liberar tu lugar.",
+      "Abrimos la sala entre 5 y 10 minutos antes de cada función. Te pedimos puntualidad, y si no vas a poder venir, avisanos para liberar tu lugar.",
   },
   {
     icon: PersonWheelchair,
