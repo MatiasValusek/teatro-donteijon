@@ -4,7 +4,6 @@ import { Badge } from "@/components/ui/badge";
 import { Panel } from "@/components/ui/panel";
 import { FunctionActions } from "@/components/functions/function-actions";
 import { ReservationButton } from "@/components/functions/reservation-button";
-import { formatLongDate } from "@/lib/utils";
 import type { FunctionEventWithWork } from "@/types/content";
 
 type FunctionCardProps = {
@@ -47,9 +46,6 @@ export function FunctionCard({ item, phone }: FunctionCardProps) {
           <h3 className="mt-3 text-balance text-xl leading-tight text-foreground sm:mt-4 sm:text-2xl">
             {work.title}
           </h3>
-          <p className="mt-3 text-sm uppercase tracking-[0.12em] text-accent-text">
-            {formatLongDate(event.date)}
-          </p>
           <p className="mt-3 text-lg text-foreground">{event.venueName}</p>
           <p className="mt-2 text-sm leading-7 text-muted">
             {event.venueAddress}
