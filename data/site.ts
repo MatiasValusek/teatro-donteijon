@@ -14,9 +14,8 @@ export const siteConfig: SiteConfig = {
   email: "vamosdenuevogrupoteatral@gmail.com",
   instagramUrl: "https://www.instagram.com/vamos_de_nuevo_grupodeteatro/",
   instagramHandle: "@vamos_de_nuevo_grupodeteatro",
-  // Pendiente: Carlos tiene que pasar los links de Facebook y YouTube.
-  facebookUrl: undefined,
-  youtubeUrl: undefined,
+  facebookUrl: "https://www.facebook.com/vamosdenuevoteatrobolivar",
+  youtubeUrl: "https://www.youtube.com/@vamosdenuevobolivar8188",
   phone: "2314-610010",
   city: "San Carlos de Bolívar, Buenos Aires",
 };
