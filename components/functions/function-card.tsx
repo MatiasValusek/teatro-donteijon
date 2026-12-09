@@ -24,14 +24,14 @@ export function FunctionCard({ item, phone }: FunctionCardProps) {
       interactive
       className="h-full overflow-hidden"
     >
-      <div className="grid gap-4 sm:grid-cols-[6.5rem_1fr] sm:items-start">
+      <div className="grid grid-cols-[5rem_1fr] items-start gap-4 sm:grid-cols-[6.5rem_1fr]">
         <div className="relative overflow-hidden rounded-xl border border-line">
           <div className="relative aspect-[4/5]">
             <Image
               src={work.coverImage}
               alt={work.coverAlt}
               fill
-              sizes="(min-width: 640px) 104px, calc(100vw - 3rem)"
+              sizes="(min-width: 640px) 104px, 80px"
               className="object-cover"
             />
             <div className="absolute inset-0 media-overlay" />
@@ -44,7 +44,7 @@ export function FunctionCard({ item, phone }: FunctionCardProps) {
             <Badge>{work.genre}</Badge>
           </div>
 
-          <h3 className="mt-4 text-balance text-2xl leading-tight text-foreground">
+          <h3 className="mt-3 text-balance text-xl leading-tight text-foreground sm:mt-4 sm:text-2xl">
             {work.title}
           </h3>
           <p className="mt-3 text-sm uppercase tracking-[0.12em] text-accent-text">
