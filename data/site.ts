@@ -62,7 +62,7 @@ export const contactTopics: ContactChannel[] = [
     label: "Uso de la sala",
     title: "¿Tenés un grupo y buscás sala?",
     description:
-      "Otros grupos ya ensayan y hacen funciones en nuestra sala. Escribinos con la propuesta y las fechas que buscás, y lo vemos.",
+      "Otros grupos, como Artecon, ya ensayan y hacen funciones en nuestra sala. Las condiciones las acordamos con cada grupo: escribinos con la propuesta y las fechas que buscás, y lo vemos.",
   },
   {
     label: "Sumarte",
