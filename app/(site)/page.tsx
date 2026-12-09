@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CompanyPreviewSection } from "@/components/sections/home/company-preview";
 import { FinalCtaSection } from "@/components/sections/home/final-cta";
 import { HeroSection } from "@/components/sections/home/hero-section";
+import { InstagramSection } from "@/components/sections/home/instagram-section";
 import { NewsPreviewSection } from "@/components/sections/home/news-preview";
 import { PerformancePreviewSection } from "@/components/sections/home/performance-preview";
 import {
@@ -38,6 +39,7 @@ export default async function HomePage() {
         <CompanyPreviewSection />
         <PerformancePreviewSection items={upcomingItems.slice(0, 6)} phone={phone} />
         <NewsPreviewSection posts={newsPosts.slice(0, 6)} />
+        <InstagramSection />
         <FinalCtaSection />
       </div>
     </>
