@@ -11,7 +11,7 @@ export function ContactHero({ topics }: ContactHeroProps) {
     <PageHero
       eyebrow="Contacto"
       title="Contacto"
-      description="¿Querés comunicarte con Vamos de Nuevo? Escribinos para reservas, funciones, prensa o propuestas. Para reservar, también podés llamar al 2314-610010."
+      description="¿Querés comunicarte con Vamos de Nuevo? Escribinos para reservar, para pedir una función para tu escuela, por prensa o para usar la sala."
       aside={
         <Panel className="max-w-sm rounded-2xl" variant="warm">
           <p className="section-eyebrow">Canales</p>

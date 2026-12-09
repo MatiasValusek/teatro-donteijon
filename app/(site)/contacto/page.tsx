@@ -3,6 +3,7 @@ import { ContactCta } from "@/components/contact/contact-cta";
 import { ContactHero } from "@/components/contact/contact-hero";
 import { ContactInfo } from "@/components/contact/contact-info";
 import { ContactTopics } from "@/components/contact/contact-topics";
+import { VisitInfo } from "@/components/contact/visit-info";
 import { Container } from "@/components/ui/container";
 import { contactTopics, siteConfig } from "@/lib/site";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -10,7 +11,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = createPageMetadata({
   title: "Contacto",
   description:
-    "Reservas, funciones para escuelas y contacto con el grupo de teatro Vamos de Nuevo, de Bolívar.",
+    "Reservas, info de la sala, funciones para escuelas y uso de la sala del grupo de teatro Vamos de Nuevo, de Bolívar.",
   path: "/contacto",
 });
 
@@ -26,6 +27,7 @@ export default function ContactoPage() {
         </Container>
       </section>
 
+      <VisitInfo />
       <ContactTopics topics={contactTopics} />
       <ContactCta />
     </>

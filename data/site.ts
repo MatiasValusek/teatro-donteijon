@@ -41,7 +41,7 @@ export const companyHighlights: SiteHighlight[] = [
     kicker: "Escuelas",
     title: "Teatro para jóvenes",
     description:
-      "Llevamos funciones gratuitas a colegios: para muchos chicos y chicas es su primer encuentro con una obra de teatro.",
+      "Hacemos funciones para colegios: para muchos chicos y chicas es su primer encuentro con una obra de teatro.",
   },
   {
     kicker: "Comunidad",
@@ -53,16 +53,16 @@ export const companyHighlights: SiteHighlight[] = [
 
 export const contactTopics: ContactChannel[] = [
   {
-    label: "Reservas",
-    title: "Entradas y reservas",
-    description:
-      "Reservá tu lugar para cualquier función llamando al 2314-610010.",
-  },
-  {
     label: "Escuelas",
     title: "Funciones para colegios e instituciones",
     description:
-      "Si querés llevar a tus alumnos al teatro o que vayamos con una obra, escribinos y coordinamos una fecha.",
+      "Si querés llevar a tus alumnos al teatro o que vayamos con una obra, escribinos y coordinamos una fecha. El valor depende de cada obra; si la institución no tiene recursos, buscamos la forma de hacer la función gratis.",
+  },
+  {
+    label: "Uso de la sala",
+    title: "¿Tenés un grupo y buscás sala?",
+    description:
+      "Otros grupos ya ensayan y hacen funciones en nuestra sala. Escribinos con la propuesta y las fechas que buscás, y lo vemos.",
   },
   {
     label: "Sumarte",

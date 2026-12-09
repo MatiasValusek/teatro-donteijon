@@ -11,7 +11,7 @@ export function ContactTopics({ topics }: ContactTopicsProps) {
     <SectionShell
       eyebrow="Consultas"
       title="¿Sobre qué nos querés escribir?"
-      description="Reservas, funciones para escuelas e instituciones, prensa o ganas de sumarte al grupo."
+      description="Funciones para escuelas, uso de la sala, prensa o ganas de sumarte al grupo."
     >
       <Container className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {topics.map((topic) => (
