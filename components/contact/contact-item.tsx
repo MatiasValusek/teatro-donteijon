@@ -17,17 +17,33 @@ export function ContactItem({
   variant = "card",
   className,
 }: ContactItemProps) {
+  // Emails y usuarios largos no tienen espacios: en celular se cortan después
+  // de la "@" (o donde haga falta) en vez de ensanchar la tarjeta.
+  const atIndex = value.indexOf("@");
+  const text =
+    atIndex > 0 ? (
+      <>
+        {value.slice(0, atIndex + 1)}
+        <wbr />
+        {value.slice(atIndex + 1)}
+      </>
+    ) : (
+      value
+    );
+
   const content = href ? (
     <a
       href={href}
       target={href.startsWith("http") ? "_blank" : undefined}
       rel={href.startsWith("http") ? "noreferrer" : undefined}
-      className="text-base leading-7 text-foreground hover:text-accent-text focus-visible:outline-none"
+      className="text-base leading-7 text-foreground [overflow-wrap:anywhere] hover:text-accent-text focus-visible:outline-none"
     >
-      {value}
+      {text}
     </a>
   ) : (
-    <p className="text-base leading-7 text-foreground">{value}</p>
+    <p className="text-base leading-7 text-foreground [overflow-wrap:anywhere]">
+      {text}
+    </p>
   );
 
   if (variant === "inline") {
@@ -45,7 +61,7 @@ export function ContactItem({
   return (
     <article
       className={cn(
-        "rounded-xl border border-line surface-card p-5",
+        "min-w-0 rounded-xl border border-line surface-card p-5",
         className,
       )}
     >
