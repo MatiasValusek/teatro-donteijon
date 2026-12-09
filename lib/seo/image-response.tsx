@@ -1,15 +1,28 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/site";
 
+// Imágenes para redes e íconos: mismo criterio que el sitio (fondo claro,
+// acentos rojo y mostaza del logo).
 const palette = {
-  background: "#090909",
-  panel: "#111111",
-  border: "rgba(255, 255, 255, 0.12)",
-  accent: "#ff7737",
-  accentSoft: "#ffb059",
-  text: "#f7f3ee",
-  muted: "rgba(247, 243, 238, 0.75)",
+  background: "#fafaf9",
+  card: "#ffffff",
+  line: "#e7e5e4",
+  accent: "#c3262d",
+  accentStrong: "#e2a62b",
+  text: "#1c1917",
+  muted: "#57534e",
 };
+
+async function loadSvgDataUri(fileName: string) {
+  const svg = await readFile(
+    join(process.cwd(), "public", "brand", fileName),
+    "utf8",
+  );
+
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+}
 
 type BrandImageResponseInput = {
   width: number;
@@ -19,14 +32,16 @@ type BrandImageResponseInput = {
   description: string;
 };
 
-export function createBrandImageResponse({
+export async function createBrandImageResponse({
   width,
   height,
-  eyebrow = siteConfig.shortName,
+  eyebrow = siteConfig.city,
   title,
   description,
 }: BrandImageResponseInput) {
-  const compact = width <= 240;
+  const logo = await loadSvgDataUri("logo.svg");
+  const logoHeight = Math.round(height * 0.72);
+  const logoWidth = Math.round(logoHeight * (2214 / 2332));
 
   return new ImageResponse(
     (
@@ -35,166 +50,83 @@ export function createBrandImageResponse({
           display: "flex",
           width: "100%",
           height: "100%",
-          background: `linear-gradient(135deg, ${palette.background} 0%, ${palette.panel} 100%)`,
+          background: palette.background,
           color: palette.text,
-          padding: compact ? 36 : 72,
-          position: "relative",
-          overflow: "hidden",
+          padding: 56,
         }}
       >
         <div
           style={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "radial-gradient(circle at top left, rgba(255,119,55,0.26), transparent 40%), radial-gradient(circle at bottom right, rgba(161,28,33,0.22), transparent 34%)",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            top: compact ? 24 : 40,
-            right: compact ? 24 : 40,
-            width: compact ? 84 : 180,
-            height: compact ? 84 : 180,
-            borderRadius: 999,
-            border: `1px solid ${palette.border}`,
-            opacity: 0.5,
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            bottom: compact ? -30 : -50,
-            left: compact ? -30 : -50,
-            width: compact ? 160 : 260,
-            height: compact ? 160 : 260,
-            borderRadius: 999,
-            background: "rgba(255,176,89,0.08)",
-          }}
-        />
-        <div
-          style={{
             display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 56,
             width: "100%",
             height: "100%",
-            borderRadius: compact ? 28 : 44,
-            border: `1px solid ${palette.border}`,
-            padding: compact ? 28 : 44,
-            background: "rgba(9,9,9,0.42)",
+            borderRadius: 36,
+            border: `1px solid ${palette.line}`,
+            background: palette.card,
+            padding: "0 64px 0 48px",
           }}
         >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={logo}
+            alt=""
+            width={logoWidth}
+            height={logoHeight}
+            style={{ flexShrink: 0 }}
+          />
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              gap: compact ? 14 : 20,
-              maxWidth: compact ? "100%" : 860,
+              gap: 20,
+              flex: 1,
             }}
           >
             <div
               style={{
                 display: "flex",
-                alignItems: "center",
-                gap: compact ? 10 : 14,
-                fontSize: compact ? 24 : 28,
-                letterSpacing: compact ? 4 : 6,
+                fontSize: 24,
+                letterSpacing: 4,
                 textTransform: "uppercase",
-                color: palette.accentSoft,
+                color: palette.accent,
+                fontWeight: 700,
               }}
             >
-              <span>{eyebrow}</span>
-              {!compact ? (
-                <span
-                  style={{
-                    width: 56,
-                    height: 1,
-                    background: "rgba(255,176,89,0.7)",
-                  }}
-                />
-              ) : null}
+              {eyebrow}
             </div>
             <div
               style={{
                 display: "flex",
-                flexDirection: "column",
-                gap: compact ? 12 : 18,
+                fontSize: 64,
+                lineHeight: 1.02,
+                fontWeight: 700,
+                letterSpacing: -2,
               }}
             >
-              <div
-                style={{
-                  fontSize: compact ? 78 : 98,
-                  lineHeight: 0.92,
-                  fontWeight: 700,
-                  letterSpacing: compact ? -4 : -5,
-                }}
-              >
-                {title}
-              </div>
-              <div
-                style={{
-                  fontSize: compact ? 24 : 34,
-                  lineHeight: 1.35,
-                  color: palette.muted,
-                  maxWidth: compact ? "100%" : 900,
-                }}
-              >
-                {description}
-              </div>
-            </div>
-          </div>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "flex-end",
-              gap: compact ? 12 : 24,
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: compact ? 6 : 10,
-              }}
-            >
-              <div
-                style={{
-                  fontSize: compact ? 28 : 38,
-                  fontWeight: 700,
-                }}
-              >
-                {siteConfig.name}
-              </div>
-              <div
-                style={{
-                  fontSize: compact ? 18 : 24,
-                  textTransform: "uppercase",
-                  letterSpacing: compact ? 3 : 4,
-                  color: palette.muted,
-                }}
-              >
-                {siteConfig.tagline}
-              </div>
+              {title}
             </div>
             <div
               style={{
                 display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: compact ? 64 : 96,
-                height: compact ? 64 : 96,
-                borderRadius: compact ? 18 : 24,
-                background: palette.accent,
-                color: "#120e0b",
-                fontSize: compact ? 28 : 38,
-                fontWeight: 800,
+                fontSize: 28,
+                lineHeight: 1.4,
+                color: palette.muted,
               }}
             >
-              {siteConfig.shortName}
+              {description}
             </div>
+            <div
+              style={{
+                display: "flex",
+                width: 96,
+                height: 8,
+                borderRadius: 999,
+                background: palette.accentStrong,
+                marginTop: 8,
+              }}
+            />
           </div>
         </div>
       </div>
@@ -206,7 +138,10 @@ export function createBrandImageResponse({
   );
 }
 
-export function createBrandIconResponse(width: number, height = width) {
+export async function createBrandIconResponse(width: number, height = width) {
+  const logo = await loadSvgDataUri("logo-mascaras.svg");
+  const inner = Math.round(width * 0.86);
+
   return new ImageResponse(
     (
       <div
@@ -214,39 +149,13 @@ export function createBrandIconResponse(width: number, height = width) {
           display: "flex",
           width: "100%",
           height: "100%",
-          background: `linear-gradient(135deg, ${palette.background} 0%, ${palette.panel} 100%)`,
+          background: palette.background,
           alignItems: "center",
           justifyContent: "center",
-          position: "relative",
-          overflow: "hidden",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "radial-gradient(circle at top left, rgba(255,119,55,0.28), transparent 42%), radial-gradient(circle at bottom right, rgba(161,28,33,0.24), transparent 34%)",
-          }}
-        />
-        <div
-          style={{
-            display: "flex",
-            width: "76%",
-            height: "76%",
-            borderRadius: width <= 192 ? 34 : 76,
-            background: palette.accent,
-            color: "#120e0b",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: width <= 192 ? 72 : 208,
-            fontWeight: 800,
-            letterSpacing: width <= 192 ? -6 : -12,
-            boxShadow: "0 24px 80px rgba(0, 0, 0, 0.26)",
-          }}
-        >
-          {siteConfig.shortName}
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={logo} alt="" width={inner} height={inner} />
       </div>
     ),
     {

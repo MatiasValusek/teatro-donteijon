@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CalendarDays, Menu, X } from "lucide-react";
@@ -54,11 +55,22 @@ export function SiteHeader() {
             onClick={closeMenu}
             className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none"
           >
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent text-xs font-bold tracking-wide text-white shadow-sm">
-              {siteConfig.shortName}
-            </span>
-            <span className="truncate font-display text-[1.05rem] font-bold tracking-tight text-foreground">
-              {siteConfig.name}
+            <Image
+              src="/brand/logo-mascaras.svg"
+              alt=""
+              width={44}
+              height={44}
+              unoptimized
+              priority
+              className="size-11 shrink-0"
+            />
+            <span className="flex min-w-0 flex-col leading-none">
+              <span className="truncate font-display text-[1.05rem] font-bold tracking-tight text-foreground">
+                {siteConfig.name}
+              </span>
+              <span className="mt-1 truncate text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-eyebrow">
+                Grupo de teatro
+              </span>
             </span>
           </Link>
 

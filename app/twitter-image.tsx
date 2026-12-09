@@ -6,14 +6,14 @@ export const size = {
 };
 
 export const contentType = "image/png";
-export const alt = "Tarjeta social de Vamos de Nuevo";
+export const alt = "Logo de Vamos de Nuevo Grupo de Teatro, de San Carlos de Bolívar";
 
 export default function TwitterImage() {
   return createBrandImageResponse({
     ...size,
-    eyebrow: "Vamos de Nuevo",
-    title: "Escena, repertorio y noticias",
+    eyebrow: "San Carlos de Bolívar",
+    title: "Grupo de teatro",
     description:
-      "Base SEO y visual del grupo preparada para compartir obras, funciones y novedades con criterio.",
+      "Obras, funciones y reservas en nuestra sala de la Biblioteca Cabrera, Falucho 780.",
   });
 }
