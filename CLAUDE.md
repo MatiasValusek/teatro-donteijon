@@ -46,11 +46,19 @@ Agregá acá cada decisión nueva, con la fecha.
 
 ## Estado actual (actualizar al cerrar cada sesión)
 
-Última actualización: 2026-12-09.
+Última actualización: 2026-12-09, cierre del día.
 
-- **Commits sin push:** ninguno. El paso 8 (campo `author`, 7e8a500) está publicado en origin/main y verificado con typecheck, lint y `npm run build` completo. /obras/disparate, /funciones y el inicio revisados a 390px y 1366px. Falta la prueba manual en el admin (requiere login): cargar el autor de DISPARATE y ver que aparezca en la ficha.
-- **Paso 8 (campo `author` en `works`):** la migración `20261209200000_add_author_to_works.sql` ya está aplicada en Supabase (2026-12-09, desde el SQL Editor). El código está commiteado. Al publicar, el admin muestra "Autor / dramaturgia" y la ficha de la obra lo muestra arriba de "Dirección" cuando está cargado.
+- **Repo:** todo commiteado y publicado en origin/main. Typecheck, lint y `npm run build` completo pasan. /obras/disparate, /funciones y el inicio revisados a 390px y 1366px.
+- **Paso 8 (campo `author` en `works`):** terminado. La migración `20261209200000_add_author_to_works.sql` está aplicada en Supabase y el código está publicado. El admin muestra "Autor / dramaturgia" entre Género y Dirección; la ficha lo muestra arriba de "Dirección" solo si está cargado.
+- **Prueba manual pendiente (la hace Matías, requiere login):** en el admin, cargar "Guillermo Yanícola" como autor de DISPARATE, guardar y ver el bloque "Autor" en /obras/disparate. Al guardar, el admin revalida la ficha, así que debería verse enseguida.
 - **Pendiente del dueño (reunión):** fotos reales y permisos, precios y medios de pago, capacidad de la sala, dominio y email, quién carga el contenido, autor y director de cada obra. Las preguntas están en el doc "Vamos de Nuevo · Web: preguntas, auditoría y propuestas" (claude.ai).
-- **Verificación desde entornos sin red:** `npm run build` necesita Google Fonts (Fraunces e Inter) y leer Supabase (slugs de novedades y obras). Sin esa red solo se pueden correr typecheck, lint y la compilación; el build completo hay que correrlo en la compu.
-- **Revisar en local:** antes de `npm run build`, cerrá cualquier `next start` que siga andando. Si queda uno corriendo, la revalidación reescribe las páginas en `.next` con el CSS viejo y parece que los cambios no se aplicaron.
+- **Para decidir con afiches reales:** en /obras/[slug] a 390px el afiche de arriba queda recortado (en DISPARATE corta el título dibujado). Opciones: mostrarlo entero en celular o alinear el recorte arriba. No se tocó.
 - **Próximo trabajo posible sin el dueño:** mirar /funciones con un día que tenga 2 funciones (hoy no hay ninguno en los datos), para ver la grilla de 2 columnas.
+
+## Notas de entorno
+
+- **Supabase:** el proyecto es `uvxcajohnrhmjqgqmjby` ("teatro don teijon", org mativalu). No está en la cuenta del conector de Supabase de Claude; los cambios de base se hacen desde el SQL Editor del dashboard, y siempre preguntando antes.
+- **Build:** `npm run build` necesita Google Fonts (Fraunces e Inter) y leer Supabase. En entornos sin esa red solo se pueden correr typecheck, lint y la compilación; el build completo va en la compu.
+- **Revisar en local:** antes de `npm run build`, cerrá cualquier `next start` que siga andando. Si queda uno corriendo, la revalidación reescribe `.next` con el CSS viejo y parece que los cambios no se aplicaron.
+- **Push:** se hace desde la compu (VS Code). El entorno remoto de Claude no puede pushear.
+- **Fines de línea:** en Windows el working tree queda en CRLF. Si se commitea desde un entorno Linux, normalizar a LF antes (`sed -i 's/\r$//'`) o commitear desde VS Code; si no, el diff aparece como el archivo entero reescrito.
