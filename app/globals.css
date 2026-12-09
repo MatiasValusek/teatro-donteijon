@@ -263,103 +263,6 @@ html {
   }
 }
 
-/* ---------- Escenario (hero del inicio) ---------- */
-
-.stage {
-  --stage-bg: #140709;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 110%, rgba(195, 38, 45, 0.28), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 85% 20%, rgba(120, 18, 26, 0.35), transparent 70%),
-    linear-gradient(180deg, var(--stage-bg) 0%, #1c090c 55%, #230b0f 100%);
-}
-
-/* Bambalina: festón de terciopelo arriba. */
-.stage-valance {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 14px;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 50% 0, #7d151b 9px, #5a0d12 11px, transparent 12px) 0 0 / 26px 14px repeat-x;
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
-}
-
-/* Telón recogido en los bordes: pliegues con gradientes, sin imágenes. */
-.stage-curtain {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  z-index: 1;
-  width: clamp(12px, 3.2vw, 56px);
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    90deg,
-    #3d080c 0,
-    #6f1217 9px,
-    #a01f25 15px,
-    #6f1217 22px,
-    #3d080c 30px
-  );
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
-}
-
-.stage-curtain-left {
-  left: 0;
-  mask-image: linear-gradient(90deg, #000 40%, transparent);
-}
-
-.stage-curtain-right {
-  right: 0;
-  mask-image: linear-gradient(270deg, #000 40%, transparent);
-}
-
-/* Haz de luz tipo "seguidor" sobre el afiche. */
-.stage-spot {
-  position: absolute;
-  inset: -10% 0 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 32% 75% at var(--spot-x, 30%) 0%, rgba(255, 232, 190, 0.17), transparent 72%),
-    radial-gradient(ellipse 30% 12% at var(--spot-x, 30%) 92%, rgba(255, 214, 150, 0.12), transparent 70%);
-  animation: stage-spot-breathe 9s ease-in-out infinite alternate;
-}
-
-@keyframes stage-spot-breathe {
-  from {
-    opacity: 0.85;
-    transform: translateX(-1.5%);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(1.5%);
-  }
-}
-
-/* Candilejas: fila de luces cálidas en el borde del escenario. */
-.stage-footlights {
-  position: absolute;
-  inset: auto 0 0;
-  height: 22px;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 14px 18px at 50% 100%, rgba(246, 198, 107, 0.55), transparent 70%) 0 100% / 56px 22px repeat-x,
-    linear-gradient(90deg, transparent, rgba(226, 166, 43, 0.65) 15%, rgba(226, 166, 43, 0.65) 85%, transparent) 0 100% / 100% 1px no-repeat;
-}
-
-/* Marco del afiche: filete dorado como cartel de marquesina. */
-.stage-poster {
-  box-shadow:
-    0 0 0 1px rgba(246, 198, 107, 0.35),
-    0 30px 80px -20px rgba(0, 0, 0, 0.8),
-    0 0 60px -10px rgba(226, 166, 43, 0.18);
-}
-
 /* El inicio es más compacto que el resto de las páginas. */
 .home-flow .section-space {
   padding-top: 2.5rem;
@@ -414,8 +317,7 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-up,
-  .stage-spot {
+  .animate-fade-up {
     animation: none;
   }
 

@@ -16,7 +16,7 @@ export default async function PublicSiteLayout({
       <OrganizationJsonLd />
       <SiteHeader />
       <main>{children}</main>
-      <SiteFooter phone={phone} />
+      <SiteFooter />
       <WhatsAppFloat phone={phone} />
     </>
   );

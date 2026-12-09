@@ -1,10 +1,7 @@
-import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
-import { AtSign, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { ButtonLink } from "@/components/ui/button-link";
+import { AtSign, Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { primaryNavigation, siteConfig } from "@/lib/site";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { siteConfig } from "@/lib/site";
 
 const VENUE_LABEL = "Biblioteca Cabrera · Falucho 780";
 const VENUE_MAP_URL =
@@ -17,14 +14,8 @@ type FooterLink = {
   href: string;
 };
 
-type SiteFooterProps = {
-  /** Teléfono del admin (group_info.phone) para el link de WhatsApp. */
-  phone?: string | null;
-};
-
-export function SiteFooter({ phone }: SiteFooterProps) {
+export function SiteFooter() {
   const year = new Date().getFullYear();
-  const whatsappHref = buildWhatsAppUrl(undefined, phone);
 
   const links: FooterLink[] = [
     ...(siteConfig.phone
@@ -64,46 +55,17 @@ export function SiteFooter({ phone }: SiteFooterProps) {
   return (
     <footer className="mt-10 border-t border-line bg-white py-10 sm:py-12">
       <Container>
-        <div className="grid gap-8 md:grid-cols-2 md:gap-x-12 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.1fr)] [&>*]:min-w-0">
+        <div className="grid gap-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 [&>*]:min-w-0">
           <div className="max-w-sm">
-            <p className="font-display text-xl font-semibold leading-tight text-foreground">
+            <p className="text-xl font-semibold leading-tight text-foreground">
               {siteConfig.groupName}
             </p>
             <p className="mt-2 text-sm leading-6 text-muted">
               Grupo de teatro de {siteConfig.city}.
             </p>
-            {whatsappHref ? (
-              <ButtonLink
-                href={whatsappHref}
-                external
-                size="md"
-                className="mt-4 w-full sm:w-auto"
-              >
-                <MessageCircle aria-hidden="true" className="size-4" />
-                Reservar por WhatsApp
-              </ButtonLink>
-            ) : null}
           </div>
 
-          <nav aria-label="Navegación del pie">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-eyebrow">
-              Secciones
-            </p>
-            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 lg:flex-col lg:gap-y-1.5">
-              {primaryNavigation.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-sm text-muted-strong hover:text-accent-text"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <ul className="grid content-start gap-x-8 gap-y-4 sm:grid-cols-2 md:col-span-2 lg:col-span-1 lg:grid-cols-1">
+          <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
             {links.map(({ icon: Icon, label, value, href }) => {
               const external = href.startsWith("http");
               return (
