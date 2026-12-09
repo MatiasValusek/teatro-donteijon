@@ -46,25 +46,25 @@ export const adminNavigation: AdminNavigationItem[] = [
     href: "/admin/reservas",
     icon: Ticket,
     label: "Reservas",
-    description: "Consulta las reservas internas que llegan desde las funciones publicas.",
+    description: "Consultá las reservas internas que llegan desde las funciones públicas.",
   },
   {
     href: "/admin/contacto",
     icon: Inbox,
     label: "Contacto",
-    description: "Revisa los mensajes generales enviados desde la web publica.",
+    description: "Revisá los mensajes generales enviados desde la web pública.",
   },
   {
     href: "/admin/integrantes",
     icon: Users,
     label: "Integrantes",
-    description: "Edita las fichas de quienes forman parte del grupo.",
+    description: "Editá las fichas de quienes forman parte del grupo.",
   },
   {
     href: "/admin/grupo",
     icon: Settings2,
     label: "Grupo",
-    description: "Actualiza la informacion institucional base del sitio.",
+    description: "Actualizá la información institucional base del sitio.",
   },
 ];
 

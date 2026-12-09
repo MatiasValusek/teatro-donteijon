@@ -36,7 +36,7 @@ export async function createContactMessage(
     return {
       status: "error",
       message:
-        "Supabase no esta disponible en este entorno. Revisa la configuracion antes de usar el formulario.",
+        "Supabase no está disponible en este entorno. Revisá la configuración antes de usar el formulario.",
     };
   }
 
@@ -46,6 +46,6 @@ export async function createContactMessage(
   return {
     status: "error",
     message:
-      "El formulario de contacto todavía no esta habilitado en el esquema actual de la base.",
+      "El formulario de contacto todavía no está habilitado en el esquema actual de la base.",
   };
 }

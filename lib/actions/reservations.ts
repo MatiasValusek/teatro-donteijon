@@ -20,7 +20,7 @@ function reservationErrorState(error: unknown): PublicFormState {
     status: "error",
     message: getSupabaseErrorMessage(
       error,
-      "No pudimos registrar la reserva. Intenta nuevamente en unos minutos.",
+      "No pudimos registrar la reserva. Intentá nuevamente en unos minutos.",
     ),
   };
 }
@@ -63,7 +63,7 @@ export async function createReservation(
     return {
       status: "error",
       message:
-        "Supabase no esta disponible en este entorno. Revisa la configuracion antes de tomar reservas.",
+        "Supabase no está disponible en este entorno. Revisá la configuración antes de tomar reservas.",
     };
   }
 
@@ -82,7 +82,7 @@ export async function createReservation(
     if (!functionRow) {
       return {
         status: "error",
-        message: "La función seleccionada ya no esta disponible para reservar.",
+        message: "La función seleccionada ya no está disponible para reservar.",
       };
     }
 
@@ -90,7 +90,7 @@ export async function createReservation(
       return {
         status: "error",
         message:
-          "Esta función utiliza un canal de reserva externo. Usa el enlace principal de la agenda.",
+          "Esta función utiliza un canal de reserva externo. Usá el enlace principal de la agenda.",
       };
     }
 
@@ -107,7 +107,7 @@ export async function createReservation(
     return {
       status: "error",
       message:
-        "Las reservas internas todavía no estan habilitadas en el esquema actual de la base.",
+        "Las reservas internas todavía no están habilitadas en el esquema actual de la base.",
     };
   } catch (error) {
     return reservationErrorState(error);

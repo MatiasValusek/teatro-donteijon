@@ -39,11 +39,11 @@ export async function loginAdmin(
   const fieldErrors: NonNullable<AdminLoginState["fieldErrors"]> = {};
 
   if (!email) {
-    fieldErrors.email = "Ingresa el email del admin.";
+    fieldErrors.email = "Ingresá el email del admin.";
   }
 
   if (!password) {
-    fieldErrors.password = "Ingresa la contraseña.";
+    fieldErrors.password = "Ingresá la contraseña.";
   }
 
   if (fieldErrors.email || fieldErrors.password) {
@@ -57,7 +57,7 @@ export async function loginAdmin(
   if (!client) {
     return {
       error:
-        "Supabase no esta disponible en este entorno. Revisa la configuracion local.",
+        "Supabase no está disponible en este entorno. Revisá la configuración local.",
     };
   }
 
@@ -69,7 +69,7 @@ export async function loginAdmin(
   if (error || !data.session) {
     return {
       error:
-        "No se pudo iniciar sesión. Revisa el email, la contraseña o el estado del usuario en Supabase Auth.",
+        "No se pudo iniciar sesión. Revisá el email, la contraseña o el estado del usuario en Supabase Auth.",
     };
   }
 

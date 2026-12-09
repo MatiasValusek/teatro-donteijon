@@ -11,15 +11,15 @@ export default async function NewFunctionPage() {
     <>
       <AdminPageTitle
         title="Nueva función"
-        description="Crea una nueva fecha de agenda asociada a una obra existente."
+        description="Creá una nueva fecha de agenda asociada a una obra existente."
       />
 
       {works.length > 0 ? (
         <FunctionForm works={works} />
       ) : (
         <AdminFormSection
-          title="Primero crea una obra"
-          description="Para crear funciones necesitas al menos una obra cargada en Supabase."
+          title="Primero creá una obra"
+          description="Para crear funciones necesitás al menos una obra cargada en Supabase."
         >
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link

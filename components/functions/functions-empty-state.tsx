@@ -13,7 +13,7 @@ export function FunctionsEmptyState({
       title="No hay funciones programadas en este momento."
       description={
         hasFilter
-          ? "No encontramos fechas visibles para la obra seleccionada. Puedes limpiar el filtro o explorar el resto del repertorio."
+          ? "No encontramos fechas visibles para la obra seleccionada. Podés limpiar el filtro o explorar el resto del repertorio."
           : "Seguinos en Instagram para enterarte de las próximas fechas."
       }
       action={

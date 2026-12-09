@@ -11,7 +11,7 @@ export function NewsAdminList({ posts }: NewsAdminListProps) {
   return (
     <AdminList
       emptyTitle="Todavía no hay novedades cargadas."
-      emptyDescription="Crea la primera novedad para activar la seccion editorial del sitio."
+      emptyDescription="Creá la primera novedad para activar la sección editorial del sitio."
       items={posts.map((post) => ({
         id: post.id,
         title: post.title,

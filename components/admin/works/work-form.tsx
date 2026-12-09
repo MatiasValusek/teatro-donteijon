@@ -38,7 +38,7 @@ export function WorkForm({ work, saved = false }: WorkFormProps) {
 
       <AdminFormSection
         title="Información principal"
-        description="Datos base de identificacion y lectura rapida."
+        description="Datos base de identificación y lectura rápida."
       >
         <div className="grid gap-5 lg:grid-cols-2">
           <AdminInputField
@@ -52,7 +52,7 @@ export function WorkForm({ work, saved = false }: WorkFormProps) {
             name="slug"
             label="Slug"
             defaultValue={work?.slug}
-            hint="Se normaliza automaticamente a minusculas y guiones."
+            hint="Se normaliza automáticamente a minúsculas y guiones."
             error={state.fieldErrors?.slug}
             required
           />
@@ -78,7 +78,7 @@ export function WorkForm({ work, saved = false }: WorkFormProps) {
 
       <AdminFormSection
         title="Contenido"
-        description="Textos publicos de la ficha."
+        description="Textos públicos de la ficha."
       >
         <AdminTextareaField
           name="short_description"
@@ -103,12 +103,12 @@ export function WorkForm({ work, saved = false }: WorkFormProps) {
           label="Elenco"
           rows={4}
           defaultValue={toCommaSeparatedValue(work?.cast)}
-          hint="Ingresa los nombres separados por coma."
+          hint="Ingresá los nombres separados por coma."
         />
       </AdminFormSection>
 
       <AdminFormSection
-        title="Configuracion"
+        title="Configuración"
         description="Estado editorial, portada y orden manual."
       >
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
@@ -150,7 +150,7 @@ export function WorkForm({ work, saved = false }: WorkFormProps) {
           error={state.fieldErrors?.cover_image_url}
           required
           previewAlt={work?.title ? `Portada de ${work.title}` : "Portada de la obra"}
-          hint="Sube la portada principal de la obra. Si ya tenes una URL o path cargado, también puedes mantenerlo."
+          hint="Subí la portada principal de la obra. Si ya tenés una URL o path cargado, también podés mantenerlo."
         />
 
         <div className="grid gap-4 md:grid-cols-2">

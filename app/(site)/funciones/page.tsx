@@ -57,7 +57,7 @@ export default async function FuncionesPage() {
                   Siguiente paso
                 </p>
                 <h2 className="mt-4 text-2xl leading-tight text-foreground sm:text-3xl">
-                  Explora el repertorio o contacta al grupo para funciones,
+                  Explorá el repertorio o contactá al grupo para funciones,
                   programación y nuevas fechas.
                 </h2>
               </div>

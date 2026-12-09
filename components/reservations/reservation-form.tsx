@@ -86,7 +86,7 @@ export function ReservationForm({ item }: ReservationFormProps) {
           name="message"
           label="Mensaje"
           rows={5}
-          placeholder="Si quieres, puedes sumar aclaraciones sobre la reserva."
+          placeholder="Si querés, podés sumar aclaraciones sobre la reserva."
           hint="Opcional"
           error={state.fieldErrors?.message}
         />

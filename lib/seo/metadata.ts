@@ -248,7 +248,7 @@ export function createNotFoundMetadata(
   return createPageMetadata({
     title: buildPageTitle(title, section),
     description:
-      "El contenido que intentas abrir no esta disponible o ya no forma parte del sitio publico.",
+      "El contenido que intentás abrir no está disponible o ya no forma parte del sitio público.",
     path,
     noIndex: true,
   });

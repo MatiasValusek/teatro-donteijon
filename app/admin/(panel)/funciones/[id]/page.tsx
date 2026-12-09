@@ -30,7 +30,7 @@ export default async function AdminFunctionDetailPage({
     <>
       <AdminPageTitle
         title="Editar función"
-        description="Actualiza obra asociada, fecha, lugar y estado de la función."
+        description="Actualizá la obra asociada, fecha, lugar y estado de la función."
       />
       <FunctionForm event={event} works={works} saved={query.saved === "1"} />
     </>

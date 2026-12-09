@@ -52,7 +52,7 @@ export function NewsForm({ post, saved = false }: NewsFormProps) {
             name="slug"
             label="Slug"
             defaultValue={post?.slug}
-            hint="Se normaliza automaticamente a minusculas y guiones."
+            hint="Se normaliza automáticamente a minúsculas y guiones."
             error={state.fieldErrors?.slug}
             required
           />
@@ -104,7 +104,7 @@ export function NewsForm({ post, saved = false }: NewsFormProps) {
           error={state.fieldErrors?.cover_image_url}
           required
           previewAlt={post?.title ? `Portada de ${post.title}` : "Portada de la novedad"}
-          hint="Sube la portada editorial o conserva el valor actual si todavía no hace falta reemplazarlo."
+          hint="Subí la portada editorial o conserva el valor actual si todavía no hace falta reemplazarlo."
         />
       </AdminFormSection>
 

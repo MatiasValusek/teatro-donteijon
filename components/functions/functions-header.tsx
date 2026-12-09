@@ -14,7 +14,7 @@ export function FunctionsHeader({
     <PageHero
       eyebrow="Agenda general"
       title="Funciones"
-      description="Consulta las próximas fechas, espacios y horarios de las obras de Vamos de Nuevo."
+      description="Consultá las próximas fechas, espacios y horarios de las obras de Vamos de Nuevo."
       aside={
         <div className="grid gap-3 sm:max-w-md sm:grid-cols-2">
           <Panel className="rounded-xl px-5 py-4" padding="none">

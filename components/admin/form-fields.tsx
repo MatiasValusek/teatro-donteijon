@@ -205,7 +205,7 @@ export function AdminFormNotice({
       <span>
       {error ??
         (hasFieldErrors
-          ? "Revisa los campos marcados antes de volver a guardar."
+          ? "Revisá los campos marcados antes de volver a guardar."
           : successMessage ?? "Cambios guardados correctamente.")}
       </span>
     </div>

@@ -95,7 +95,7 @@ async function getFunctionWorkMap(workIds: string[]) {
     .eq("is_published", true);
 
   if (error) {
-    throw new Error("No se pudo obtener la informacion basica de las obras.");
+    throw new Error("No se pudo obtener la información básica de las obras.");
   }
 
   return new Map((data ?? []).map((row) => [row.id, mapFunctionWork(row as FunctionWorkRow)]));
@@ -152,7 +152,7 @@ export const getUpcomingFunctions = cache(async () => {
     .order("starts_at", { ascending: true });
 
   if (error) {
-    throw new Error("No se pudieron obtener las proximas funciones.");
+    throw new Error("No se pudieron obtener las próximas funciones.");
   }
 
   const rows = (data ?? []) as FunctionRow[];

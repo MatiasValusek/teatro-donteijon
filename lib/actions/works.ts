@@ -51,7 +51,7 @@ function parseWorkPayload(formData: FormData) {
   }
 
   if (status !== "active" && status !== "archive") {
-    fieldErrors.status = "Selecciona un estado valido.";
+    fieldErrors.status = "Seleccioná un estado válido.";
   }
 
   return {

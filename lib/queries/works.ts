@@ -157,7 +157,7 @@ export const getWorkBySlug = cache(async (slug: string) => {
     .order("created_at", { ascending: true });
 
   if (galleryError) {
-    throw new Error("No se pudo obtener la galeria de la obra.");
+    throw new Error("No se pudo obtener la galería de la obra.");
   }
 
   return mapWorkDetailRow(

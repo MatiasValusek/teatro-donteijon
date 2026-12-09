@@ -65,7 +65,7 @@ export function GroupForm({ group, saved = false }: GroupFormProps) {
 
       <AdminFormSection
         title="Contenido institucional"
-        description="Textos base que construyen la narrativa publica del grupo."
+        description="Textos base que construyen la narrativa pública del grupo."
       >
         <AdminTextareaField
           name="highlighted_quote"
@@ -98,7 +98,7 @@ export function GroupForm({ group, saved = false }: GroupFormProps) {
 
       <AdminFormSection
         title="Imagen principal"
-        description="Visual principal utilizado en la presentacion institucional."
+        description="Visual principal utilizado en la presentación institucional."
       >
         <ImageUploadField
           name="hero_image_url"

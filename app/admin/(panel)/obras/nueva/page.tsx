@@ -6,7 +6,7 @@ export default function NewWorkPage() {
     <>
       <AdminPageTitle
         title="Nueva obra"
-        description="Carga una nueva ficha para el repertorio."
+        description="Cargá una nueva ficha para el repertorio."
       />
       <WorkForm />
     </>

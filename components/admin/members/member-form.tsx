@@ -82,7 +82,7 @@ export function MemberForm({ member, saved = false }: MemberFormProps) {
       </AdminFormSection>
 
       <AdminFormSection
-        title="Configuracion"
+        title="Configuración"
         description="Orden manual y estado de publicación del integrante."
       >
         <div className="grid gap-5 md:grid-cols-2">

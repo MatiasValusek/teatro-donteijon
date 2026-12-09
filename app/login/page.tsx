@@ -17,7 +17,7 @@ type LoginPageProps = {
 };
 
 export const metadata: Metadata = {
-  title: "Iniciar sesion",
+  title: "Iniciar sesión",
   robots: noIndexRobots,
 };
 

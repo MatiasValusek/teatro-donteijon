@@ -7,12 +7,12 @@ export default function AdminNotFound() {
     <>
       <AdminPageTitle
         title="Contenido no encontrado"
-        description="El recurso que intentaste abrir no existe o ya no esta disponible en el panel."
+        description="El recurso que intentaste abrir no existe o ya no está disponible en el panel."
       />
 
       <Panel variant="soft" padding="lg" className="border-dashed border-line">
         <p className="max-w-2xl text-sm leading-7 text-muted">
-          Revisa el enlace o vuelve al listado correspondiente para seguir
+          Revisá el enlace o volvé al listado correspondiente para seguir
           trabajando.
         </p>
 

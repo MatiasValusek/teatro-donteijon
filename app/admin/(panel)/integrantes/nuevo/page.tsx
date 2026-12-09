@@ -6,7 +6,7 @@ export default function NewMemberPage() {
     <>
       <AdminPageTitle
         title="Nuevo integrante"
-        description="Crea una nueva ficha para el equipo del grupo."
+        description="Creá una nueva ficha para el equipo del grupo."
       />
       <MemberForm />
     </>

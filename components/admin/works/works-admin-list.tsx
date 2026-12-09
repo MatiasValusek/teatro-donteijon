@@ -11,7 +11,7 @@ export function WorksAdminList({ works }: WorksAdminListProps) {
   return (
     <AdminList
       emptyTitle="Todavía no hay obras cargadas."
-      emptyDescription="Crea la primera obra para empezar a alimentar el repertorio del sitio."
+      emptyDescription="Creá la primera obra para empezar a alimentar el repertorio del sitio."
       items={works.map((work) => ({
         id: work.id,
         title: work.title,

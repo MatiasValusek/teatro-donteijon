@@ -35,10 +35,10 @@ function parseGroupPayload(formData: FormData) {
   ensureRequired(fieldErrors, "short_name", shortName);
   ensureRequired(fieldErrors, "subtitle", subtitle);
   if (history.length === 0) {
-    fieldErrors.history = "Completa este campo.";
+    fieldErrors.history = "Completá este campo.";
   }
   if (manifesto.length === 0) {
-    fieldErrors.manifesto = "Completa este campo.";
+    fieldErrors.manifesto = "Completá este campo.";
   }
   ensureRequired(fieldErrors, "highlighted_quote", highlightedQuote);
   ensureRequired(fieldErrors, "hero_image_url", heroImageUrl);

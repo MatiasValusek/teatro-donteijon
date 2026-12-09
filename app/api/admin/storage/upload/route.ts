@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
   );
 
   if (!authState.user || !authState.session?.accessToken) {
-    return createErrorResponse("Tu sesion expiro. Vuelve a iniciar sesion.", 401, authState);
+    return createErrorResponse("Tu sesión expiró. Volvé a iniciar sesión.", 401, authState);
   }
 
   const client = createSupabaseServerClient({
@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
 
   if (!client) {
     return createErrorResponse(
-      "Supabase no esta configurado para subir imagenes.",
+      "Supabase no está configurado para subir imágenes.",
       500,
       authState,
     );
@@ -70,23 +70,23 @@ export async function POST(request: NextRequest) {
   const fileEntry = formData.get("file");
 
   if (!isStorageFolder(folderValue)) {
-    return createErrorResponse("La carpeta de destino no es valida.", 400, authState);
+    return createErrorResponse("La carpeta de destino no es válida.", 400, authState);
   }
 
   if (!(fileEntry instanceof File)) {
-    return createErrorResponse("Selecciona una imagen antes de subir.", 400, authState);
+    return createErrorResponse("Seleccioná una imagen antes de subir.", 400, authState);
   }
 
   if (!allowedMimeTypes.has(fileEntry.type)) {
     return createErrorResponse(
-      "Usa una imagen JPG, PNG, WEBP o AVIF.",
+      "Usá una imagen JPG, PNG, WEBP o AVIF.",
       400,
       authState,
     );
   }
 
   if (fileEntry.size <= 0) {
-    return createErrorResponse("El archivo esta vacio.", 400, authState);
+    return createErrorResponse("El archivo está vacío.", 400, authState);
   }
 
   if (fileEntry.size > maxUploadSizeBytes) {

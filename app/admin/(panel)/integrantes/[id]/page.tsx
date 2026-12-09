@@ -27,7 +27,7 @@ export default async function AdminMemberDetailPage({
     <>
       <AdminPageTitle
         title={member.name}
-        description="Edita el rol, la bio, el orden y el estado del integrante."
+        description="Editá el rol, la bio, el orden y el estado del integrante."
       />
       <MemberForm member={member} saved={query.saved === "1"} />
     </>

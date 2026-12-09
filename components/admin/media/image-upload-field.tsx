@@ -35,7 +35,7 @@ async function parseUploadResponse(response: Response) {
   }
 
   if (!payload || !("path" in payload) || typeof payload.path !== "string") {
-    throw new Error("La respuesta de upload no fue valida.");
+    throw new Error("La respuesta de upload no fue válida.");
   }
 
   return payload;
@@ -65,7 +65,7 @@ export function ImageUploadField({
   const previewUrl = useMemo(() => resolveStorageImageUrl(value), [value]);
   const currentValueLabel = value
     ? isStoragePath(value)
-      ? "Se guardara el path interno del bucket."
+      ? "Se guardará el path interno del bucket."
       : "Se mantendra el valor manual cargado."
     : "Todavía no hay imagen cargada.";
 
@@ -160,7 +160,7 @@ export function ImageUploadField({
 
           <p className="text-xs leading-6 text-muted">
             {hint ??
-              "Puedes subir un archivo nuevo o mantener una URL/path ya cargado. La base guarda un string consistente para reutilizarlo en todo el sitio."}
+              "Podés subir un archivo nuevo o mantener una URL/path ya cargado. La base guarda un string consistente para reutilizarlo en todo el sitio."}
           </p>
         </div>
 

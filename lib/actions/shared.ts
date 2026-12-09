@@ -63,7 +63,7 @@ export function getInteger(
   if (!Number.isInteger(parsed)) {
     return {
       value: options?.fallback ?? 0,
-      error: "Ingresa un número entero valido.",
+      error: "Ingresá un número entero válido.",
     };
   }
 
@@ -92,7 +92,7 @@ export function getRequiredInteger(
   if (!rawValue) {
     return {
       value: 0,
-      error: "Completa este campo.",
+      error: "Completá este campo.",
     };
   }
 
@@ -101,7 +101,7 @@ export function getRequiredInteger(
   if (!Number.isInteger(parsed)) {
     return {
       value: 0,
-      error: "Ingresa un número entero valido.",
+      error: "Ingresá un número entero válido.",
     };
   }
 
@@ -124,7 +124,7 @@ export function getRequiredDateTimeIso(formData: FormData, key: string) {
   if (!rawValue) {
     return {
       value: null,
-      error: "Completa este campo.",
+      error: "Completá este campo.",
     };
   }
 
@@ -133,7 +133,7 @@ export function getRequiredDateTimeIso(formData: FormData, key: string) {
   if (Number.isNaN(parsed.getTime())) {
     return {
       value: null,
-      error: "La fecha no es valida.",
+      error: "La fecha no es válida.",
     };
   }
 
@@ -158,7 +158,7 @@ export function getOptionalDateTimeIso(formData: FormData, key: string) {
   if (Number.isNaN(parsed.getTime())) {
     return {
       value: null,
-      error: "La fecha no es valida.",
+      error: "La fecha no es válida.",
     };
   }
 
@@ -176,7 +176,7 @@ export function ensureRequired(
   fieldErrors: Record<string, string>,
   key: string,
   value: string | null,
-  message = "Completa este campo.",
+  message = "Completá este campo.",
 ) {
   if (!value || value.trim().length === 0) {
     fieldErrors[key] = message;
@@ -187,7 +187,7 @@ export function ensureEmail(
   fieldErrors: Record<string, string>,
   key: string,
   value: string | null,
-  message = "Ingresa un email valido.",
+  message = "Ingresá un email válido.",
 ) {
   if (!value || !isValidEmail(value.trim())) {
     fieldErrors[key] = message;
@@ -198,7 +198,7 @@ export function ensureOptionalEmail(
   fieldErrors: Record<string, string>,
   key: string,
   value: string | null,
-  message = "Ingresa un email valido.",
+  message = "Ingresá un email válido.",
 ) {
   if (value && !isValidEmail(value.trim())) {
     fieldErrors[key] = message;

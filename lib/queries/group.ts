@@ -59,7 +59,7 @@ export const getGroupInfo = cache(async () => {
     .maybeSingle();
 
   if (error) {
-    throw new Error("No se pudo obtener la informacion del grupo.");
+    throw new Error("No se pudo obtener la información del grupo.");
   }
 
   if (!data) {

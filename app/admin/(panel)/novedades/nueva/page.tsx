@@ -6,7 +6,7 @@ export default function NewNewsPage() {
     <>
       <AdminPageTitle
         title="Nueva novedad"
-        description="Crea una nueva publicación editorial para el sitio."
+        description="Creá una nueva publicación editorial para el sitio."
       />
       <NewsForm />
     </>
