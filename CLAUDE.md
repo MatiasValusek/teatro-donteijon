@@ -48,7 +48,7 @@ Agregá acá cada decisión nueva, con la fecha.
 
 Última actualización: 2026-12-09.
 
-- **Commits sin push:** el del paso 8 (campo `author`). Typecheck y lint pasan; falta correr `npm run build` en la compu y hacer `git push`.
+- **Commits sin push:** ninguno. El paso 8 (campo `author`, 7e8a500) está publicado en origin/main y verificado con typecheck, lint y `npm run build` completo. /obras/disparate, /funciones y el inicio revisados a 390px y 1366px. Falta la prueba manual en el admin (requiere login): cargar el autor de DISPARATE y ver que aparezca en la ficha.
 - **Paso 8 (campo `author` en `works`):** la migración `20261209200000_add_author_to_works.sql` ya está aplicada en Supabase (2026-12-09, desde el SQL Editor). El código está commiteado. Al publicar, el admin muestra "Autor / dramaturgia" y la ficha de la obra lo muestra arriba de "Dirección" cuando está cargado.
 - **Pendiente del dueño (reunión):** fotos reales y permisos, precios y medios de pago, capacidad de la sala, dominio y email, quién carga el contenido, autor y director de cada obra. Las preguntas están en el doc "Vamos de Nuevo · Web: preguntas, auditoría y propuestas" (claude.ai).
 - **Verificación desde entornos sin red:** `npm run build` necesita Google Fonts (Fraunces e Inter) y leer Supabase (slugs de novedades y obras). Sin esa red solo se pueden correr typecheck, lint y la compilación; el build completo hay que correrlo en la compu.
