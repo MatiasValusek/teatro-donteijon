@@ -16,7 +16,7 @@ export function DateGroup({ date, items, phone }: DateGroupProps) {
         <div className="shrink-0 rounded-full border border-accent/25 bg-accent/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
           {formatAgendaDate(date)}
         </div>
-        <div className="h-px flex-1 bg-gradient-to-r from-white/16 to-transparent" />
+        <div className="h-px flex-1 bg-gradient-to-r from-line to-transparent" />
       </div>
 
       <div className="grid gap-5 xl:grid-cols-2">
