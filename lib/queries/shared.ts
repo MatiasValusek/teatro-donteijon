@@ -107,6 +107,7 @@ export type PublicWorkRow = Pick<
   | "genre"
   | "duration_minutes"
   | "status"
+  | "author"
   | "director"
   | "cast"
   | "cover_image_url"
@@ -146,10 +147,10 @@ export const MEMBERS_COLUMNS =
   "id, name, role, bio, image_url, sort_order, is_active, created_at, updated_at";
 
 export const WORKS_COLUMNS =
-  "id, slug, title, short_description, full_description, genre, duration_minutes, status, director, cast, cover_image_url, featured, is_published, sort_order, created_at, updated_at";
+  "id, slug, title, short_description, full_description, genre, duration_minutes, status, author, director, cast, cover_image_url, featured, is_published, sort_order, created_at, updated_at";
 
 export const PUBLIC_WORKS_COLUMNS =
-  "id, slug, title, short_description, full_description, genre, duration_minutes, status, director, cast, cover_image_url, featured";
+  "id, slug, title, short_description, full_description, genre, duration_minutes, status, author, director, cast, cover_image_url, featured";
 
 export const WORK_GALLERY_COLUMNS =
   "id, work_id, image_url, alt_text, sort_order, created_at";

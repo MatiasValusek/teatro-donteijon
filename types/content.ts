@@ -19,6 +19,8 @@ export type Work = {
   genre: string;
   durationMinutes: number;
   status: WorkStatus;
+  /** Autor / dramaturgia (opcional). */
+  author?: string | null;
   director: string;
   cast: string[];
   featured: boolean;

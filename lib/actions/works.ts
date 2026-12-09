@@ -25,6 +25,7 @@ function parseWorkPayload(formData: FormData) {
   const shortDescription = getString(formData, "short_description");
   const fullDescription = getString(formData, "full_description");
   const genre = getString(formData, "genre");
+  const author = getString(formData, "author");
   const director = getString(formData, "director");
   const coverImageUrl = getStoredImageValue(formData, "cover_image_url");
   const cast = getList(formData, "cast");
@@ -64,6 +65,7 @@ function parseWorkPayload(formData: FormData) {
       genre,
       duration_minutes: duration.value,
       status,
+      author: author || null,
       director,
       cast,
       cover_image_url: coverImageUrl,

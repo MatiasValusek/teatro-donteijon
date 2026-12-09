@@ -67,6 +67,13 @@ export function WorkForm({ work, saved = false }: WorkFormProps) {
             required
           />
           <AdminInputField
+            name="author"
+            label="Autor / dramaturgia"
+            defaultValue={work?.author ?? ""}
+            hint="Opcional. Se muestra arriba de Dirección en la ficha de la obra."
+            error={state.fieldErrors?.author}
+          />
+          <AdminInputField
             name="director"
             label="Dirección"
             defaultValue={work?.director}

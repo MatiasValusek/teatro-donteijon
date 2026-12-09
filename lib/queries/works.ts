@@ -5,10 +5,10 @@ import { resolveStorageImageUrl } from "@/lib/supabase/storage";
 import type { Work, WorkStatus } from "@/types/content";
 
 const WORK_LIST_COLUMNS =
-  "id, slug, title, short_description, genre, duration_minutes, status, director, cast, cover_image_url, featured, sort_order, created_at";
+  "id, slug, title, short_description, genre, duration_minutes, status, author, director, cast, cover_image_url, featured, sort_order, created_at";
 
 const WORK_DETAIL_COLUMNS =
-  "id, slug, title, short_description, full_description, genre, duration_minutes, status, director, cast, cover_image_url, featured, sort_order, created_at";
+  "id, slug, title, short_description, full_description, genre, duration_minutes, status, author, director, cast, cover_image_url, featured, sort_order, created_at";
 
 const WORK_GALLERY_BASE_COLUMNS =
   "id, work_id, image_url, alt_text, sort_order, created_at";
@@ -21,6 +21,7 @@ type WorkListRow = {
   genre: string;
   duration_minutes: number;
   status: WorkStatus;
+  author: string | null;
   director: string;
   cast: string[];
   cover_image_url: string;
@@ -55,6 +56,7 @@ function mapWorkListRow(row: WorkListRow): Work {
     genre: row.genre,
     durationMinutes: row.duration_minutes,
     status: row.status,
+    author: row.author ?? null,
     director: row.director,
     cast: row.cast,
     featured: row.featured,

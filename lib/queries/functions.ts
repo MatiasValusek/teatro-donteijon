@@ -11,7 +11,7 @@ const FUNCTION_COLUMNS =
   "id, work_id, starts_at, venue_name, venue_address, reservation_url, ticket_price_text, is_active";
 
 const FUNCTION_WORK_COLUMNS =
-  "id, slug, title, short_description, genre, duration_minutes, status, director, cast, cover_image_url, featured, sort_order, created_at";
+  "id, slug, title, short_description, genre, duration_minutes, status, author, director, cast, cover_image_url, featured, sort_order, created_at";
 
 type FunctionRow = {
   id: string;
@@ -32,6 +32,7 @@ type FunctionWorkRow = {
   genre: string;
   duration_minutes: number;
   status: WorkStatus;
+  author: string | null;
   director: string;
   cast: string[];
   cover_image_url: string;
@@ -69,6 +70,7 @@ function mapFunctionWork(row: FunctionWorkRow): Work {
     genre: row.genre,
     durationMinutes: row.duration_minutes,
     status: row.status,
+    author: row.author ?? null,
     director: row.director,
     cast: row.cast,
     featured: row.featured,

@@ -62,6 +62,7 @@ export function mapWorkRowToWork(
     genre: row.genre,
     durationMinutes: row.duration_minutes,
     status: row.status,
+    author: row.author ?? null,
     director: row.director,
     cast: row.cast,
     featured: row.featured,

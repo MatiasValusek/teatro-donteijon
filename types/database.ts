@@ -75,6 +75,7 @@ export type Database = {
       };
       works: {
         Row: {
+          author: string | null;
           cast: string[];
           cover_image_url: string;
           created_at: string;
@@ -93,6 +94,7 @@ export type Database = {
           updated_at: string;
         };
         Insert: {
+          author?: string | null;
           cast?: string[];
           cover_image_url: string;
           created_at?: string;

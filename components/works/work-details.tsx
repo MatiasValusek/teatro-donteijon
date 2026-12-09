@@ -36,7 +36,16 @@ export function WorkDetails({ work }: WorkDetailsProps) {
           ) : null}
         </div>
 
-        <aside className="grid gap-4">
+        <aside className="grid content-start gap-4">
+          {work.author ? (
+            <Panel className="rounded-2xl" variant="inset">
+              <p className="section-eyebrow">
+                Autor
+              </p>
+              <p className="mt-3 text-xl text-foreground">{work.author}</p>
+            </Panel>
+          ) : null}
+
           <Panel className="rounded-2xl" variant="inset">
             <p className="section-eyebrow">
               Dirección
