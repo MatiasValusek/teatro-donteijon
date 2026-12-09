@@ -44,3 +44,6 @@ next-env.d.ts
 
 # capturas de Playwright
 .playwright-mcp/
+
+# salidas locales de Claude
+Claude outputs/
