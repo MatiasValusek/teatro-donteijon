@@ -55,17 +55,17 @@ Agregá acá cada decisión nueva, con la fecha.
 - 2026-12-09 · Fotos: los integrantes dieron permiso; en funciones para escuelas, nada de caras de chicos. No hace falta poner crédito.
 - 2026-12-09 · El contenido y los datos de cada obra se sacan de las redes (Instagram, Facebook, YouTube) y Carlos los revisa antes de publicar.
 - 2026-12-09 · Dominio vamosdenuevoteatro.com.ar: se registra junto con Carlos.
+- 2026-12-09 · Lista de reservados: Carlos carga las reservas en el panel admin.
+- 2026-12-09 · Footer: "Sala" y "Email" ocupan las dos columnas; a 1366px quedan Reservas | Instagram, Facebook | YouTube, Sala, Email.
 - 2026-12-09 · Links de Facebook y YouTube cargados en `data/site.ts`; aparecen en footer, /contacto y `sameAs` de los datos estructurados.
 
 ## Estado actual (actualizar al cerrar cada sesión)
 
 Última actualización: 2026-12-09, noche.
 
-- **Repo:** todo subido a origin/main (logo, datos del grupo, email en el footer, info de la sala en Contacto, arreglo de las tarjetas de contacto 1b62bff y "Claude outputs/" en el .gitignore). Typecheck, lint y `npm run build` completo pasan en la compu. Header, /contacto, footer, /icon y /opengraph-image revisados a 390px y 1366px con el build de producción.
-- **Respuestas de Carlos aplicadas (sin push):** apertura y pago en "Antes de venir", escuelas que vienen a la sala, Artecon en uso de la sala, links de Facebook y YouTube. Sigue abierto: cómo se cargaría la lista de reservados.
+- **Repo:** todo subido a origin/main, incluidas las respuestas de Carlos (apertura y pago en "Antes de venir", escuelas que vienen a la sala, Artecon en uso de la sala, links de Facebook y YouTube) y el footer con "Sala" y "Email" a todo el ancho. Typecheck, lint y `npm run build` completo pasan en la compu. /contacto, inicio y footer revisados a 390px y 1366px con el build de producción.
 - **Revisar en el admin:** el subtítulo y el manifiesto del grupo en Supabase pueden seguir diciendo "giramos por escuelas" / "en la escuela y donde nos llamen" (el seed ya está corregido, la base no se tocó).
-- **Footer a 1366px:** con 6 contactos queda un hueco al lado de "Sala" porque el email ocupa las dos columnas. Pendiente de decidir con Matías.
-- **Pendiente de base (preguntar antes):** lista de reservados por función para la puerta. La migración `20260312230000_add_reservations_and_contact_messages.sql` existe pero las tablas no están activas.
+- **Lista de reservados:** Carlos va a cargar las reservas en el panel. Falta el diseño (próximo paso, a definir con Matías). Base: preguntar antes; la migración `20260312230000_add_reservations_and_contact_messages.sql` existe pero las tablas no están activas.
 - **Contenido:** sale de Instagram, Facebook y YouTube, y Carlos lo revisa antes de publicar. Fotos con permiso de los integrantes; nada de caras de chicos en funciones para escuelas.
 - **Prueba manual pendiente (Matías, requiere login):** cargar "Guillermo Yanícola" como autor de DISPARATE y ver el bloque "Autor" en /obras/disparate.
 - **Para decidir con afiches reales:** en /obras/[slug] a 390px el afiche de arriba queda recortado.
@@ -74,7 +74,7 @@ Agregá acá cada decisión nueva, con la fecha.
 
 - **Supabase:** el proyecto es `uvxcajohnrhmjqgqmjby` ("teatro don teijon", org mativalu). No está en la cuenta del conector de Supabase de Claude; los cambios de base se hacen desde el SQL Editor del dashboard, y siempre preguntando antes.
 - **Build:** `npm run build` necesita Google Fonts (Fraunces e Inter) y leer Supabase. En entornos sin esa red solo se pueden correr typecheck, lint y la compilación; el build completo va en la compu.
-- **Revisar en local:** antes de `npm run build`, cerrá cualquier `next start` que siga andando. Si queda uno corriendo, la revalidación reescribe `.next` con el CSS viejo y parece que los cambios no se aplicaron.
+- **Revisar en local:** antes de `npm run build`, cerrá cualquier `next start` que siga andando (en Windows, TaskStop de Claude no mata el proceso hijo de node: buscar el PID con `netstat -ano` y cerrarlo con `taskkill //PID`). Si queda uno corriendo, la revalidación reescribe `.next` con el CSS viejo y parece que los cambios no se aplicaron.
 - **Push:** se hace desde la compu (VS Code). El entorno remoto de Claude no puede pushear.
 - **Shell de Claude en la compu:** typecheck, lint y `npm run build` andan (probado el 2026-12-09); `next start` se puede levantar en segundo plano y revisar con Playwright. Para ver la web, Claude copia el proyecto (sin `.env.local`) a su entorno en la nube y la levanta ahí. Commitear con `git -c user.name="Matias" -c user.email="matiasvalusek@gmail.com" commit`.
 - **Fines de línea:** en Windows el working tree queda en CRLF. Si se commitea desde un entorno Linux, normalizar a LF antes (`sed -i 's/\r$//'`) o commitear desde VS Code; si no, el diff aparece como el archivo entero reescrito.
