@@ -58,6 +58,7 @@ Agregá acá cada decisión nueva, con la fecha.
 - 2026-12-09 · Lista de reservados: Carlos carga las reservas en el panel admin.
 - 2026-12-09 · Footer: "Sala" y "Email" ocupan las dos columnas; a 1366px quedan Reservas | Instagram, Facebook | YouTube, Sala, Email.
 - 2026-12-09 · Links de Facebook y YouTube cargados en `data/site.ts`; aparecen en footer, /contacto y `sameAs` de los datos estructurados.
+- 2026-12-09 · Cargas de contenido: no se hacen a mano desde el admin. Claude las prepara como SQL en `supabase/data/` (primero un SELECT para ver el estado actual, después los UPDATE en `begin`/`commit`, siempre con WHERE por slug o id) y Matías las corre en el SQL Editor de Supabase. Claude no las aplica.
 
 ## Estado actual (actualizar al cerrar cada sesión)
 
