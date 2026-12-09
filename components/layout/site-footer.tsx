@@ -61,6 +61,7 @@ export function SiteFooter() {
       label: "Sala",
       value: VENUE_LABEL,
       href: VENUE_MAP_URL,
+      wide: true,
     },
     ...(siteConfig.email
       ? [
