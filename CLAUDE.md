@@ -65,10 +65,9 @@ Agregá acá cada decisión nueva, con la fecha.
 Última actualización: 2026-12-09, noche.
 
 - **Repo:** todo subido a origin/main, incluidas las respuestas de Carlos (apertura y pago en "Antes de venir", escuelas que vienen a la sala, Artecon en uso de la sala, links de Facebook y YouTube) y el footer con "Sala" y "Email" a todo el ancho. Typecheck, lint y `npm run build` completo pasan en la compu. /contacto, inicio y footer revisados a 390px y 1366px con el build de producción.
-- **Revisar en el admin:** el subtítulo y el manifiesto del grupo en Supabase pueden seguir diciendo "giramos por escuelas" / "en la escuela y donde nos llamen" (el seed ya está corregido, la base no se tocó).
-- **Lista de reservados:** Carlos va a cargar las reservas en el panel. Falta el diseño (próximo paso, a definir con Matías). Base: preguntar antes; la migración `20260312230000_add_reservations_and_contact_messages.sql` existe pero las tablas no están activas.
-- **Contenido:** sale de Instagram, Facebook y YouTube, y Carlos lo revisa antes de publicar. Fotos con permiso de los integrantes; nada de caras de chicos en funciones para escuelas.
-- **Prueba manual pendiente (Matías, requiere login):** cargar "Guillermo Yanícola" como autor de DISPARATE y ver el bloque "Autor" en /obras/disparate.
+- **Base al día (hecho):** la corrección de escuelas está aplicada en Supabase y verificada en producción (c18c2e1, `supabase/data/20261209_escuelas_vienen_a_la_sala.sql`): subtítulo, párrafo 3 de la historia y párrafo 2 del manifiesto del grupo, descripción de LA NONA, autores de DISPARATE y LA NONA, y email en `group_info`. El bloque "Autor" ya se ve en las obras.
+- **Próximo paso 1 · Lista de reservados:** Carlos va a cargar las reservas en el panel. Falta el diseño (a definir con Matías). Base: preguntar antes; la migración `20260312230000_add_reservations_and_contact_messages.sql` existe pero las tablas no están activas.
+- **Próximo paso 2 · Contenido de las redes:** juntar de Instagram, Facebook y YouTube los textos y datos de cada obra, prepararlos como SQL en `supabase/data/` y que Carlos los revise antes de publicar. Fotos con permiso de los integrantes; nada de caras de chicos en funciones para escuelas.
 - **Para decidir con afiches reales:** en /obras/[slug] a 390px el afiche de arriba queda recortado.
 
 ## Notas de entorno
