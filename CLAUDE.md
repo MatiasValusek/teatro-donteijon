@@ -48,12 +48,13 @@ Agregá acá cada decisión nueva, con la fecha.
 - 2026-12-09 · Nombre: "Vamos de Nuevo" en header, títulos y SEO; "Vamos de Nuevo Grupo de Teatro" en footer, copyright y datos estructurados. El header muestra las máscaras del logo y "Grupo de teatro" abajo del nombre.
 - 2026-12-09 · Logo en `public/brand` (logo.svg completo, logo-mascaras.svg solo máscaras). Ícono, apple-icon e imágenes para redes son claras, con el logo (`lib/seo/image-response.tsx` lee los SVG con `readFile`).
 - 2026-12-09 · /contacto: sección "Antes de venir" (`components/contact/visit-info.tsx`) con la info de la sala; temas: Escuelas, Uso de la sala, Sumarte. Facebook y YouTube aparecen en footer y contacto en cuanto se completen `facebookUrl` y `youtubeUrl` en `data/site.ts`.
+- 2026-12-09 · /contacto: los datos sin espacios de las tarjetas (email, usuario de Instagram) cortan con `overflow-wrap: anywhere` (el email, después de la "@") y la tarjeta lleva `min-w-0`, para que a 390px la grilla no se ensanche y el contenedor no recorte las tarjetas (`components/contact/contact-item.tsx`, commit 1b62bff).
 
 ## Estado actual (actualizar al cerrar cada sesión)
 
 Última actualización: 2026-12-09, noche.
 
-- **Repo:** commits locales sin subir: 8fc122c (logo), 2b36796 (datos del grupo), 6a6e891 (email en el footer), 9fbd0a6 (info de la sala en Contacto). Typecheck y lint pasan; falta `npm run build` completo en la compu y el push. Contacto e inicio revisados a 390px y 1366px (sin fuentes de Google ni Supabase, en el entorno de Claude).
+- **Repo:** todo subido a origin/main (logo, datos del grupo, email en el footer, info de la sala en Contacto, arreglo de las tarjetas de contacto 1b62bff y "Claude outputs/" en el .gitignore). Typecheck, lint y `npm run build` completo pasan en la compu. Header, /contacto, footer, /icon y /opengraph-image revisados a 390px y 1366px con el build de producción.
 - **Preguntas nuevas para Carlos:** están en el doc (sección "Preguntas nuevas para Carlos"). Las que bloquean: links de Facebook y YouTube, minutos de apertura de la sala ("entre 10 y 54"), permisos de fotos y de menores, y cómo se cargaría la lista de reservados.
 - **Pendiente de base (preguntar antes):** lista de reservados por función para la puerta. La migración `20260312230000_add_reservations_and_contact_messages.sql` existe pero las tablas no están activas.
 - **Contenido:** Carlos pidió sacarlo de Instagram, Facebook y YouTube. No subir caras hasta tener los permisos.
