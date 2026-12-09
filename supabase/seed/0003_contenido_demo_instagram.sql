@@ -21,7 +21,7 @@ begin;
 -- 1. Datos del grupo -----------------------------------------------------------
 update public.group_info
 set
-  subtitle = 'Grupo de teatro de San Carlos de Bolívar. Estrenamos, giramos por escuelas y volvemos a escena, una y otra vez.',
+  subtitle = 'Grupo de teatro de San Carlos de Bolívar. Estrenamos, recibimos a las escuelas en nuestra sala y volvemos a escena, una y otra vez.',
   history = array[
     'Vamos de Nuevo es un grupo de teatro de Bolívar que ensaya y hace funciones en su propia sala, en la Biblioteca Cabrera (Falucho 780).',
     'En 2026 el grupo llevó adelante cuatro estrenos, entre ellos DISPARATE, de Guillermo Yanícola, que agotó sus dos primeras funciones.',
@@ -29,7 +29,7 @@ set
   ]::text[],
   manifesto = array[
     'Hacemos teatro para encontrarnos: arriba del escenario, entre los que lo hacemos, y abajo, con el público.',
-    'Creemos en el teatro cerca de la gente, en la sala del barrio, en la escuela y donde nos llamen.',
+    'Creemos en el teatro cerca de la gente, en una sala del barrio abierta a toda la ciudad y a sus escuelas.',
     'Trabajamos en red con otros grupos de la ciudad, porque el teatro independiente se sostiene entre todos.'
   ]::text[],
   highlighted_quote = 'Cada función es una excusa para volver a encontrarnos.',
@@ -78,7 +78,7 @@ values
     'la-nona',
     'LA NONA',
     'El clásico grotesco de Roberto "Tito" Cossa, en funciones gratuitas para escuelas.',
-    E'LA NONA, de Roberto Cossa, es uno de los grandes clásicos del teatro argentino: una familia que se desarma frente a una abuela que lo devora todo.\n\nVamos de Nuevo la lleva a escuelas de Bolívar en funciones gratuitas. Para muchos de los chicos y chicas que la vieron fue su primer encuentro con una obra de teatro.',
+    E'LA NONA, de Roberto Cossa, es uno de los grandes clásicos del teatro argentino: una familia que se desarma frente a una abuela que lo devora todo.\n\nVamos de Nuevo la hace en funciones gratuitas para escuelas de Bolívar. Para muchos de los chicos y chicas que la vieron fue su primer encuentro con una obra de teatro.',
     'Grotesco criollo',
     75, -- DURACION ESTIMADA: confirmar con el grupo
     'active',

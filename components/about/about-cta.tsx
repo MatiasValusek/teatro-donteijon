@@ -22,7 +22,7 @@ export function AboutCta({ contactEmail, instagramUrl }: AboutCtaProps) {
               </h2>
               <p className="mt-5 max-w-2xl text-base leading-8 text-muted">
                 Mirá las obras en cartel, reservá tu lugar o escribinos si
-                querés llevar una función a tu escuela.
+                querés venir con tu escuela a ver una obra.
               </p>
             </div>
 

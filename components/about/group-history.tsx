@@ -15,7 +15,7 @@ export function GroupHistory({ group }: GroupHistoryProps) {
             Historia del grupo
           </p>
           <h2 className="mt-4 text-3xl leading-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
-            De la sala de la Biblioteca Cabrera a las escuelas de la ciudad.
+            Una sala en la Biblioteca Cabrera, abierta a la ciudad y a sus escuelas.
           </h2>
 
           <div className="mt-6 space-y-5">

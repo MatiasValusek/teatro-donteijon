@@ -13,11 +13,11 @@ export function FinalCtaSection() {
               <Mail aria-hidden="true" className="size-5" />
             </span>
             <h2 className="text-balance text-2xl leading-tight text-foreground sm:mt-6 sm:text-4xl">
-              ¿Querés que llevemos una obra a tu escuela o institución?
+              ¿Querés venir con tu escuela o institución?
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-muted sm:mt-4 sm:text-base sm:leading-7">
-              Hacemos funciones especiales para colegios, bibliotecas y
-              espacios culturales. Escribinos y armamos una fecha juntos.
+              Hacemos funciones especiales para escuelas e instituciones en
+              nuestra sala. Escribinos y armamos una fecha juntos.
             </p>
 
             <div className="mt-6 flex flex-col justify-center gap-2.5 sm:mt-8 sm:flex-row sm:gap-3">

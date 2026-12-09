@@ -41,7 +41,7 @@ export const companyHighlights: SiteHighlight[] = [
     kicker: "Escuelas",
     title: "Teatro para jóvenes",
     description:
-      "Hacemos funciones para colegios: para muchos chicos y chicas es su primer encuentro con una obra de teatro.",
+      "Las escuelas vienen a nuestra sala a ver funciones especiales: para muchos chicos y chicas es su primer encuentro con una obra de teatro.",
   },
   {
     kicker: "Comunidad",
@@ -56,7 +56,7 @@ export const contactTopics: ContactChannel[] = [
     label: "Escuelas",
     title: "Funciones para colegios e instituciones",
     description:
-      "Si querés llevar a tus alumnos al teatro o que vayamos con una obra, escribinos y coordinamos una fecha. El valor depende de cada obra; si la institución no tiene recursos, buscamos la forma de hacer la función gratis.",
+      "Si querés traer a tus alumnos a ver una obra a nuestra sala, escribinos y coordinamos una fecha. El valor depende de cada obra; si la institución no tiene recursos, buscamos la forma de hacer la función gratis.",
   },
   {
     label: "Uso de la sala",

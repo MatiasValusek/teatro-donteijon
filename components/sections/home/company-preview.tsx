@@ -12,7 +12,7 @@ export function CompanyPreviewSection() {
       id="nosotros"
       eyebrow="Nosotros"
       title="Un grupo de teatro de Bolívar que vuelve a escena una y otra vez."
-      description="Actores y actrices de la ciudad que ensayan, producen y llevan sus obras a la sala, a las escuelas y a cada lugar donde haya público."
+      description="Actores y actrices de la ciudad que ensayan, producen y estrenan obras en su propia sala, para el público de Bolívar y para las escuelas."
       action={
         <ButtonLink href="/nosotros" variant="secondary" size="md" arrow>
           Conocer al grupo
