@@ -67,7 +67,7 @@ export function FunctionCard({ item, phone }: FunctionCardProps) {
         <ButtonLink href={`/obras/${work.slug}`} variant="secondary" size="md" arrow>
           Ver obra
         </ButtonLink>
-        <FunctionActions event={event} work={work} className="ml-auto" />
+        <FunctionActions event={event} work={work} size="md" className="ml-auto" />
       </div>
     </Panel>
   );

@@ -71,15 +71,17 @@ export function FunctionEventCard({
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
+      <div className="mt-4 flex items-center gap-2">
         <ReservationButton
           event={event}
           workTitle={reservationWorkTitle ?? workTitle}
           phone={phone}
           variant="secondary"
           size="md"
+          compact="mobile"
+          className="min-w-0 flex-1 sm:flex-none"
         />
-        {work ? <FunctionActions event={event} work={work} className="ml-auto" /> : null}
+        {work ? <FunctionActions event={event} work={work} size="md" className="ml-auto" /> : null}
       </div>
     </Panel>
   );

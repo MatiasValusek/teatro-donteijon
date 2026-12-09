@@ -25,10 +25,17 @@ type FunctionActionsProps = {
     durationMinutes?: number | null;
   };
   className?: string;
+  /** Igual al alto del botón de reserva de al lado: sm = 36px, md = 40px. */
+  size?: "sm" | "md";
+};
+
+const iconButtonSizes = {
+  sm: "size-9",
+  md: "size-10",
 };
 
 const iconButton =
-  "inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-line bg-white text-muted-strong shadow-[0_1px_2px_rgba(24,24,27,0.05)] hover:border-foreground/20 hover:text-foreground focus-visible:outline-none";
+  "inline-flex shrink-0 items-center justify-center rounded-xl border border-line bg-white text-muted-strong shadow-[0_1px_2px_rgba(24,24,27,0.05)] hover:border-foreground/20 hover:text-foreground focus-visible:outline-none";
 
 const menuItem =
   "flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-zinc-800 hover:bg-zinc-100 focus-visible:bg-zinc-100 focus-visible:outline-none";
@@ -55,7 +62,12 @@ function toCalendarInput(
  * El menú usa la Popover API: queda por encima de carruseles y tarjetas
  * con overflow, y se cierra solo con Esc o tocando afuera.
  */
-export function FunctionActions({ event, work, className }: FunctionActionsProps) {
+export function FunctionActions({
+  event,
+  work,
+  className,
+  size = "sm",
+}: FunctionActionsProps) {
   const menuId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -170,7 +182,7 @@ export function FunctionActions({ event, work, className }: FunctionActionsProps
         aria-controls={menuId}
         aria-label={`Agregar ${work.title} al calendario`}
         title="Agregar al calendario"
-        className={iconButton}
+        className={cn(iconButton, iconButtonSizes[size])}
       >
         <CalendarPlus aria-hidden="true" className="size-4" />
       </button>
@@ -180,7 +192,7 @@ export function FunctionActions({ event, work, className }: FunctionActionsProps
         onClick={share}
         aria-label={`Compartir la función de ${work.title}`}
         title="Compartir"
-        className={iconButton}
+        className={cn(iconButton, iconButtonSizes[size])}
       >
         <Share2 aria-hidden="true" className="size-4" />
       </button>

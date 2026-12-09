@@ -48,23 +48,24 @@ export function FunctionCompactCard({ item, phone }: FunctionCompactCardProps) {
         </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-between gap-2">
-        <p className="flex min-w-0 items-center gap-1.5 text-sm font-medium text-accent-text">
-          <Ticket aria-hidden="true" className="size-4 shrink-0" />
-          <span className="line-clamp-1">{priceText}</span>
-        </p>
-        <FunctionActions event={event} work={work} />
-      </div>
+      {/* El precio va en su propia línea completa: hace salto si es largo. */}
+      <p className="mt-3 flex items-start gap-1.5 text-sm font-medium leading-5 text-accent-text">
+        <Ticket aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+        <span className="min-w-0 break-words">{priceText}</span>
+      </p>
 
-      <div className="mt-auto pt-3">
+      {/* Siempre abajo, aunque cambie el largo del precio: las tarjetas del carrusel miden lo mismo. */}
+      <div className="mt-auto flex items-center gap-1.5 pt-3">
         <ReservationButton
           event={event}
           workTitle={work.title}
           phone={phone}
           variant="secondary"
           size="sm"
-          className="w-full"
+          compact
+          className="min-w-0 flex-1"
         />
+        <FunctionActions event={event} work={work} />
       </div>
     </article>
   );

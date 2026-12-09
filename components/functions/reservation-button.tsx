@@ -17,6 +17,12 @@ type ReservationButtonProps = {
   variant?: "primary" | "secondary";
   size?: "sm" | "md" | "lg";
   className?: string;
+  /**
+   * Para botones angostos: muestra solo "Reservar" (con el ícono de WhatsApp)
+   * y deja "por WhatsApp" para lectores de pantalla.
+   * "mobile" lo hace solo en pantallas chicas (debajo de sm).
+   */
+  compact?: boolean | "mobile";
 };
 
 /** Botón de reserva de una función: enlace propio o WhatsApp con mensaje. */
@@ -27,8 +33,12 @@ export function ReservationButton({
   variant = "primary",
   size = "md",
   className,
+  compact = false,
 }: ReservationButtonProps) {
   const href = getFunctionReservationHref(event, workTitle, phone);
+  const label = getFunctionReservationLabel(event, phone);
+  const compactPrefix = "Reservar ";
+  const showCompact = compact && label.startsWith(compactPrefix);
 
   return (
     <ButtonLink
@@ -41,7 +51,17 @@ export function ReservationButton({
       {isWhatsAppLink(href) ? (
         <MessageCircle aria-hidden="true" className="size-4" />
       ) : null}
-      {getFunctionReservationLabel(event, phone)}
+      {showCompact ? (
+        <span>
+          Reservar
+          <span className={compact === "mobile" ? "max-sm:sr-only" : "sr-only"}>
+            {" "}
+            {label.slice(compactPrefix.length)}
+          </span>
+        </span>
+      ) : (
+        label
+      )}
     </ButtonLink>
   );
 }
