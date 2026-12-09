@@ -12,6 +12,8 @@ type FooterLink = {
   label: string;
   value: string;
   href: string;
+  /** Ocupa las dos columnas (el email no entra en una). */
+  wide?: boolean;
 };
 
 export function SiteFooter() {
@@ -54,6 +56,12 @@ export function SiteFooter() {
           },
         ]
       : []),
+    {
+      icon: MapPin,
+      label: "Sala",
+      value: VENUE_LABEL,
+      href: VENUE_MAP_URL,
+    },
     ...(siteConfig.email
       ? [
           {
@@ -61,15 +69,10 @@ export function SiteFooter() {
             label: "Email",
             value: siteConfig.email,
             href: `mailto:${siteConfig.email}`,
+            wide: true,
           },
         ]
       : []),
-    {
-      icon: MapPin,
-      label: "Sala",
-      value: VENUE_LABEL,
-      href: VENUE_MAP_URL,
-    },
   ];
 
   return (
@@ -86,10 +89,13 @@ export function SiteFooter() {
           </div>
 
           <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-            {links.map(({ icon: Icon, label, value, href }) => {
+            {links.map(({ icon: Icon, label, value, href, wide }) => {
               const external = href.startsWith("http");
               return (
-                <li key={label} className="min-w-0">
+                <li
+                  key={label}
+                  className={wide ? "min-w-0 sm:col-span-2" : "min-w-0"}
+                >
                   <a
                     href={href}
                     target={external ? "_blank" : undefined}
