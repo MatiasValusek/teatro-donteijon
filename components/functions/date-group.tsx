@@ -19,7 +19,12 @@ export function DateGroup({ date, items, phone }: DateGroupProps) {
         <div className="h-px flex-1 bg-gradient-to-r from-line to-transparent" />
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-2">
+      {/* Dos columnas solo si el día tiene más de una función; si no, la tarjeta va sola con ancho acotado. */}
+      <div
+        className={
+          items.length > 1 ? "grid gap-5 xl:grid-cols-2" : "grid max-w-2xl gap-5"
+        }
+      >
         {items.map((item) => (
           <FunctionCard key={item.event.id} item={item} phone={phone} />
         ))}
