@@ -51,3 +51,13 @@ export function formatShortMonth(date: string) {
     timeZone: "America/Argentina/Buenos_Aires",
   }).format(new Date(`${date}T12:00:00-03:00`));
 }
+
+/** Día de la semana con mayúscula inicial: "Sábado". */
+export function formatWeekday(date: string) {
+  const weekday = new Intl.DateTimeFormat("es-AR", {
+    weekday: "long",
+    timeZone: "America/Argentina/Buenos_Aires",
+  }).format(new Date(`${date}T12:00:00-03:00`));
+
+  return weekday.charAt(0).toUpperCase() + weekday.slice(1);
+}
