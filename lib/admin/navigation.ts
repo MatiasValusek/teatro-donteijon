@@ -22,13 +22,13 @@ export const adminNavigation: AdminNavigationItem[] = [
     href: "/admin",
     icon: LayoutDashboard,
     label: "Inicio",
-    description: "Resumen general y accesos rapidos del panel interno.",
+    description: "Resumen general y accesos rápidos del panel interno.",
   },
   {
     href: "/admin/obras",
     icon: Drama,
     label: "Obras",
-    description: "Gestiona el repertorio, su estado editorial y el orden del catalogo.",
+    description: "Gestiona el repertorio, su estado editorial y el orden del catálogo.",
   },
   {
     href: "/admin/funciones",

@@ -56,7 +56,7 @@ export function GroupForm({ group, saved = false }: GroupFormProps) {
 
         <AdminInputField
           name="subtitle"
-          label="Subtitulo"
+          label="Subtítulo"
           defaultValue={group?.subtitle}
           error={state.fieldErrors?.subtitle}
           required

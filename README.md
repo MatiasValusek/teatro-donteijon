@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vamos de Nuevo — sitio web
 
-## Getting Started
+Sitio del grupo de teatro **Vamos de Nuevo** (San Carlos de Bolívar): obras, agenda de funciones con reserva por WhatsApp, novedades, el grupo y contacto. Tiene un panel en `/admin` para cargar todo el contenido.
 
-First, run the development server:
+Stack: Next.js 16 (App Router), Tailwind CSS 4 y Supabase (base de datos, login y almacenamiento de imágenes).
+
+## Variables de entorno
+
+Copiá `.env.example` a `.env.local` y completá:
+
+| Variable | Para qué |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | URL del proyecto de Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clave pública (anon) de Supabase |
+| `NEXT_PUBLIC_SITE_URL` | URL pública del sitio (SEO y links para compartir). Opcional en Vercel |
+
+Sin Supabase configurado, el sitio funciona pero sin contenido.
+
+## Comandos
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install        # instalar dependencias
+npm run dev        # servidor local en http://localhost:3000
+npm run typecheck  # chequeo de tipos
+npm run lint       # lint
+npm run build      # build de producción
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Base de datos
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Las migraciones están en `supabase/migrations` y se aplican en orden (con la CLI de Supabase o desde el SQL Editor). `supabase/bootstrap` y `supabase/seed` tienen el esquema inicial y contenido de ejemplo.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Cargar obras y funciones desde `/admin`
 
-## Learn More
+1. **Usuario:** creá un usuario en Supabase → Authentication → Users. Cualquier usuario autenticado puede administrar, así que dejá desactivado el registro público.
+2. Entrá a `/login` con ese email y contraseña.
+3. **Obras** (`/admin/obras`): título, sinopsis, género, duración, dirección, elenco y portada. Marcá la obra como publicada y "En cartel" para que aparezca en el inicio; "Destacada" la pone primera.
+4. **Funciones** (`/admin/funciones`): elegí la obra, fecha y hora, sala, dirección y precio. Solo se muestran las funciones activas y futuras. Si no cargás un link de reserva, el botón abre WhatsApp con un mensaje precargado.
+5. **Grupo** (`/admin/grupo`): el teléfono que cargues ahí es el que usan los botones de WhatsApp.
 
-To learn more about Next.js, take a look at the following resources:
+Las imágenes se suben desde el mismo formulario. Las portadas se recortan para llenar el espacio, así que conviene usar fotos horizontales (3:2) con lo importante en el centro.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Los cambios aparecen en el sitio en unos minutos (las páginas se regeneran cada 5 minutos).

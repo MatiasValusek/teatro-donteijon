@@ -1,6 +1,4 @@
 import { cache } from "react";
-import { functionEvents as functionsFallback } from "@/data/functions";
-import { works as worksFallback } from "@/data/works";
 import { mapFunctionRowToFunctionEvent } from "@/lib/queries/mappers";
 import {
   formatArgentinaDateTimeLabel,
@@ -11,39 +9,12 @@ import {
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import type { ReservationFunctionSummary } from "@/types/inbox";
 
-function mapFallbackReservationFunction(id: string): ReservationFunctionSummary | null {
-  const event = functionsFallback.find((item) => item.id === id && item.active);
-
-  if (!event) {
-    return null;
-  }
-
-  const work = worksFallback.find((item) => item.id === event.workId);
-
-  if (!work) {
-    return null;
-  }
-
-  return {
-    id: event.id,
-    workId: work.id,
-    workTitle: work.title,
-    workSlug: work.slug,
-    date: event.date,
-    time: event.time,
-    startsAtLabel: `${event.date} - ${event.time}`,
-    venueName: event.venueName,
-    venueAddress: event.venueAddress,
-    reservationUrl: event.reservationUrl,
-    ticketPriceText: event.ticketPriceText ?? null,
-  };
-}
-
 export const getReservationFunctionById = cache(async (id: string) => {
   const client = getSupabaseServerClient();
 
+  // Sin Supabase configurado no hay funciones para reservar.
   if (!client) {
-    return mapFallbackReservationFunction(id);
+    return null;
   }
 
   try {
@@ -57,7 +28,7 @@ export const getReservationFunctionById = cache(async (id: string) => {
 
     if (functionError) {
       logSupabaseQueryError("getReservationFunctionById", functionError);
-      return mapFallbackReservationFunction(id);
+      return null;
     }
 
     if (!functionRow) {
@@ -98,6 +69,6 @@ export const getReservationFunctionById = cache(async (id: string) => {
     } satisfies ReservationFunctionSummary;
   } catch (error) {
     logSupabaseQueryError("getReservationFunctionById", error);
-    return mapFallbackReservationFunction(id);
+    return null;
   }
 });

@@ -76,7 +76,7 @@ export function FunctionForm({
         <div className="grid gap-5 md:grid-cols-2">
           <AdminInputField
             name="venue_name"
-            label="Venue / sala"
+            label="Sala"
             defaultValue={event?.venue_name}
             error={state.fieldErrors?.venue_name}
             required
