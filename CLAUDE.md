@@ -42,13 +42,15 @@ Agregá acá cada decisión nueva, con la fecha.
 - 2026-12-09 · Tarjetas de función: el precio va en su propia línea; los íconos de calendario y compartir van en la fila del botón. Donde no entra "Reservar por WhatsApp", el botón visible dice "Reservar" con el ícono de WhatsApp ("por WhatsApp" queda para lectores de pantalla). Aceptado.
 - 2026-12-09 · Tildes y voseo en todo el panel admin y en los mensajes de error y ayuda (Seleccioná, Ingresá, Revisá, Podés…).
 - 2026-12-09 · /funciones: en celular el afiche es una miniatura al costado (5rem), no a todo el ancho. La fecha no se repite dentro de la tarjeta porque ya está en la etiqueta del día.
+- 2026-12-09 · /funciones: la línea al lado de la etiqueta del día usa el color de borde del tema (`from-line`). La grilla del día es de 2 columnas solo si hay 2 funciones o más; con una, la tarjeta va sola con `max-w-2xl`.
 
 ## Estado actual (actualizar al cerrar cada sesión)
 
 Última actualización: 2026-12-09.
 
-- **Commits sin push:** ninguno. Todo publicado en origin/main (hasta 32e144b) y verificado con typecheck, lint y `npm run build` completo en la compu. /funciones, el inicio y la ficha de obra revisados a 390px y 1366px.
+- **Commits sin push:** ninguno. Todo publicado en origin/main y verificado con typecheck, lint y `npm run build` completo en la compu. /funciones revisada a 390px y 1366px después de los arreglos de la línea y la grilla del día.
 - **Paso 8 sin commitear (campo `author` en `works`):** los cambios están en el working tree junto con `supabase/migrations/20261209200000_add_author_to_works.sql`. El build falla hasta aplicar la migración, así que no se commitean ni se publican antes. Para compilar sin ellos: `git stash -u`, build y `git stash pop`. Esperando decisión.
 - **Pendiente del dueño (reunión):** fotos reales y permisos, precios y medios de pago, capacidad de la sala, dominio y email, quién carga el contenido, autor y director de cada obra. Las preguntas están en el doc "Vamos de Nuevo · Web: preguntas, auditoría y propuestas" (claude.ai).
 - **Verificación desde entornos sin red:** `npm run build` necesita Google Fonts (Fraunces e Inter) y leer Supabase (slugs de novedades y obras). Sin esa red solo se pueden correr typecheck, lint y la compilación; el build completo hay que correrlo en la compu.
-- **Próximo trabajo posible sin el dueño:** en /funciones a 1366px, la grilla de cada día es de 2 columnas (`date-group.tsx`), así que con una sola función por día la mitad derecha queda vacía. La línea al lado de la etiqueta del día usa `from-white/16` y no se ve sobre fondo claro. Ninguna de las dos se tocó: falta decidir.
+- **Revisar en local:** antes de `npm run build`, cerrá cualquier `next start` que siga andando. Si queda uno corriendo, la revalidación reescribe las páginas en `.next` con el CSS viejo y parece que los cambios no se aplicaron.
+- **Próximo trabajo posible sin el dueño:** mirar /funciones con un día que tenga 2 funciones (hoy no hay ninguno en los datos), para ver la grilla de 2 columnas.
