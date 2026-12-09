@@ -43,7 +43,7 @@ export function FunctionForm({
       />
 
       <AdminFormSection
-        title="Obra y programacion"
+        title="Obra y programación"
         description="Relaciona la función con una obra existente y define fecha y hora."
       >
         <div className="grid gap-5 md:grid-cols-2">

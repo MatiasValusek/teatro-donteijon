@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Badge } from "@/components/ui/badge";
 import { Panel } from "@/components/ui/panel";
+import { FunctionActions } from "@/components/functions/function-actions";
 import { ReservationButton } from "@/components/functions/reservation-button";
 import { formatLongDate } from "@/lib/utils";
 import type { FunctionEventWithWork } from "@/types/content";
@@ -56,11 +57,17 @@ export function FunctionCard({ item, phone }: FunctionCardProps) {
         </div>
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-        <ReservationButton event={event} workTitle={work.title} phone={phone} />
+      <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-3">
+        <ReservationButton
+          event={event}
+          workTitle={work.title}
+          phone={phone}
+          className="w-full sm:w-auto"
+        />
         <ButtonLink href={`/obras/${work.slug}`} variant="secondary" size="md" arrow>
           Ver obra
         </ButtonLink>
+        <FunctionActions event={event} work={work} className="ml-auto" />
       </div>
     </Panel>
   );

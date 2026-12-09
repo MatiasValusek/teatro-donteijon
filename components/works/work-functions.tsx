@@ -26,8 +26,12 @@ export function WorkFunctions({ work, events, phone }: WorkFunctionsProps) {
           {events.length > 0 ? (
             <div className="grid gap-5 lg:grid-cols-2">
               {events.map((event) => (
-                <FunctionEventCard key={event.id} event={event} reservationWorkTitle={work.title}
+                <FunctionEventCard
+                  key={event.id}
+                  event={event}
+                  reservationWorkTitle={work.title}
                   phone={phone}
+                  work={work}
                 />
               ))}
             </div>

@@ -1,12 +1,13 @@
 import { MapPin, Ticket } from "lucide-react";
 import { Panel } from "@/components/ui/panel";
+import { FunctionActions } from "@/components/functions/function-actions";
 import { ReservationButton } from "@/components/functions/reservation-button";
 import {
   formatDayNumber,
   formatShortMonth,
   formatWeekday,
 } from "@/lib/utils";
-import type { FunctionEvent } from "@/types/content";
+import type { FunctionEvent, Work } from "@/types/content";
 
 type FunctionEventCardProps = {
   event: FunctionEvent;
@@ -15,6 +16,8 @@ type FunctionEventCardProps = {
   reservationWorkTitle?: string;
   /** Teléfono del admin para WhatsApp (leído en el servidor). */
   phone?: string | null;
+  /** Obra de la función, para agregar al calendario y compartir. */
+  work?: Pick<Work, "title" | "slug" | "durationMinutes">;
 };
 
 /** Función de una obra: bloque día/mes y al lado día de semana, hora, sala y precio. */
@@ -23,6 +26,7 @@ export function FunctionEventCard({
   workTitle,
   reservationWorkTitle,
   phone,
+  work,
 }: FunctionEventCardProps) {
   return (
     <Panel
@@ -75,6 +79,7 @@ export function FunctionEventCard({
           variant="secondary"
           size="md"
         />
+        {work ? <FunctionActions event={event} work={work} className="ml-auto" /> : null}
       </div>
     </Panel>
   );

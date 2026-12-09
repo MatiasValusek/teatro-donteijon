@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Clock, MapPin, Ticket } from "lucide-react";
+import { FunctionActions } from "@/components/functions/function-actions";
 import { ReservationButton } from "@/components/functions/reservation-button";
 import { formatDayNumber, formatShortMonth } from "@/lib/utils";
 import type { FunctionEventWithWork } from "@/types/content";
@@ -47,19 +48,24 @@ export function FunctionCompactCard({ item, phone }: FunctionCompactCardProps) {
         </div>
       </div>
 
-      <p className="mt-3 flex items-center gap-1.5 text-sm font-medium text-accent-text">
-        <Ticket aria-hidden="true" className="size-4 shrink-0" />
-        <span className="line-clamp-1">{priceText}</span>
-      </p>
+      <div className="mt-3 flex items-center justify-between gap-2">
+        <p className="flex min-w-0 items-center gap-1.5 text-sm font-medium text-accent-text">
+          <Ticket aria-hidden="true" className="size-4 shrink-0" />
+          <span className="line-clamp-1">{priceText}</span>
+        </p>
+        <FunctionActions event={event} work={work} />
+      </div>
 
-      <ReservationButton
-        event={event}
-        workTitle={work.title}
-        phone={phone}
-        variant="secondary"
-        size="sm"
-        className="mt-3 w-full"
-      />
+      <div className="mt-auto pt-3">
+        <ReservationButton
+          event={event}
+          workTitle={work.title}
+          phone={phone}
+          variant="secondary"
+          size="sm"
+          className="w-full"
+        />
+      </div>
     </article>
   );
 }
