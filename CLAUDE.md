@@ -40,12 +40,15 @@ Agregá acá cada decisión nueva, con la fecha.
 - 2026-12-09 · Pendiente de decisión: migración del campo `author` en `works` (paso 8, sin commitear).
 - 2026-12-09 · Hecha la reversión a claro: hero del inicio y header como en 58a538a, ficha de obra como tarjeta clara (afiche al costado) y footer como en 46ef0c9. Se conservan el espaciado más compacto del inicio (`.home-flow`) y el estado vacío claro del hero.
 - 2026-12-09 · Tarjetas de función: el precio va en su propia línea; los íconos de calendario y compartir van en la fila del botón. Donde no entra "Reservar por WhatsApp", el botón visible dice "Reservar" con el ícono de WhatsApp ("por WhatsApp" queda para lectores de pantalla). Aceptado.
+- 2026-12-09 · Tildes y voseo en todo el panel admin y en los mensajes de error y ayuda (Seleccioná, Ingresá, Revisá, Podés…).
+- 2026-12-09 · /funciones: en celular el afiche es una miniatura al costado (5rem), no a todo el ancho. La fecha no se repite dentro de la tarjeta porque ya está en la etiqueta del día.
 
 ## Estado actual (actualizar al cerrar cada sesión)
 
 Última actualización: 2026-12-09.
 
-- **Commits sin push:** 58a538a…bf566ad. Están verificados (typecheck, lint y build) y listos para publicar.
-- **Paso 8 sin commitear (campo `author` en `works`):** los cambios están en el working tree junto con `supabase/migrations/20261209200000_add_author_to_works.sql`. El build falla hasta aplicar la migración, así que no se commitean ni se publican antes. Para compilar sin ellos: `git stash`, build y `git stash pop`. Esperando decisión.
+- **Commits sin push:** de 58a538a en adelante (15 commits, hasta el de este CLAUDE.md). Typecheck y lint pasan; falta correr `npm run build` en la compu antes de publicar.
+- **Paso 8 sin commitear (campo `author` en `works`):** los cambios están en el working tree junto con `supabase/migrations/20261209200000_add_author_to_works.sql`. El build falla hasta aplicar la migración, así que no se commitean ni se publican antes. Para compilar sin ellos: `git stash -u`, build y `git stash pop`. Esperando decisión.
 - **Pendiente del dueño (reunión):** fotos reales y permisos, precios y medios de pago, capacidad de la sala, dominio y email, quién carga el contenido, autor y director de cada obra. Las preguntas están en el doc "Vamos de Nuevo · Web: preguntas, auditoría y propuestas" (claude.ai).
-- **Próximo trabajo posible sin el dueño:** tildes que faltan en el admin ("automaticamente", "publicos", "valido") y afiches demasiado altos en /funciones en celular.
+- **Verificación desde entornos sin red:** `npm run build` necesita Google Fonts (Fraunces e Inter) y leer Supabase (slugs de novedades y obras). Sin esa red solo se pueden correr typecheck, lint y la compilación; el build completo hay que correrlo en la compu.
+- **Próximo trabajo posible sin el dueño:** revisar /funciones a 390px y 1366px con datos reales después del cambio de afiches.
