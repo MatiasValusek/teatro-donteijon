@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { AtSign, Mail, MapPin, Phone } from "lucide-react";
+import { AtSign, Clapperboard, Mail, MapPin, Phone, Users } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/lib/site";
 
@@ -34,6 +34,26 @@ export function SiteFooter() {
       value: siteConfig.instagramHandle,
       href: siteConfig.instagramUrl,
     },
+    ...(siteConfig.facebookUrl
+      ? [
+          {
+            icon: Users,
+            label: "Facebook",
+            value: "Vamos de Nuevo",
+            href: siteConfig.facebookUrl,
+          },
+        ]
+      : []),
+    ...(siteConfig.youtubeUrl
+      ? [
+          {
+            icon: Clapperboard,
+            label: "YouTube",
+            value: "Canal del grupo",
+            href: siteConfig.youtubeUrl,
+          },
+        ]
+      : []),
     ...(siteConfig.email
       ? [
           {
@@ -58,10 +78,10 @@ export function SiteFooter() {
         <div className="grid gap-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 [&>*]:min-w-0">
           <div className="max-w-sm">
             <p className="text-xl font-semibold leading-tight text-foreground">
-              {siteConfig.groupName}
+              {siteConfig.officialName}
             </p>
             <p className="mt-2 text-sm leading-6 text-muted">
-              Grupo de teatro de {siteConfig.city}.
+              Teatro hecho en {siteConfig.city}.
             </p>
           </div>
 
@@ -95,7 +115,7 @@ export function SiteFooter() {
         </div>
 
         <p className="mt-8 border-t border-line pt-5 text-sm text-muted">
-          © {year} {siteConfig.groupName}
+          © {year} {siteConfig.officialName}
         </p>
       </Container>
     </footer>

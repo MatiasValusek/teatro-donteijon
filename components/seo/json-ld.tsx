@@ -32,12 +32,18 @@ export function OrganizationJsonLd() {
       data={{
         "@context": "https://schema.org",
         "@type": "TheaterGroup",
-        name: siteConfig.name,
-        alternateName: siteConfig.shortName,
+        name: siteConfig.officialName,
+        alternateName: [siteConfig.name, siteConfig.shortName],
         description: siteConfig.description,
         url: buildAbsoluteUrl("/"),
+        logo: buildAbsoluteUrl("/brand/logo.svg"),
+        email: siteConfig.email,
         telephone: siteConfig.phone ? `+54 ${siteConfig.phone}` : undefined,
-        sameAs: [siteConfig.instagramUrl],
+        sameAs: [
+          siteConfig.instagramUrl,
+          siteConfig.facebookUrl,
+          siteConfig.youtubeUrl,
+        ].filter(Boolean),
         address: venueAddress,
       }}
     />

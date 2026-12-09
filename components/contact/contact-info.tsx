@@ -11,7 +11,7 @@ export function ContactInfo({ site }: ContactInfoProps) {
       label: "Reservas",
       value: site.phone ?? "Próximamente",
       href: site.phone ? `tel:+54${site.phone.replace(/\D/g, "")}` : undefined,
-      note: "Reservá tu entrada o consultá por funciones.",
+      note: "WhatsApp o llamada. También por nuestras redes.",
     },
     {
       label: "Instagram",
@@ -19,13 +19,33 @@ export function ContactInfo({ site }: ContactInfoProps) {
       href: site.instagramUrl,
       note: "Ensayos, estrenos y novedades del día a día.",
     },
+    ...(site.facebookUrl
+      ? [
+          {
+            label: "Facebook",
+            value: "Vamos de Nuevo",
+            href: site.facebookUrl,
+            note: "Fotos y anuncios de cada función.",
+          },
+        ]
+      : []),
+    ...(site.youtubeUrl
+      ? [
+          {
+            label: "YouTube",
+            value: "Canal del grupo",
+            href: site.youtubeUrl,
+            note: "Videos de nuestras obras.",
+          },
+        ]
+      : []),
     ...(site.email
       ? [
           {
             label: "Email",
             value: site.email,
             href: `mailto:${site.email}`,
-            note: "Consultas generales, prensa y propuestas.",
+            note: "Escuelas, prensa, propuestas y uso de la sala.",
           },
         ]
       : []),
@@ -48,7 +68,7 @@ export function ContactInfo({ site }: ContactInfoProps) {
         </h2>
         <p className="mt-5 max-w-2xl text-base leading-8 text-muted">
           La forma más rápida de reservar es por WhatsApp o teléfono. Para todo
-          lo demás, escribinos por Instagram y te respondemos.
+          lo demás, escribinos por email o por Instagram y te respondemos.
         </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

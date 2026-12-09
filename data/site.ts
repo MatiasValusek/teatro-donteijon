@@ -4,14 +4,19 @@ import type { SiteConfig, SiteHighlight, SocialLink } from "@/types/site";
 export const siteConfig: SiteConfig = {
   groupName: "Vamos de Nuevo",
   name: "Vamos de Nuevo",
+  officialName: "Vamos de Nuevo Grupo de Teatro",
   shortName: "VdN",
   tagline: "Grupo de teatro · Bolívar",
   description:
     "Grupo de teatro de San Carlos de Bolívar. Estrenos, funciones para escuelas y obras en nuestra sala de la Biblioteca Cabrera.",
   footerDescription:
     "Grupo de teatro de Bolívar. Nuestra sala: Biblioteca Cabrera, Falucho 780.",
+  email: "vamosdenuevogrupoteatral@gmail.com",
   instagramUrl: "https://www.instagram.com/vamos_de_nuevo_grupodeteatro/",
   instagramHandle: "@vamos_de_nuevo_grupodeteatro",
+  // Pendiente: Carlos tiene que pasar los links de Facebook y YouTube.
+  facebookUrl: undefined,
+  youtubeUrl: undefined,
   phone: "2314-610010",
   city: "San Carlos de Bolívar, Buenos Aires",
 };

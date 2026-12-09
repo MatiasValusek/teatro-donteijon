@@ -1,6 +1,8 @@
 export type SiteConfig = {
   groupName: string;
   name: string;
+  /** Nombre completo, como lo firma el grupo. */
+  officialName: string;
   shortName: string;
   tagline: string;
   description: string;
@@ -9,6 +11,8 @@ export type SiteConfig = {
   pressEmail?: string;
   instagramUrl: string;
   instagramHandle: string;
+  facebookUrl?: string;
+  youtubeUrl?: string;
   phone?: string;
   city: string;
 };
