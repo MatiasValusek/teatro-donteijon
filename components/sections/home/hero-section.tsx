@@ -1,12 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, Clock, MapPin, Theater } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { ButtonLink } from "@/components/ui/button-link";
+import { ArrowRight, Clock, MapPin, Theater } from "lucide-react";
 import { AutoCarousel } from "@/components/ui/auto-carousel";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { ReservationButton } from "@/components/functions/reservation-button";
-import { formatAgendaDate } from "@/lib/utils";
+import { siteConfig } from "@/lib/site";
+import {
+  cn,
+  formatAgendaDate,
+  formatDayNumber,
+  formatShortMonth,
+} from "@/lib/utils";
 import type { FunctionEvent, FunctionEventWithWork, Work } from "@/types/content";
 
 type HeroSectionProps = {
@@ -20,6 +25,10 @@ type BillboardSlide = {
   work: Work;
   nextEvent: FunctionEvent | null;
 };
+
+/** Botón claro con borde, pensado para el fondo oscuro del escenario. */
+const onStageButton =
+  "border border-white/20 bg-white/[0.04] text-white hover:border-white/40 hover:bg-white/10";
 
 /** Obras en cartel (destacadas primero) con la próxima función de cada una. */
 function buildBillboard(
@@ -37,7 +46,34 @@ function buildBillboard(
   }));
 }
 
-function BillboardCard({
+function NextFunction({ event }: { event: FunctionEvent }) {
+  return (
+    <div className="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/[0.05] p-3 backdrop-blur-sm sm:p-3.5">
+      <div className="flex size-14 shrink-0 flex-col items-center justify-center rounded-xl bg-accent-strong text-[#1c090c]">
+        <span className="font-display text-2xl font-semibold leading-none">
+          {formatDayNumber(event.date)}
+        </span>
+        <span className="mt-0.5 text-[0.65rem] font-bold uppercase tracking-[0.12em]">
+          {formatShortMonth(event.date).replace(".", "")}
+        </span>
+      </div>
+      <div className="min-w-0">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#f6c66b]">
+          Próxima función
+        </p>
+        <p className="mt-0.5 text-sm font-semibold text-white first-letter:uppercase sm:text-base">
+          {formatAgendaDate(event.date)} · {event.time} hs
+        </p>
+        <p className="mt-0.5 flex items-center gap-1 text-xs text-white/65 sm:text-sm">
+          <MapPin aria-hidden="true" className="size-3.5 shrink-0" />
+          <span className="truncate">{event.venueName}</span>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function BillboardSlideView({
   slide,
   priority,
   phone,
@@ -50,135 +86,164 @@ function BillboardCard({
   const workHref = `/obras/${work.slug}`;
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_12px_32px_rgba(24,24,27,0.08)]">
+    <article className="grid gap-5 sm:gap-7 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-12">
+      {/* Afiche: protagonista del escenario. */}
       <Link
         href={workHref}
-        className="group relative block aspect-[16/10] overflow-hidden"
+        aria-label={`Ver ${work.title}`}
+        className="stage-poster group relative block aspect-[3/2] overflow-hidden rounded-2xl bg-black"
       >
         <Image
           src={work.coverImage}
           alt={work.coverAlt}
           fill
           priority={priority}
-          sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, calc(100vw - 2rem)"
-          className="object-cover transition duration-700 group-hover:scale-[1.03]"
+          sizes="(min-width: 1280px) 660px, (min-width: 1024px) 55vw, calc(100vw - 2rem)"
+          className="object-cover transition duration-700 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(0,0,0,0.6))]" />
-        <Badge variant="solid" className="absolute left-3 top-3">
+        {/* Viñeta para que cualquier foto real se integre a la sala oscura. */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(10,3,4,0.55))]" />
+        <span className="absolute left-3 top-3 rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-white shadow-sm sm:left-4 sm:top-4">
           En cartel
-        </Badge>
-        <h3 className="absolute inset-x-4 bottom-3 text-balance text-xl leading-tight text-white sm:text-2xl">
-          {work.title}
-        </h3>
+        </span>
       </Link>
 
-      <div className="flex flex-1 flex-col p-4">
-        <p className="line-clamp-1 text-sm text-muted">{work.shortDescription}</p>
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
-          <Badge>
-            <Theater aria-hidden="true" className="size-3.5" />
+      <div className="min-w-0">
+        <h2 className="text-balance text-[2rem] leading-[1.05] text-white sm:text-5xl lg:text-[3.4rem]">
+          {work.title}
+        </h2>
+        <p className="mt-3 line-clamp-2 text-base leading-7 text-white/70 sm:line-clamp-3 sm:text-lg sm:leading-8">
+          {work.shortDescription}
+        </p>
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-white/60">
+          <span className="inline-flex items-center gap-1.5">
+            <Theater aria-hidden="true" className="size-4" />
             {work.genre}
-          </Badge>
-          <Badge>
-            <Clock aria-hidden="true" className="size-3.5" />
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Clock aria-hidden="true" className="size-4" />
             {work.durationMinutes} min
-          </Badge>
+          </span>
         </div>
 
-        <div className="mt-auto pt-3">
+        <div className="mt-5 sm:mt-6">
           {nextEvent ? (
-            <div className="rounded-xl bg-inset p-3">
-              <div className="flex items-center gap-3">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-accent shadow-sm">
-                  <CalendarDays aria-hidden="true" className="size-4" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs text-muted">Próxima función</p>
-                  <p className="text-sm font-semibold leading-5 text-foreground first-letter:uppercase">
-                    {formatAgendaDate(nextEvent.date)} · {nextEvent.time} hs
-                  </p>
-                  <p className="flex items-center gap-1 text-xs text-muted">
-                    <MapPin aria-hidden="true" className="size-3 shrink-0" />
-                    <span className="truncate">{nextEvent.venueName}</span>
-                  </p>
-                </div>
-              </div>
-              <ReservationButton
-                event={nextEvent}
-                workTitle={work.title}
-                phone={phone}
-                size="sm"
-                className="mt-3 w-full"
-              />
-            </div>
+            <NextFunction event={nextEvent} />
           ) : (
-            <div className="flex items-center gap-3 rounded-xl bg-inset p-3">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-muted shadow-sm">
-                <CalendarDays aria-hidden="true" className="size-4" />
-              </span>
-              <p className="min-w-0 flex-1 text-sm font-medium text-muted-strong">
-                Próximamente nuevas fechas
-              </p>
-              <ButtonLink
-                href={workHref}
-                variant="secondary"
-                size="sm"
-                className="shrink-0"
-              >
-                Ver obra
-              </ButtonLink>
-            </div>
+            <p className="rounded-2xl border border-white/10 bg-white/[0.05] p-4 text-sm font-medium text-white/80">
+              Próximamente nuevas fechas. Seguinos para enterarte primero.
+            </p>
           )}
+        </div>
+
+        <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
+          {nextEvent ? (
+            <ReservationButton
+              event={nextEvent}
+              workTitle={work.title}
+              phone={phone}
+              size="lg"
+            />
+          ) : null}
+          <ButtonLink
+            href={workHref}
+            variant="ghost"
+            size="lg"
+            className={onStageButton}
+            arrow
+          >
+            Ver la obra
+          </ButtonLink>
         </div>
       </div>
     </article>
   );
 }
 
+/** Escenario vacío: telón bajo, luz encendida y la invitación a seguirnos. */
+function EmptyStage() {
+  return (
+    <div className="mx-auto max-w-xl py-10 text-center sm:py-16">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#f6c66b]">
+        Entre funciones
+      </p>
+      <h2 className="mt-4 text-balance text-3xl leading-tight text-white sm:text-5xl">
+        El telón se levanta pronto.
+      </h2>
+      <p className="mx-auto mt-4 max-w-md text-base leading-7 text-white/70">
+        Estamos ensayando lo próximo. Mirá las obras que hicimos y seguinos en
+        Instagram para enterarte primero de los estrenos.
+      </p>
+      <div className="mt-7 flex flex-col justify-center gap-2.5 sm:flex-row">
+        <ButtonLink href={siteConfig.instagramUrl} external>
+          Seguinos en Instagram
+        </ButtonLink>
+        <ButtonLink
+          href="/obras"
+          variant="ghost"
+          className={onStageButton}
+          arrow
+        >
+          Ver obras
+        </ButtonLink>
+      </div>
+    </div>
+  );
+}
+
 export function HeroSection({ works, upcomingItems, phone }: HeroSectionProps) {
   const slides = buildBillboard(works, upcomingItems);
+  const hasSlides = slides.length > 0;
 
   return (
-    <section className="relative overflow-hidden page-hero-space">
-      <Container className="grid grid-cols-1 gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12 [&>*]:min-w-0">
-        <div className="max-w-2xl animate-fade-up">
-          <p className="section-eyebrow">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent/60" />
-              <span className="relative inline-flex size-2 rounded-full bg-accent" />
-            </span>
-            Grupo de teatro · Bolívar
-          </p>
-          <h1 className="mt-5 text-balance text-[2.6rem] font-extrabold leading-[1.02] text-foreground sm:mt-6 sm:text-[3.5rem] lg:text-[4rem]">
-            Vamos de <span className="text-accent">Nuevo</span>
-          </h1>
-          <p className="mt-4 max-w-xl text-base leading-7 text-muted sm:mt-5 sm:text-lg sm:leading-8">
-            Hacemos teatro en Bolívar desde nuestra sala de la Biblioteca
-            Cabrera. Estrenos, funciones para escuelas y obras que van y
-            vuelven a escena, una y otra vez.
-          </p>
+    <section className="stage theme-dark">
+      <div aria-hidden="true" className="stage-valance" />
+      <div aria-hidden="true" className="stage-curtain stage-curtain-left" />
+      <div aria-hidden="true" className="stage-curtain stage-curtain-right" />
+      <div
+        aria-hidden="true"
+        className={cn(
+          "stage-spot",
+          hasSlides ? "[--spot-x:50%] lg:[--spot-x:32%]" : "[--spot-x:50%]",
+        )}
+      />
 
-          <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
-            <ButtonLink href="/funciones" arrow>
-              Reservar una función
-            </ButtonLink>
-            <ButtonLink href="/obras" variant="secondary">
-              Explorar obras
-            </ButtonLink>
+      <Container className="relative z-[1] pb-10 pt-7 sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-14">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+          <div className="animate-fade-up">
+            <h1 className="text-balance text-[1.9rem] leading-none text-white sm:text-4xl lg:text-[2.6rem]">
+              Vamos de <span className="text-[#f6c66b]">Nuevo</span>
+            </h1>
+            <p className="mt-2 text-sm text-white/60 sm:text-base">
+              Grupo de teatro de Bolívar<span className="hidden sm:inline">
+                {" "}· Sala de la Biblioteca Cabrera
+              </span>
+            </p>
           </div>
+          {hasSlides ? (
+            <Link
+              href="/funciones"
+              className="group hidden w-fit items-center gap-1.5 text-sm font-semibold text-[#f6c66b] hover:text-white sm:inline-flex"
+            >
+              Ver toda la cartelera
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+              />
+            </Link>
+          ) : null}
         </div>
 
-        <div className="relative animate-fade-up [animation-delay:120ms]">
-          <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-[radial-gradient(circle_at_70%_20%,rgba(226,166,43,0.2),transparent_55%),radial-gradient(circle_at_20%_90%,rgba(195,38,45,0.12),transparent_55%)] blur-2xl" />
+        <div
+          aria-hidden="true"
+          className="my-5 h-px bg-[linear-gradient(90deg,rgba(246,198,107,0.5),rgba(246,198,107,0.08)_60%,transparent)] sm:my-8"
+        />
 
-          <h2 className="mb-3 font-sans text-sm font-semibold tracking-normal text-foreground">
-            En cartel
-          </h2>
-
-          {slides.length > 0 ? (
-            <AutoCarousel label="Obras en cartel">
+        <div className="animate-fade-up [animation-delay:120ms]">
+          {hasSlides ? (
+            <AutoCarousel label="Obras en cartel" interval={7000}>
               {slides.map((slide, index) => (
-                <BillboardCard
+                <BillboardSlideView
                   key={slide.work.id}
                   slide={slide}
                   priority={index === 0}
@@ -187,18 +252,12 @@ export function HeroSection({ works, upcomingItems, phone }: HeroSectionProps) {
               ))}
             </AutoCarousel>
           ) : (
-            <div className="rounded-2xl border border-line bg-white p-6 shadow-[0_12px_32px_rgba(24,24,27,0.08)]">
-              <p className="font-display text-xl font-bold text-foreground">
-                Nuevas obras en camino
-              </p>
-              <p className="mt-2 text-sm leading-6 text-muted">
-                Estamos ensayando lo próximo. Seguinos en Instagram para
-                enterarte primero.
-              </p>
-            </div>
+            <EmptyStage />
           )}
         </div>
       </Container>
+
+      <div aria-hidden="true" className="stage-footlights" />
     </section>
   );
 }

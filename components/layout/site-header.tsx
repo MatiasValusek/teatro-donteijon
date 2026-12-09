@@ -22,6 +22,8 @@ export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const closeMenu = () => setIsOpen(false);
+  // En el inicio, el header arranca oscuro para fundirse con el escenario.
+  const onStage = pathname === "/" && !isScrolled && !isOpen;
 
   useEffect(() => {
     const syncScroll = () => {
@@ -42,9 +44,11 @@ export function SiteHeader() {
     <header
       className={cn(
         "sticky top-0 z-50 border-b backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300",
-        isScrolled || isOpen
-          ? "border-line bg-white/85 shadow-[0_1px_0_rgba(24,24,27,0.02),0_8px_24px_rgba(24,24,27,0.04)]"
-          : "border-transparent bg-background/60",
+        onStage
+          ? "border-transparent bg-[#140709]"
+          : isScrolled || isOpen
+            ? "border-line bg-white/85 shadow-[0_1px_0_rgba(24,24,27,0.02),0_8px_24px_rgba(24,24,27,0.04)]"
+            : "border-transparent bg-background/60",
       )}
     >
       <Container>
@@ -57,7 +61,12 @@ export function SiteHeader() {
             <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent text-xs font-bold tracking-wide text-white shadow-sm">
               {siteConfig.shortName}
             </span>
-            <span className="truncate font-display text-[1.05rem] font-bold tracking-tight text-foreground">
+            <span
+              className={cn(
+                "truncate font-display text-[1.05rem] font-bold tracking-tight",
+                onStage ? "text-white" : "text-foreground",
+              )}
+            >
               {siteConfig.name}
             </span>
           </Link>
@@ -73,9 +82,13 @@ export function SiteHeader() {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline-none",
-                    active
-                      ? "bg-foreground/[0.06] text-foreground"
-                      : "text-muted hover:bg-foreground/[0.04] hover:text-foreground",
+                    onStage
+                      ? active
+                        ? "bg-white/10 text-white"
+                        : "text-white/70 hover:bg-white/10 hover:text-white"
+                      : active
+                        ? "bg-foreground/[0.06] text-foreground"
+                        : "text-muted hover:bg-foreground/[0.04] hover:text-foreground",
                   )}
                 >
                   {item.label}
@@ -97,7 +110,12 @@ export function SiteHeader() {
             aria-controls="mobile-menu"
             aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
             onClick={() => setIsOpen((current) => !current)}
-            className="flex size-10 items-center justify-center rounded-xl border border-line bg-white text-foreground shadow-sm lg:hidden"
+            className={cn(
+              "flex size-10 items-center justify-center rounded-xl border shadow-sm lg:hidden",
+              onStage
+                ? "border-white/15 bg-white/5 text-white"
+                : "border-line bg-white text-foreground",
+            )}
           >
             {isOpen ? (
               <X aria-hidden="true" className="size-5" />

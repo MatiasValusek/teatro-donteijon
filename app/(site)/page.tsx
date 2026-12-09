@@ -34,10 +34,12 @@ export default async function HomePage() {
   return (
     <>
       <HeroSection works={activeWorks} upcomingItems={upcomingItems} phone={phone} />
-      <CompanyPreviewSection />
-      <PerformancePreviewSection items={upcomingItems.slice(0, 6)} phone={phone} />
-      <NewsPreviewSection posts={newsPosts.slice(0, 6)} />
-      <FinalCtaSection />
+      <div className="home-flow">
+        <CompanyPreviewSection />
+        <PerformancePreviewSection items={upcomingItems.slice(0, 6)} phone={phone} />
+        <NewsPreviewSection posts={newsPosts.slice(0, 6)} />
+        <FinalCtaSection />
+      </div>
     </>
   );
 }
