@@ -67,7 +67,7 @@ export function ImageUploadField({
     ? isStoragePath(value)
       ? "Se guardara el path interno del bucket."
       : "Se mantendra el valor manual cargado."
-    : "Todavia no hay imagen cargada.";
+    : "Todavía no hay imagen cargada.";
 
   return (
     <div className="grid gap-2">

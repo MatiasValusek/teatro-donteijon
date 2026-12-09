@@ -17,7 +17,7 @@ export default async function AdminGroupPage({
     <>
       <AdminPageTitle
         title="Grupo"
-        description="Edita la informacion institucional principal de Vamos de Nuevo en una sola pantalla."
+        description="Edita la información institucional principal de Vamos de Nuevo en una sola pantalla."
       />
       <GroupForm group={group} saved={query.saved === "1"} />
     </>

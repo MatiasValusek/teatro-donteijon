@@ -41,7 +41,7 @@ function parseNewsPayload(formData: FormData) {
     category !== "prensa" &&
     category !== "taller"
   ) {
-    fieldErrors.category = "Selecciona una categoria valida.";
+    fieldErrors.category = "Selecciona una categoría valida.";
   }
 
   if (publishedAt.error) {

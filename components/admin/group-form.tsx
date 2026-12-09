@@ -35,7 +35,7 @@ export function GroupForm({ group, saved = false }: GroupFormProps) {
 
       <AdminFormSection
         title="Identidad"
-        description="Datos globales del grupo para la pagina /nosotros y contacto."
+        description="Datos globales del grupo para la página /nosotros y contacto."
       >
         <div className="grid gap-5 md:grid-cols-2">
           <AdminInputField
@@ -112,7 +112,7 @@ export function GroupForm({ group, saved = false }: GroupFormProps) {
               ? `Imagen principal de ${group.name}`
               : "Imagen principal del grupo"
           }
-          hint="Esta imagen se reutiliza tambien como base visual para la historia institucional."
+          hint="Esta imagen se reutiliza también como base visual para la historia institucional."
         />
       </AdminFormSection>
 
@@ -148,7 +148,7 @@ export function GroupForm({ group, saved = false }: GroupFormProps) {
           />
           <AdminInputField
             name="phone"
-            label="Telefono"
+            label="Teléfono"
             defaultValue={group?.phone ?? ""}
           />
         </div>

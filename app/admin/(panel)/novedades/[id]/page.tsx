@@ -27,7 +27,7 @@ export default async function AdminNewsDetailPage({
     <>
       <AdminPageTitle
         title={post.title}
-        description="Edita contenido, categoria y estado editorial de la novedad."
+        description="Edita contenido, categoría y estado editorial de la novedad."
       />
       <NewsForm post={post} saved={query.saved === "1"} />
     </>

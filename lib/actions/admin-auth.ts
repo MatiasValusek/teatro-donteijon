@@ -43,7 +43,7 @@ export async function loginAdmin(
   }
 
   if (!password) {
-    fieldErrors.password = "Ingresa la contrasena.";
+    fieldErrors.password = "Ingresa la contraseña.";
   }
 
   if (fieldErrors.email || fieldErrors.password) {
@@ -69,7 +69,7 @@ export async function loginAdmin(
   if (error || !data.session) {
     return {
       error:
-        "No se pudo iniciar sesion. Revisa el email, la contrasena o el estado del usuario en Supabase Auth.",
+        "No se pudo iniciar sesión. Revisa el email, la contraseña o el estado del usuario en Supabase Auth.",
     };
   }
 

@@ -47,7 +47,7 @@ function functionErrorState(error: unknown): AdminFormState {
   unstable_rethrow(error);
 
   return {
-    error: getSupabaseErrorMessage(error, "No se pudo guardar la funcion."),
+    error: getSupabaseErrorMessage(error, "No se pudo guardar la función."),
   };
 }
 
@@ -134,7 +134,7 @@ export async function updateFunction(
 
   if (!id) {
     return {
-      error: "Falta el identificador de la funcion.",
+      error: "Falta el identificador de la función.",
     };
   }
 
@@ -160,7 +160,7 @@ export async function updateFunction(
 
     if (!data) {
       return {
-        error: "La funcion que intentaste editar ya no existe.",
+        error: "La función que intentaste editar ya no existe.",
       };
     }
 

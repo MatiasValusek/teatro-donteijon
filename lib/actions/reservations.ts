@@ -82,7 +82,7 @@ export async function createReservation(
     if (!functionRow) {
       return {
         status: "error",
-        message: "La funcion seleccionada ya no esta disponible para reservar.",
+        message: "La función seleccionada ya no esta disponible para reservar.",
       };
     }
 
@@ -90,14 +90,14 @@ export async function createReservation(
       return {
         status: "error",
         message:
-          "Esta funcion utiliza un canal de reserva externo. Usa el enlace principal de la agenda.",
+          "Esta función utiliza un canal de reserva externo. Usa el enlace principal de la agenda.",
       };
     }
 
     if (new Date(functionRow.starts_at).getTime() < Date.now()) {
       return {
         status: "error",
-        message: "La funcion seleccionada ya paso y no admite nuevas reservas.",
+        message: "La función seleccionada ya paso y no admite nuevas reservas.",
       };
     }
 
@@ -107,7 +107,7 @@ export async function createReservation(
     return {
       status: "error",
       message:
-        "Las reservas internas todavia no estan habilitadas en el esquema actual de la base.",
+        "Las reservas internas todavía no estan habilitadas en el esquema actual de la base.",
     };
   } catch (error) {
     return reservationErrorState(error);

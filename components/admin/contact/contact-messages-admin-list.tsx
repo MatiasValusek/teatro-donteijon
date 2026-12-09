@@ -12,7 +12,7 @@ export function ContactMessagesAdminList({
   if (items.length === 0) {
     return (
       <AdminEmptyState
-        title="Todavia no llegaron mensajes."
+        title="Todavía no llegaron mensajes."
         description="Las consultas enviadas desde el formulario de contacto van a aparecer acá para que el grupo pueda responderlas."
       />
     );

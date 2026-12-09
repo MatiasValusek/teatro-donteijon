@@ -18,7 +18,7 @@ export const revalidate = 300;
 export const metadata: Metadata = createPageMetadata({
   title: "Inicio",
   description:
-    "Vamos de Nuevo (VdN) es un grupo de teatro independiente con obras, funciones y novedades para seguir de cerca su trabajo escenico.",
+    "Vamos de Nuevo es un grupo de teatro de San Carlos de Bolívar. Mirá las obras en cartel, las próximas funciones en la Biblioteca Cabrera y reservá tu lugar.",
   path: "/",
 });
 

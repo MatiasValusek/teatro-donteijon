@@ -21,7 +21,7 @@ export function ReservationsAdminList({ items }: ReservationsAdminListProps) {
   if (items.length === 0) {
     return (
       <AdminEmptyState
-        title="Todavia no hay reservas internas."
+        title="Todavía no hay reservas internas."
         description="Cuando una función use reserva desde la web, las solicitudes van a aparecer automáticamente en este listado."
       />
     );

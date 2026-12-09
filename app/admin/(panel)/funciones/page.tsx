@@ -11,7 +11,7 @@ export default async function AdminFunctionsPage() {
         title="Funciones"
         description="Agenda interna conectada a las obras existentes del repertorio."
         actionHref="/admin/funciones/nueva"
-        actionLabel="Nueva funcion"
+        actionLabel="Nueva función"
       />
 
       <FunctionsAdminList items={items} />

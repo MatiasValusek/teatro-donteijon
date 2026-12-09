@@ -10,7 +10,7 @@ export default async function NewFunctionPage() {
   return (
     <>
       <AdminPageTitle
-        title="Nueva funcion"
+        title="Nueva función"
         description="Crea una nueva fecha de agenda asociada a una obra existente."
       />
 

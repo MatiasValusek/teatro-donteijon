@@ -9,7 +9,7 @@ export default async function AdminContactPage() {
     <>
       <AdminPageTitle
         title="Contacto"
-        description="Mensajes generales enviados desde la pagina publica de contacto."
+        description="Mensajes generales enviados desde la página pública de contacto."
       />
 
       <ContactMessagesAdminList items={items} />

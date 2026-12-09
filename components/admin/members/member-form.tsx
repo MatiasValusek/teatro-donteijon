@@ -35,7 +35,7 @@ export function MemberForm({ member, saved = false }: MemberFormProps) {
       />
 
       <AdminFormSection
-        title="Informacion principal"
+        title="Información principal"
         description="Datos base para identificar al integrante dentro del grupo."
       >
         <div className="grid gap-5 md:grid-cols-2">
@@ -58,7 +58,7 @@ export function MemberForm({ member, saved = false }: MemberFormProps) {
 
       <AdminFormSection
         title="Contenido"
-        description="Descripcion breve que luego aparece en la pagina Nosotros."
+        description="Descripción breve que luego aparece en la página Nosotros."
       >
         <AdminTextareaField
           name="bio"
@@ -83,7 +83,7 @@ export function MemberForm({ member, saved = false }: MemberFormProps) {
 
       <AdminFormSection
         title="Configuracion"
-        description="Orden manual y estado de publicacion del integrante."
+        description="Orden manual y estado de publicación del integrante."
       >
         <div className="grid gap-5 md:grid-cols-2">
           <AdminInputField
@@ -99,7 +99,7 @@ export function MemberForm({ member, saved = false }: MemberFormProps) {
         <AdminCheckboxField
           name="is_active"
           label="Integrante activo"
-          hint="Si esta desmarcado, deja de mostrarse en la pagina publica."
+          hint="Si está desmarcado, deja de mostrarse en la página pública."
           defaultChecked={member?.is_active ?? true}
         />
       </AdminFormSection>

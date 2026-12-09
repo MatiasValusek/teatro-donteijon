@@ -37,13 +37,13 @@ export function WorkForm({ work, saved = false }: WorkFormProps) {
       />
 
       <AdminFormSection
-        title="Informacion principal"
+        title="Información principal"
         description="Datos base de identificacion y lectura rapida."
       >
         <div className="grid gap-5 lg:grid-cols-2">
           <AdminInputField
             name="title"
-            label="Titulo"
+            label="Título"
             defaultValue={work?.title}
             error={state.fieldErrors?.title}
             required
@@ -61,14 +61,14 @@ export function WorkForm({ work, saved = false }: WorkFormProps) {
         <div className="grid gap-5 lg:grid-cols-2">
           <AdminInputField
             name="genre"
-            label="Genero"
+            label="Género"
             defaultValue={work?.genre}
             error={state.fieldErrors?.genre}
             required
           />
           <AdminInputField
             name="director"
-            label="Direccion"
+            label="Dirección"
             defaultValue={work?.director}
             error={state.fieldErrors?.director}
             required
@@ -82,7 +82,7 @@ export function WorkForm({ work, saved = false }: WorkFormProps) {
       >
         <AdminTextareaField
           name="short_description"
-          label="Descripcion corta"
+          label="Descripción corta"
           rows={4}
           defaultValue={work?.short_description}
           error={state.fieldErrors?.short_description}
@@ -91,7 +91,7 @@ export function WorkForm({ work, saved = false }: WorkFormProps) {
 
         <AdminTextareaField
           name="full_description"
-          label="Descripcion completa"
+          label="Descripción completa"
           rows={9}
           defaultValue={work?.full_description}
           error={state.fieldErrors?.full_description}
@@ -114,7 +114,7 @@ export function WorkForm({ work, saved = false }: WorkFormProps) {
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           <AdminInputField
             name="duration_minutes"
-            label="Duracion (min)"
+            label="Duración (min)"
             type="number"
             min={1}
             defaultValue={work?.duration_minutes}
@@ -150,7 +150,7 @@ export function WorkForm({ work, saved = false }: WorkFormProps) {
           error={state.fieldErrors?.cover_image_url}
           required
           previewAlt={work?.title ? `Portada de ${work.title}` : "Portada de la obra"}
-          hint="Sube la portada principal de la obra. Si ya tenes una URL o path cargado, tambien puedes mantenerlo."
+          hint="Sube la portada principal de la obra. Si ya tenes una URL o path cargado, también puedes mantenerlo."
         />
 
         <div className="grid gap-4 md:grid-cols-2">
@@ -163,7 +163,7 @@ export function WorkForm({ work, saved = false }: WorkFormProps) {
           <AdminCheckboxField
             name="is_published"
             label="Publicada"
-            hint="Si esta desmarcada, queda como borrador interno."
+            hint="Si está desmarcada, queda como borrador interno."
             defaultChecked={work?.is_published}
           />
         </div>

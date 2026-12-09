@@ -9,7 +9,7 @@ export default async function AdminMembersPage() {
     <>
       <AdminPageTitle
         title="Integrantes"
-        description="Gestion interna de quienes forman parte del grupo y aparecen en la pagina Nosotros."
+        description="Gestión interna de quienes forman parte del grupo y aparecen en la página Nosotros."
         actionHref="/admin/integrantes/nuevo"
         actionLabel="Nuevo integrante"
       />

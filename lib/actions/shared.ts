@@ -63,7 +63,7 @@ export function getInteger(
   if (!Number.isInteger(parsed)) {
     return {
       value: options?.fallback ?? 0,
-      error: "Ingresa un numero entero valido.",
+      error: "Ingresa un número entero valido.",
     };
   }
 
@@ -101,7 +101,7 @@ export function getRequiredInteger(
   if (!Number.isInteger(parsed)) {
     return {
       value: 0,
-      error: "Ingresa un numero entero valido.",
+      error: "Ingresa un número entero valido.",
     };
   }
 

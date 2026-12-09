@@ -39,12 +39,12 @@ export function FunctionForm({
         error={state.error}
         fieldErrors={state.fieldErrors}
         saved={saved}
-        successMessage="Funcion guardada correctamente."
+        successMessage="Función guardada correctamente."
       />
 
       <AdminFormSection
         title="Obra y programacion"
-        description="Relaciona la funcion con una obra existente y define fecha y hora."
+        description="Relaciona la función con una obra existente y define fecha y hora."
       >
         <div className="grid gap-5 md:grid-cols-2">
           <AdminSelectField
@@ -71,7 +71,7 @@ export function FunctionForm({
 
       <AdminFormSection
         title="Lugar"
-        description="Informacion visible en la agenda publica."
+        description="Información visible en la agenda pública."
       >
         <div className="grid gap-5 md:grid-cols-2">
           <AdminInputField
@@ -83,7 +83,7 @@ export function FunctionForm({
           />
           <AdminInputField
             name="venue_address"
-            label="Direccion"
+            label="Dirección"
             defaultValue={event?.venue_address}
             error={state.fieldErrors?.venue_address}
             required
@@ -93,7 +93,7 @@ export function FunctionForm({
 
       <AdminFormSection
         title="Reserva y estado"
-        description="Datos operativos de reserva y publicacion."
+        description="Datos operativos de reserva y publicación."
       >
         <div className="grid gap-5 md:grid-cols-2">
           <AdminInputField
@@ -101,7 +101,7 @@ export function FunctionForm({
             label="URL de reservas"
             type="url"
             defaultValue={event?.reservation_url ?? ""}
-            hint="Opcional. Si queda vacio, la funcion se publica sin enlace externo de reserva."
+            hint="Opcional. Si queda vacío, la función se publica sin enlace externo de reserva."
             error={state.fieldErrors?.reservation_url}
           />
           <AdminInputField
@@ -114,15 +114,15 @@ export function FunctionForm({
 
         <AdminCheckboxField
           name="is_active"
-          label="Funcion activa"
-          hint="Si esta desmarcada, no se muestra en la agenda publica."
+          label="Función activa"
+          hint="Si está desmarcada, no se muestra en la agenda pública."
           defaultChecked={event?.is_active ?? true}
         />
       </AdminFormSection>
 
       <AdminActions
         cancelHref="/admin/funciones"
-        submitLabel={event ? "Guardar cambios" : "Crear funcion"}
+        submitLabel={event ? "Guardar cambios" : "Crear función"}
       />
     </form>
   );

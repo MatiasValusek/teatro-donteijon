@@ -37,13 +37,13 @@ export function NewsForm({ post, saved = false }: NewsFormProps) {
       />
 
       <AdminFormSection
-        title="Informacion principal"
-        description="Datos editoriales base para identificar la publicacion."
+        title="Información principal"
+        description="Datos editoriales base para identificar la publicación."
       >
         <div className="grid gap-5 lg:grid-cols-2">
           <AdminInputField
             name="title"
-            label="Titulo"
+            label="Título"
             defaultValue={post?.title}
             error={state.fieldErrors?.title}
             required
@@ -60,7 +60,7 @@ export function NewsForm({ post, saved = false }: NewsFormProps) {
 
         <AdminSelectField
           name="category"
-          label="Categoria"
+          label="Categoría"
           defaultValue={post?.category ?? "anuncio"}
           options={[
             { value: "anuncio", label: "Anuncio" },
@@ -104,18 +104,18 @@ export function NewsForm({ post, saved = false }: NewsFormProps) {
           error={state.fieldErrors?.cover_image_url}
           required
           previewAlt={post?.title ? `Portada de ${post.title}` : "Portada de la novedad"}
-          hint="Sube la portada editorial o conserva el valor actual si todavia no hace falta reemplazarlo."
+          hint="Sube la portada editorial o conserva el valor actual si todavía no hace falta reemplazarlo."
         />
       </AdminFormSection>
 
       <AdminFormSection
-        title="Publicacion"
-        description="Estado editorial, destacada y fecha de publicacion."
+        title="Publicación"
+        description="Estado editorial, destacada y fecha de publicación."
       >
         <div className="grid gap-5 md:grid-cols-2">
           <AdminInputField
             name="published_at"
-            label="Fecha de publicacion"
+            label="Fecha de publicación"
             type="datetime-local"
             defaultValue={toDateTimeLocalValue(post?.published_at)}
             error={state.fieldErrors?.published_at}
@@ -132,7 +132,7 @@ export function NewsForm({ post, saved = false }: NewsFormProps) {
           <AdminCheckboxField
             name="is_published"
             label="Publicada"
-            hint="Si esta desmarcada, queda como borrador interno."
+            hint="Si está desmarcada, queda como borrador interno."
             defaultChecked={post?.is_published}
           />
         </div>

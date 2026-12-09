@@ -9,7 +9,7 @@ export default async function AdminNewsPage() {
     <>
       <AdminPageTitle
         title="Novedades"
-        description="Gestion interna de noticias, estrenos, festivales, talleres, prensa y anuncios."
+        description="Gestión interna de noticias, estrenos, festivales, talleres, prensa y anuncios."
         actionHref="/admin/novedades/nueva"
         actionLabel="Nueva novedad"
       />

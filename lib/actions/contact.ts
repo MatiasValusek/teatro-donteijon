@@ -46,6 +46,6 @@ export async function createContactMessage(
   return {
     status: "error",
     message:
-      "El formulario de contacto todavia no esta habilitado en el esquema actual de la base.",
+      "El formulario de contacto todavía no esta habilitado en el esquema actual de la base.",
   };
 }

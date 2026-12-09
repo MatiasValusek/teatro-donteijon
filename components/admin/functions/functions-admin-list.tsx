@@ -10,8 +10,8 @@ type FunctionsAdminListProps = {
 export function FunctionsAdminList({ items }: FunctionsAdminListProps) {
   return (
     <AdminList
-      emptyTitle="Todavia no hay funciones cargadas."
-      emptyDescription="Crea la primera funcion para empezar a poblar la agenda publica."
+      emptyTitle="Todavía no hay funciones cargadas."
+      emptyDescription="Crea la primera función para empezar a poblar la agenda pública."
       items={items.map((item) => ({
         id: item.id,
         title: item.venue_name,

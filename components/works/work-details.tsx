@@ -27,7 +27,7 @@ export function WorkDetails({ work }: WorkDetailsProps) {
               className="surface-warm"
             >
               <p className="section-eyebrow">
-                Texto artistico
+                Texto artístico
               </p>
               <p className="mt-5 text-base leading-8 text-muted sm:text-lg">
                 {work.artisticText}
@@ -60,7 +60,7 @@ export function WorkDetails({ work }: WorkDetailsProps) {
           {work.technicalSheet.length > 0 ? (
             <Panel className="rounded-2xl" variant="inset">
               <p className="section-eyebrow">
-                Ficha tecnica
+                Ficha técnica
               </p>
               <ul className="mt-4 grid gap-2 text-sm leading-7 text-muted">
                 {work.technicalSheet.map((line) => (

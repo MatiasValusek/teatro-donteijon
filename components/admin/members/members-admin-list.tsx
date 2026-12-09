@@ -10,8 +10,8 @@ type MembersAdminListProps = {
 export function MembersAdminList({ members }: MembersAdminListProps) {
   return (
     <AdminList
-      emptyTitle="Todavia no hay integrantes cargados."
-      emptyDescription="Crea el primer integrante para poblar la pagina Nosotros."
+      emptyTitle="Todavía no hay integrantes cargados."
+      emptyDescription="Crea el primer integrante para poblar la página Nosotros."
       items={members.map((member) => ({
         id: member.id,
         title: member.name,

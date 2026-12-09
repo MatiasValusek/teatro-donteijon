@@ -76,8 +76,15 @@ html {
   h5,
   h6 {
     font-family: var(--font-jakarta), var(--font-inter), sans-serif;
-    font-weight: 700;
-    letter-spacing: -0.025em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    font-variation-settings: "SOFT" 30;
+  }
+
+  /* Fraunces en tamaños grandes se ve pesada: aliviamos h1/h2. */
+  h1,
+  h2 {
+    font-weight: 560;
   }
 
   a {

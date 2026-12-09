@@ -12,7 +12,7 @@ const defaultOgImagePath = "/opengraph-image";
 const defaultTwitterImagePath = "/twitter-image";
 
 const defaultDescription =
-  "Vamos de Nuevo (VdN) es un grupo de teatro independiente dedicado a la creacion escenica, la produccion de obras y el encuentro con el publico.";
+  "Vamos de Nuevo (VdN) es un grupo de teatro de San Carlos de Bolívar. Obras, funciones en la Biblioteca Cabrera y teatro para escuelas.";
 
 const defaultKeywords = [
   "Vamos de Nuevo",
@@ -21,8 +21,11 @@ const defaultKeywords = [
   "grupo de teatro",
   "obras teatrales",
   "funciones teatrales",
-  "novedades culturales",
-  "La Plata",
+  "teatro en Bolívar",
+  "San Carlos de Bolívar",
+  "Biblioteca Cabrera",
+  "teatro para escuelas",
+  "agenda cultural Bolívar",
   "Buenos Aires",
 ];
 

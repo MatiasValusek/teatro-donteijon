@@ -12,8 +12,8 @@ export function MembersGrid({ members }: MembersGridProps) {
   return (
     <SectionShell
       id="integrantes"
-      eyebrow="Quienes hacemos VdN"
-      title="Quienes hacemos Vamos de Nuevo."
+      eyebrow="Quiénes hacemos VdN"
+      title="Quiénes hacemos Vamos de Nuevo."
       description="Cada obra se arma entre todos: actuación, dirección, escenografía, técnica y producción."
     >
       <Container className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
