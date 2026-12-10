@@ -66,9 +66,12 @@ Agregá acá cada decisión nueva, con la fecha.
 
 ## Estado actual (actualizar al cerrar cada sesión)
 
-Última actualización: 2026-12-09, noche (cierre).
+Última actualización: 2026-12-09, 23:30 (cierre).
 
-- **Repo:** todo subido a origin/main hasta 1965ed2 (SQL de las redes, edad y ficha técnica de las obras) y deploy en Vercel hecho. `supabase/data/borrador-contenido-redes.md` queda fuera del repo a propósito (no commitearlo).
+- **Repo:** todo subido a origin/main hasta 7c5930b (galerías de fotos en obras y grupo, f4144b2; admin tolerante si falla la galería, 7c5930b) y deploy en Vercel hecho. `supabase/data/borrador-contenido-redes.md` queda fuera del repo a propósito (no commitearlo).
+- **Fotos cargadas (2026-12-09, desde Instagram):** 5 por obra en DISPARATE, LA NONA (función para escuelas: solo fotos sin caras de chicos), QUE QUEDE ENTRE NOSOTRAS y XARIVARI. Todas con descripción genérica "Escena de <obra>". EL LOCO Y LA CAMISA no tiene fotos (en Instagram solo está el afiche). En DISPARATE las 2 primeras son selfies del elenco: conviene reordenar. Revisado en la compu (1366px): grilla y visor andan; falta mirarlo a 390px. Carlos todavía no las revisó.
+- **Pendiente de Matías · SQL de `group_gallery`:** correr `supabase/migrations/20261209230000_create_group_gallery.sql` en el SQL Editor. Hasta entonces /nosotros no tiene galería y /admin/grupo muestra la galería vacía.
+- **Pedido de fotos a Carlos (mandado por WhatsApp):** fotos individuales de integrantes, EL LOCO Y LA CAMISA, DISPARATE en escena, grupo (ensayos, giras), sala (vacía, entrada, acceso) y afiches originales. Pedidas como documento o por Drive. Cuando lleguen, se suben desde el admin.
 - **Base al día (hecho y verificado en producción):** Matías aplicó en Supabase la migración `20261209210000_add_age_and_technical_sheet_to_works.sql`, `supabase/data/20261209_contenido_redes_2026.sql` y `supabase/data/20261209_edad_y_tecnica_obras.sql`. Antes ya estaba `20261209_escuelas_vienen_a_la_sala.sql`.
 - **Revisado en producción a 390px y 1366px (sin scroll horizontal ni imágenes rotas):**
   - /obras muestra las 5 obras de 2026: DISPARATE y EL LOCO Y LA CAMISA en cartel; QUE QUEDE ENTRE NOSOTRAS, XARIVARI y LA NONA en archivo.
