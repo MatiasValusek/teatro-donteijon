@@ -14,6 +14,6 @@ export default function OpenGraphImage() {
     eyebrow: "San Carlos de Bolívar",
     title: "Grupo de teatro",
     description:
-      "Obras, funciones y reservas en nuestra sala de la Biblioteca Cabrera, Falucho 780.",
+      "Obras, funciones y reservas en nuestra sala en la Biblioteca Cabrera, Falucho 780.",
   });
 }

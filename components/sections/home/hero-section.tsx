@@ -153,7 +153,7 @@ export function HeroSection({ works, upcomingItems, phone }: HeroSectionProps) {
             Vamos de <span className="text-accent">Nuevo</span>
           </h1>
           <p className="mt-4 max-w-xl text-base leading-7 text-muted sm:mt-5 sm:text-lg sm:leading-8">
-            Hacemos teatro en Bolívar desde nuestra sala de la Biblioteca
+            Hacemos teatro en Bolívar desde nuestra sala en la Biblioteca
             Cabrera. Estrenos, funciones para escuelas y obras que van y
             vuelven a escena, una y otra vez.
           </p>

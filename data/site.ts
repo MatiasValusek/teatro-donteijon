@@ -8,7 +8,7 @@ export const siteConfig: SiteConfig = {
   shortName: "VdN",
   tagline: "Grupo de teatro · Bolívar",
   description:
-    "Grupo de teatro de San Carlos de Bolívar. Estrenos, funciones para escuelas y obras en nuestra sala de la Biblioteca Cabrera.",
+    "Grupo de teatro de San Carlos de Bolívar. Estrenos, funciones para escuelas y obras en nuestra sala en la Biblioteca Cabrera.",
   footerDescription:
     "Grupo de teatro de Bolívar. Nuestra sala: Biblioteca Cabrera, Falucho 780.",
   email: "vamosdenuevogrupoteatral@gmail.com",
