@@ -62,6 +62,8 @@ Agregá acá cada decisión nueva, con la fecha.
 - 2026-12-09 · Obras: edad recomendada (`age_rating`, texto libre) como etiqueta en el encabezado de la ficha, junto a la duración; ficha técnica (`technical_sheet`, un rol por renglón: "Luces: Nombre") en el bloque "Ficha técnica". Las dos se editan en el admin de obras.
 - 2026-12-09 · Cargas de contenido: no se hacen a mano desde el admin. Claude las prepara como SQL en `supabase/data/` (primero un SELECT para ver el estado actual, después los UPDATE en `begin`/`commit`, siempre con WHERE por slug o id) y Matías las corre en el SQL Editor de Supabase. Claude no las aplica.
 
+- 2026-12-09 · Galerías de fotos (obras y grupo): se cargan desde el admin con un solo gestor (`components/admin/media/gallery-manager.tsx`, acciones en `lib/actions/gallery.ts`): en cada obra y en "Grupo" (para /nosotros). Usan las tablas `work_gallery` (ya existe en la base) y `group_gallery`: esta estaba en la migración inicial pero no existe en producción, así que se escribió `20261209230000_create_group_gallery.sql` (sin aplicar; la corre Matías en el SQL Editor). Mientras no exista, /nosotros no muestra la galería y no tira error. En la web se ven con la misma grilla y visor claro (`components/ui/photo-gallery.tsx`), sin degradados oscuros; si no hay fotos, la sección no aparece. El afiche de cartelera no cambia. `getGroupGallery` antes devolvía siempre vacío; ahora lee la base.
+
 ## Estado actual (actualizar al cerrar cada sesión)
 
 Última actualización: 2026-12-09, noche (cierre).

@@ -4,6 +4,7 @@ import type {
   AdminReservationListItem,
 } from "@/types/inbox";
 import { getAdminQueryClient } from "@/lib/admin/auth";
+import { resolveStorageImageUrl } from "@/lib/supabase/storage";
 import {
   FUNCTIONS_COLUMNS,
   formatArgentinaDateTimeLabel,
@@ -244,4 +245,54 @@ export async function getAdminContactMessages(): Promise<
   AdminContactMessageListItem[]
 > {
   return [];
+}
+
+export type AdminGalleryImage = {
+  id: string;
+  imageUrl: string;
+  previewUrl: string;
+  altText: string;
+};
+
+function mapAdminGalleryRows(
+  rows: { id: string; image_url: string; alt_text: string }[] | null,
+): AdminGalleryImage[] {
+  return (rows ?? []).map((row) => ({
+    id: row.id,
+    imageUrl: row.image_url,
+    previewUrl: resolveStorageImageUrl(row.image_url),
+    altText: row.alt_text,
+  }));
+}
+
+export async function getAdminWorkGallery(workId: string) {
+  const client = await getAdminQueryClient();
+  const { data, error } = await client
+    .from("work_gallery")
+    .select("id, image_url, alt_text")
+    .eq("work_id", workId)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    throw error;
+  }
+
+  return mapAdminGalleryRows(data);
+}
+
+export async function getAdminGroupGallery(groupInfoId: string) {
+  const client = await getAdminQueryClient();
+  const { data, error } = await client
+    .from("group_gallery")
+    .select("id, image_url, alt_text")
+    .eq("group_info_id", groupInfoId)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    throw error;
+  }
+
+  return mapAdminGalleryRows(data);
 }

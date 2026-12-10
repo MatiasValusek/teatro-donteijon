@@ -119,6 +119,38 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["works"]["Insert"]>;
         Relationships: [];
       };
+      group_gallery: {
+        Row: {
+          alt_text: string;
+          caption: string;
+          category: string;
+          created_at: string;
+          group_info_id: string;
+          id: string;
+          image_url: string;
+          sort_order: number;
+        };
+        Insert: {
+          alt_text: string;
+          caption: string;
+          category: string;
+          created_at?: string;
+          group_info_id: string;
+          id?: string;
+          image_url: string;
+          sort_order?: number;
+        };
+        Update: Partial<Database["public"]["Tables"]["group_gallery"]["Insert"]>;
+        Relationships: [
+          {
+            foreignKeyName: "group_gallery_group_info_id_fkey";
+            columns: ["group_info_id"];
+            isOneToOne: false;
+            referencedRelation: "group_info";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       work_gallery: {
         Row: {
           alt_text: string;
