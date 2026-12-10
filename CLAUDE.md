@@ -64,17 +64,24 @@ Agregá acá cada decisión nueva, con la fecha.
 
 ## Estado actual (actualizar al cerrar cada sesión)
 
-Última actualización: 2026-12-09, noche.
+Última actualización: 2026-12-09, noche (cierre).
 
-- **Repo:** todo subido a origin/main, incluidas las respuestas de Carlos (apertura y pago en "Antes de venir", escuelas que vienen a la sala, Artecon en uso de la sala, links de Facebook y YouTube) y el footer con "Sala" y "Email" a todo el ancho. Typecheck, lint y `npm run build` completo pasan en la compu. /contacto, inicio y footer revisados a 390px y 1366px con el build de producción.
-- **Base al día (hecho):** la corrección de escuelas está aplicada en Supabase y verificada en producción (c18c2e1, `supabase/data/20261209_escuelas_vienen_a_la_sala.sql`): subtítulo, párrafo 3 de la historia y párrafo 2 del manifiesto del grupo, descripción de LA NONA, autores de DISPARATE y LA NONA, y email en `group_info`. El bloque "Autor" ya se ve en las obras.
-- **Próximo paso 1 · Lista de reservados:** Carlos va a cargar las reservas en el panel. Falta el diseño (a definir con Matías). Base: preguntar antes; la migración `20260312230000_add_reservations_and_contact_messages.sql` existe pero las tablas no están activas.
-- **Próximo paso 2 · Contenido de las redes (escrito, SIN aplicar).** Fuente: `supabase/data/borrador-contenido-redes.md`. Orden para correrlo:
-  1. Migración `supabase/migrations/20261209210000_add_age_and_technical_sheet_to_works.sql` (`age_rating`, `technical_sheet` en `works`).
-  2. `supabase/data/20261209_contenido_redes_2026.sql`: 5 obras de 2026, última función de EL LOCO Y LA CAMISA, historia del grupo y 6 novedades. No toca las funciones de DISPARATE 12 y 13/12 ni de LA NONA 17/12 (son reales).
-  3. `supabase/data/20261209_edad_y_tecnica_obras.sql`.
-  4. El código ya lee `age_rating` y `technical_sheet` (admin de obras y /obras/[slug]). Si se publica antes de la migración no se rompe: muestra la obra sin edad ni ficha técnica (`isMissingColumnError` en `lib/queries/shared.ts`), y el admin guarda la obra si esos campos están vacíos o avisa que falta la migración.
-  Falta: la sinopsis y el género de EL LOCO Y LA CAMISA.
+- **Repo:** todo subido a origin/main hasta 1965ed2 (SQL de las redes, edad y ficha técnica de las obras) y deploy en Vercel hecho. `supabase/data/borrador-contenido-redes.md` queda fuera del repo a propósito (no commitearlo).
+- **Base al día (hecho y verificado en producción):** Matías aplicó en Supabase la migración `20261209210000_add_age_and_technical_sheet_to_works.sql`, `supabase/data/20261209_contenido_redes_2026.sql` y `supabase/data/20261209_edad_y_tecnica_obras.sql`. Antes ya estaba `20261209_escuelas_vienen_a_la_sala.sql`.
+- **Revisado en producción a 390px y 1366px (sin scroll horizontal ni imágenes rotas):**
+  - /obras muestra las 5 obras de 2026: DISPARATE y EL LOCO Y LA CAMISA en cartel; QUE QUEDE ENTRE NOSOTRAS, XARIVARI y LA NONA en archivo.
+  - Las 5 fichas tienen autor, dirección, elenco corregido, etiqueta de edad y ficha técnica.
+  - Funciones: DISPARATE 12 y 13/12, EL LOCO 12/12 en la Dirección de Cultura (entrada libre) y LA NONA 17/12 para escuelas.
+  - /nosotros tiene la historia nueva (4 párrafos).
+  - /novedades tiene las 6 novedades del borrador. XARIVARI usa el slug existente `xarivari-se-despidio-con-200-personas` y no quedó duplicada.
+- **Próximo paso 1 · Lista de reservados:** la propuesta de diseño ya está hecha: tabla `reservations` nueva (función, nombre, teléfono opcional, lugares, pagó, nota) con RLS solo para usuarios logueados, panel por función con lugares contra 60 y una vista para imprimir. **Espera la aprobación de Matías.** Cuando la apruebe: borrar la migración vieja `20260312230000_add_reservations_and_contact_messages.sql` (nunca se aplicó), escribir la nueva sin aplicarla y borrar el formulario público de reservas.
+- **Pendientes de contenido (consultar con Carlos):**
+  - Sinopsis y género de EL LOCO Y LA CAMISA. Hoy tiene un texto corto provisorio y "Comedia dramática".
+  - LA NONA dice "Inconveniente para menores" y está en "Archivo", pero tiene la función para escuelas del 17/12.
+  - El 12/12 a las 21:00 Carlos figura en las luces de DISPARATE y en el elenco de EL LOCO, en dos lugares a la vez.
+  - /novedades tiene 3 notas viejas que no están en el borrador ("Estreno: QUE QUEDE ENTRE NOSOTRAS", "XARIVARI: estreno con localidades agotadas", "LA NONA: función 14 y despedida"). Decidir si quedan.
+  - DISPARATE: "Edición de audio: Gerónimo Teijón" y "Producción" quedaron fuera de la ficha técnica, porque la técnica final del borrador reemplaza a la anterior.
+- **Para revisar:** /nosotros nombra "Biblioteca Cabrera, Falucho 780" en la historia y otra vez en el bloque "Nuestra sala" (dato repetido).
 - **Para decidir con afiches reales:** en /obras/[slug] a 390px el afiche de arriba queda recortado.
 
 ## Notas de entorno
