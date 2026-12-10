@@ -274,8 +274,10 @@ export async function getAdminWorkGallery(workId: string) {
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: true });
 
+  // Si la galería falla (por ejemplo, falta la tabla), el resto de la página sigue andando.
   if (error) {
-    throw error;
+    console.error("No se pudo leer la galería de la obra:", error.message);
+    return [];
   }
 
   return mapAdminGalleryRows(data);
@@ -290,8 +292,10 @@ export async function getAdminGroupGallery(groupInfoId: string) {
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: true });
 
+  // Si la galería falla (por ejemplo, falta la tabla), el resto de la página sigue andando.
   if (error) {
-    throw error;
+    console.error("No se pudo leer la galería del grupo:", error.message);
+    return [];
   }
 
   return mapAdminGalleryRows(data);
