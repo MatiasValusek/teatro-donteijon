@@ -14,7 +14,7 @@ import {
   AdminSelectField,
   AdminTextareaField,
 } from "@/components/admin/form-fields";
-import { toCommaSeparatedValue } from "@/components/admin/helpers";
+import { toCommaSeparatedValue, toTextareaValue } from "@/components/admin/helpers";
 
 type WorkFormProps = {
   work?: AdminWorkRow | null;
@@ -112,6 +112,15 @@ export function WorkForm({ work, saved = false }: WorkFormProps) {
           defaultValue={toCommaSeparatedValue(work?.cast)}
           hint="Ingresá los nombres separados por coma."
         />
+
+        <AdminTextareaField
+          name="technical_sheet"
+          label="Ficha técnica"
+          rows={4}
+          defaultValue={toTextareaValue(work?.technical_sheet)}
+          hint="Opcional. Un rol por renglón, por ejemplo: Luces: Carlos Teijón."
+          error={state.fieldErrors?.technical_sheet}
+        />
       </AdminFormSection>
 
       <AdminFormSection
@@ -127,6 +136,13 @@ export function WorkForm({ work, saved = false }: WorkFormProps) {
             defaultValue={work?.duration_minutes}
             error={state.fieldErrors?.duration_minutes}
             required
+          />
+          <AdminInputField
+            name="age_rating"
+            label="Edad recomendada"
+            defaultValue={work?.age_rating ?? ""}
+            hint="Opcional. Por ejemplo: Mayores de 13."
+            error={state.fieldErrors?.age_rating}
           />
           <AdminSelectField
             name="status"

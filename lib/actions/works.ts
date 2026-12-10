@@ -2,12 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect, unstable_rethrow } from "next/navigation";
+import { isMissingColumnError } from "@/lib/queries/shared";
 import type { DatabaseEnum } from "@/types/database";
 import type { AdminFormState } from "./form-state";
 import {
   ensureRequired,
   getBoolean,
   getInteger,
+  getLineList,
   getList,
   getMutationClient,
   getRequiredInteger,
@@ -29,6 +31,8 @@ function parseWorkPayload(formData: FormData) {
   const director = getString(formData, "director");
   const coverImageUrl = getStoredImageValue(formData, "cover_image_url");
   const cast = getList(formData, "cast");
+  const ageRating = getString(formData, "age_rating");
+  const technicalSheet = getLineList(formData, "technical_sheet");
   const featured = getBoolean(formData, "featured");
   const isPublished = getBoolean(formData, "is_published");
   const duration = getRequiredInteger(formData, "duration_minutes", { min: 1 });
@@ -66,8 +70,10 @@ function parseWorkPayload(formData: FormData) {
       duration_minutes: duration.value,
       status,
       author: author || null,
+      age_rating: ageRating || null,
       director,
       cast,
+      technical_sheet: technicalSheet,
       cover_image_url: coverImageUrl,
       featured,
       is_published: isPublished,
@@ -93,9 +99,42 @@ function workErrorState(error: unknown): AdminFormState {
     };
   }
 
+  if (isMissingColumnError(error as { code?: string })) {
+    return {
+      error:
+        "Para guardar la edad y la ficha técnica falta aplicar la migración en la base. Dejá esos campos vacíos o avisale a Matías.",
+    };
+  }
+
   return {
     error: message,
   };
+}
+
+type WorkPayload = ReturnType<typeof parseWorkPayload>["payload"];
+
+/**
+ * Sin la migración de edad y ficha técnica, la obra se guarda igual si esos
+ * campos están vacíos. Si se completaron, el error llega al formulario.
+ */
+async function saveWork(
+  payload: WorkPayload,
+  save: (values: Partial<WorkPayload>) => PromiseLike<{
+    data: { id: string; slug: string } | null;
+    error: { code?: string; message: string } | null;
+  }>,
+) {
+  const result = await save(payload);
+  const hasNewFields = Boolean(payload.age_rating) || payload.technical_sheet.length > 0;
+
+  if (isMissingColumnError(result.error) && !hasNewFields) {
+    const basePayload: Partial<WorkPayload> = { ...payload };
+    delete basePayload.age_rating;
+    delete basePayload.technical_sheet;
+    return save(basePayload);
+  }
+
+  return result;
 }
 
 export async function createWork(
@@ -110,13 +149,15 @@ export async function createWork(
 
   try {
     const client = await getMutationClient();
-    const { data, error } = await client
-      .from("works")
-      .insert(payload)
-      .select("id, slug")
-      .single();
+    const { data, error } = await saveWork(payload, (values) =>
+      client
+        .from("works")
+        .insert(values as WorkPayload)
+        .select("id, slug")
+        .single(),
+    );
 
-    if (error) {
+    if (error || !data) {
       return workErrorState(error);
     }
 
@@ -152,12 +193,14 @@ export async function updateWork(
 
   try {
     const client = await getMutationClient();
-    const { data, error } = await client
-      .from("works")
-      .update(payload)
-      .eq("id", id)
-      .select("id, slug")
-      .maybeSingle();
+    const { data, error } = await saveWork(payload, (values) =>
+      client
+        .from("works")
+        .update(values)
+        .eq("id", id)
+        .select("id, slug")
+        .maybeSingle(),
+    );
 
     if (error) {
       return workErrorState(error);

@@ -75,6 +75,7 @@ export type Database = {
       };
       works: {
         Row: {
+          age_rating: string | null;
           author: string | null;
           cast: string[];
           cover_image_url: string;
@@ -90,10 +91,12 @@ export type Database = {
           slug: string;
           sort_order: number;
           status: Database["public"]["Enums"]["work_status"];
+          technical_sheet: string[];
           title: string;
           updated_at: string;
         };
         Insert: {
+          age_rating?: string | null;
           author?: string | null;
           cast?: string[];
           cover_image_url: string;
@@ -109,6 +112,7 @@ export type Database = {
           slug: string;
           sort_order?: number;
           status?: Database["public"]["Enums"]["work_status"];
+          technical_sheet?: string[];
           title: string;
           updated_at?: string;
         };

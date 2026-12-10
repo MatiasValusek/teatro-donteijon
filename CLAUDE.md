@@ -59,6 +59,7 @@ Agregá acá cada decisión nueva, con la fecha.
 - 2026-12-09 · Footer: "Sala" y "Email" ocupan las dos columnas; a 1366px quedan Reservas | Instagram, Facebook | YouTube, Sala, Email.
 - 2026-12-09 · Links de Facebook y YouTube cargados en `data/site.ts`; aparecen en footer, /contacto y `sameAs` de los datos estructurados.
 - 2026-12-09 · Reglas de Carlos para el contenido: **solo se publican obras de 2026** (las anteriores no van); **entradas a $15.000, sin descuentos**; **único teléfono de reservas: 2314-610010** (no poner otros números).
+- 2026-12-09 · Obras: edad recomendada (`age_rating`, texto libre) como etiqueta en el encabezado de la ficha, junto a la duración; ficha técnica (`technical_sheet`, un rol por renglón: "Luces: Nombre") en el bloque "Ficha técnica". Las dos se editan en el admin de obras.
 - 2026-12-09 · Cargas de contenido: no se hacen a mano desde el admin. Claude las prepara como SQL en `supabase/data/` (primero un SELECT para ver el estado actual, después los UPDATE en `begin`/`commit`, siempre con WHERE por slug o id) y Matías las corre en el SQL Editor de Supabase. Claude no las aplica.
 
 ## Estado actual (actualizar al cerrar cada sesión)
@@ -68,7 +69,12 @@ Agregá acá cada decisión nueva, con la fecha.
 - **Repo:** todo subido a origin/main, incluidas las respuestas de Carlos (apertura y pago en "Antes de venir", escuelas que vienen a la sala, Artecon en uso de la sala, links de Facebook y YouTube) y el footer con "Sala" y "Email" a todo el ancho. Typecheck, lint y `npm run build` completo pasan en la compu. /contacto, inicio y footer revisados a 390px y 1366px con el build de producción.
 - **Base al día (hecho):** la corrección de escuelas está aplicada en Supabase y verificada en producción (c18c2e1, `supabase/data/20261209_escuelas_vienen_a_la_sala.sql`): subtítulo, párrafo 3 de la historia y párrafo 2 del manifiesto del grupo, descripción de LA NONA, autores de DISPARATE y LA NONA, y email en `group_info`. El bloque "Autor" ya se ve en las obras.
 - **Próximo paso 1 · Lista de reservados:** Carlos va a cargar las reservas en el panel. Falta el diseño (a definir con Matías). Base: preguntar antes; la migración `20260312230000_add_reservations_and_contact_messages.sql` existe pero las tablas no están activas.
-- **Próximo paso 2 · Contenido de las redes:** el SQL está escrito y **sin aplicar**: `supabase/data/20261209_contenido_redes_2026.sql` (5 obras de 2026, última función de EL LOCO Y LA CAMISA, historia del grupo, 6 novedades; desactiva las fechas de prueba del seed). Fuente: `supabase/data/borrador-contenido-redes.md`. Falta: la sinopsis y el género de EL LOCO Y LA CAMISA, y la migración para edad y ficha técnica (`works` no tiene esas columnas). Fotos con permiso de los integrantes; nada de caras de chicos.
+- **Próximo paso 2 · Contenido de las redes (escrito, SIN aplicar).** Fuente: `supabase/data/borrador-contenido-redes.md`. Orden para correrlo:
+  1. Migración `supabase/migrations/20261209210000_add_age_and_technical_sheet_to_works.sql` (`age_rating`, `technical_sheet` en `works`).
+  2. `supabase/data/20261209_contenido_redes_2026.sql`: 5 obras de 2026, última función de EL LOCO Y LA CAMISA, historia del grupo y 6 novedades. No toca las funciones de DISPARATE 12 y 13/12 ni de LA NONA 17/12 (son reales).
+  3. `supabase/data/20261209_edad_y_tecnica_obras.sql`.
+  4. El código ya lee `age_rating` y `technical_sheet` (admin de obras y /obras/[slug]). Si se publica antes de la migración no se rompe: muestra la obra sin edad ni ficha técnica (`isMissingColumnError` en `lib/queries/shared.ts`), y el admin guarda la obra si esos campos están vacíos o avisa que falta la migración.
+  Falta: la sinopsis y el género de EL LOCO Y LA CAMISA.
 - **Para decidir con afiches reales:** en /obras/[slug] a 390px el afiche de arriba queda recortado.
 
 ## Notas de entorno

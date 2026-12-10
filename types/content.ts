@@ -21,6 +21,8 @@ export type Work = {
   status: WorkStatus;
   /** Autor / dramaturgia (opcional). */
   author?: string | null;
+  /** Edad recomendada (opcional), por ejemplo "Mayores de 13". */
+  ageRating?: string | null;
   director: string;
   cast: string[];
   featured: boolean;

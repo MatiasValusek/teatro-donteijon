@@ -6,17 +6,17 @@
 --
 -- Qué hace:
 --   · Carga o actualiza las 5 obras de 2026 (por slug) y despublica cualquier otra obra.
---   · Agrega la última función de EL LOCO Y LA CAMISA.
---   · Desactiva las funciones de prueba que dejó el seed (DISPARATE 12 y 13/12, LA NONA 17/12).
+--   · Agrega la última función de EL LOCO Y LA CAMISA. No toca las demás funciones
+--     (DISPARATE 12 y 13/12 y LA NONA 17/12 son reales, confirmado por Carlos).
 --   · Reemplaza la historia del grupo (Nosotros).
 --   · Carga o actualiza las 6 novedades y despublica 3 viejas que se repiten o
 --     hablan de una gira por escuelas.
--- No borra nada: lo que sale de la web queda despublicado o inactivo.
+-- No borra nada: lo que sale de la web queda despublicado.
 -- No toca imágenes de filas que ya existen (pueden tener fotos subidas desde el admin).
 -- Fotos: nada de caras de chicos (taller infantil, funciones para escuelas).
 --
--- Quedan afuera porque works no tiene columnas para eso: edad recomendada y
--- ficha técnica (técnica, sonido, edición de audio, producción).
+-- La edad y la ficha técnica van aparte, en 20261209_edad_y_tecnica_obras.sql,
+-- que se corre después de la migración 20261209210000_add_age_and_technical_sheet_to_works.sql.
 
 
 -- =============================================================================
@@ -87,7 +87,7 @@ values
     'active',
     'Nelson Valente',
     'Carlos Teijón',
-    array['Carlos Teijón', 'María Vacareza', 'Marisol Inda', 'Andrés Solari', 'Charly Pacheco'],
+    array['Carlos Teijón', 'Elvira Vaccarezza', 'Marisol Inda', 'Andrés Solari', 'Charly Pacheco'],
     '/images/works/poster-el-loco-y-la-camisa.svg',
     false, true, 2
   ),
@@ -101,7 +101,7 @@ values
     'archive',
     'Duilio Lanzoni',
     'Carlos Teijón',
-    array['Cecilia Tobio', 'Claudia Ane', 'Alejandra Arcella', 'Norma Borgonio', 'Araceli Alfonzo'],
+    array['Cecilia Tobio', 'Claudia Ané', 'Alejandra Arcella', 'Norma Borgono', 'Araceli Alfonzo'],
     '/images/works/poster-que-quede-entre-nosotras.svg',
     false, true, 3
   ),
@@ -168,17 +168,6 @@ where lower(w.slug) = 'el-loco-y-la-camisa'
     where f.work_id = w.id and f.starts_at = '2026-12-12 21:00-03'::timestamptz
   );
 
--- Fechas de prueba del seed 0003: no son reales.
-update public.functions f
-set is_active = false
-from public.works w
-where w.id = f.work_id
-  and f.is_active = true
-  and (
-    (lower(w.slug) = 'disparate' and f.starts_at in ('2026-12-12 21:00-03'::timestamptz, '2026-12-13 21:00-03'::timestamptz))
-    or (lower(w.slug) = 'la-nona' and f.starts_at = '2026-12-17 09:00-03'::timestamptz)
-  );
-
 -- 3. Historia del grupo (Nosotros) ---------------------------------------------
 update public.group_info
 set history = array[
@@ -236,7 +225,7 @@ values
     'anuncio', false, true, '2026-08-30 12:00-03'
   ),
   (
-    'xarivari-cerro-con-200-personas',
+    'xarivari-se-despidio-con-200-personas', -- slug que ya existe en la base
     'XARIVARI cerró con 200 personas',
     'La despedida, gratuita, llenó la Dirección de Cultura.',
     E'La última función de XARIVARI fue gratuita y reunió a unas 200 personas en la Dirección de Cultura.\n\nGracias a la Municipalidad y a los más de 20 colaboradores que estuvieron en cada función.',

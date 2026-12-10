@@ -17,6 +17,7 @@ export function WorkHero({ work }: WorkHeroProps) {
             <div className="flex flex-wrap gap-2">
               <Badge variant="warm">{work.genre}</Badge>
               <Badge>{work.durationMinutes} min</Badge>
+              {work.ageRating ? <Badge>{work.ageRating}</Badge> : null}
               <Badge variant={work.status === "active" ? "active" : "archive"}>
                 {workStatusLabel[work.status]}
               </Badge>

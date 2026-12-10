@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { groupRowsBy } from "@/lib/queries/shared";
+import { groupRowsBy, isMissingColumnError } from "@/lib/queries/shared";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { resolveStorageImageUrl } from "@/lib/supabase/storage";
 import type { Work, WorkStatus } from "@/types/content";
@@ -7,8 +7,10 @@ import type { Work, WorkStatus } from "@/types/content";
 const WORK_LIST_COLUMNS =
   "id, slug, title, short_description, genre, duration_minutes, status, author, director, cast, cover_image_url, featured, sort_order, created_at";
 
-const WORK_DETAIL_COLUMNS =
+const WORK_DETAIL_BASE_COLUMNS =
   "id, slug, title, short_description, full_description, genre, duration_minutes, status, author, director, cast, cover_image_url, featured, sort_order, created_at";
+
+const WORK_DETAIL_COLUMNS = `${WORK_DETAIL_BASE_COLUMNS}, age_rating, technical_sheet`;
 
 const WORK_GALLERY_BASE_COLUMNS =
   "id, work_id, image_url, alt_text, sort_order, created_at";
@@ -32,6 +34,8 @@ type WorkListRow = {
 
 type WorkDetailRow = WorkListRow & {
   full_description: string;
+  age_rating?: string | null;
+  technical_sheet?: string[] | null;
 };
 
 type WorkGalleryRow = {
@@ -72,6 +76,8 @@ function mapWorkDetailRow(
   return {
     ...mapWorkListRow(row),
     fullDescription: row.full_description,
+    ageRating: row.age_rating?.trim() || null,
+    technicalSheet: row.technical_sheet ?? [],
     gallery: galleryRows.map((image) => ({
       src: resolveStorageImageUrl(image.image_url),
       alt: image.alt_text,
@@ -136,20 +142,30 @@ export const getWorkBySlug = cache(async (slug: string) => {
     return null;
   }
 
-  const { data: row, error } = await client
-    .from("works")
-    .select(WORK_DETAIL_COLUMNS)
-    .eq("slug", slug)
-    .eq("is_published", true)
-    .maybeSingle();
+  const findWork = (columns: string) =>
+    client
+      .from("works")
+      .select(columns)
+      .eq("slug", slug)
+      .eq("is_published", true)
+      .maybeSingle();
+
+  let { data, error } = await findWork(WORK_DETAIL_COLUMNS);
+
+  // Si todavía no está aplicada la migración de edad y ficha técnica, se muestra la obra sin esos datos.
+  if (isMissingColumnError(error)) {
+    ({ data, error } = await findWork(WORK_DETAIL_BASE_COLUMNS));
+  }
 
   if (error) {
     throw new Error("No se pudo obtener la obra solicitada.");
   }
 
-  if (!row) {
+  if (!data) {
     return null;
   }
+
+  const row = data as unknown as WorkDetailRow;
 
   const { data: galleryRows, error: galleryError } = await client
     .from("work_gallery")
@@ -163,7 +179,7 @@ export const getWorkBySlug = cache(async (slug: string) => {
   }
 
   return mapWorkDetailRow(
-    row as WorkDetailRow,
+    row,
     groupRowsBy(galleryRows ?? [], (galleryRow) => galleryRow.work_id).get(row.id) ??
       [],
   );

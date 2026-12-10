@@ -8,8 +8,10 @@ import {
   FUNCTIONS_COLUMNS,
   formatArgentinaDateTimeLabel,
   GROUP_INFO_COLUMNS,
+  isMissingColumnError,
   MEMBERS_COLUMNS,
   NEWS_POSTS_COLUMNS,
+  WORKS_BASE_COLUMNS,
   WORKS_COLUMNS,
 } from "@/lib/queries/shared";
 
@@ -51,37 +53,50 @@ export async function getAdminDashboardSummary() {
   };
 }
 
-export async function getAdminWorks() {
-  const client = await getAdminQueryClient();
-
-  const { data, error } = await client
-    .from("works")
-    .select(WORKS_COLUMNS)
-    .order("sort_order", { ascending: true })
-    .order("featured", { ascending: false })
-    .order("title", { ascending: true });
-
-  if (error) {
-    throw error;
-  }
-
-  return data ?? [];
+/** Completa edad y ficha técnica si la base todavía no tiene esas columnas. */
+function withWorkDefaults(row: Partial<AdminWorkRow>): AdminWorkRow {
+  return { age_rating: null, technical_sheet: [], ...row } as AdminWorkRow;
 }
 
-export async function getAdminWorkById(id: string) {
+export async function getAdminWorks(): Promise<AdminWorkRow[]> {
   const client = await getAdminQueryClient();
+  const listWorks = (columns: string) =>
+    client
+      .from("works")
+      .select(columns)
+      .order("sort_order", { ascending: true })
+      .order("featured", { ascending: false })
+      .order("title", { ascending: true });
 
-  const { data, error } = await client
-    .from("works")
-    .select(WORKS_COLUMNS)
-    .eq("id", id)
-    .maybeSingle();
+  let { data, error } = await listWorks(WORKS_COLUMNS);
+
+  if (isMissingColumnError(error)) {
+    ({ data, error } = await listWorks(WORKS_BASE_COLUMNS));
+  }
 
   if (error) {
     throw error;
   }
 
-  return data;
+  return ((data ?? []) as Partial<AdminWorkRow>[]).map(withWorkDefaults);
+}
+
+export async function getAdminWorkById(id: string): Promise<AdminWorkRow | null> {
+  const client = await getAdminQueryClient();
+  const findWork = (columns: string) =>
+    client.from("works").select(columns).eq("id", id).maybeSingle();
+
+  let { data, error } = await findWork(WORKS_COLUMNS);
+
+  if (isMissingColumnError(error)) {
+    ({ data, error } = await findWork(WORKS_BASE_COLUMNS));
+  }
+
+  if (error) {
+    throw error;
+  }
+
+  return data ? withWorkDefaults(data as Partial<AdminWorkRow>) : null;
 }
 
 export async function getAdminWorkOptions() {

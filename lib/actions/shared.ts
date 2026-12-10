@@ -41,6 +41,14 @@ export function getList(formData: FormData, key: string) {
     .filter(Boolean);
 }
 
+/** Lista de una entrada por renglón (las comas quedan dentro de cada entrada). */
+export function getLineList(formData: FormData, key: string) {
+  return getString(formData, key)
+    .split(/\r?\n/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
 export function getInteger(
   formData: FormData,
   key: string,

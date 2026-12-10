@@ -147,7 +147,19 @@ export const MEMBERS_COLUMNS =
   "id, name, role, bio, image_url, sort_order, is_active, created_at, updated_at";
 
 export const WORKS_COLUMNS =
+  "id, slug, title, short_description, full_description, genre, duration_minutes, status, author, age_rating, director, cast, technical_sheet, cover_image_url, featured, is_published, sort_order, created_at, updated_at";
+
+/** Las mismas columnas sin las de la migración 20261209210000 (edad y ficha técnica). */
+export const WORKS_BASE_COLUMNS =
   "id, slug, title, short_description, full_description, genre, duration_minutes, status, author, director, cast, cover_image_url, featured, is_published, sort_order, created_at, updated_at";
+
+/**
+ * La base todavía no tiene una columna que pide el código (migración sin aplicar).
+ * 42703: columna inexistente en un SELECT; PGRST204: columna desconocida en un INSERT/UPDATE.
+ */
+export function isMissingColumnError(error: { code?: string } | null | undefined) {
+  return error?.code === "42703" || error?.code === "PGRST204";
+}
 
 export const PUBLIC_WORKS_COLUMNS =
   "id, slug, title, short_description, full_description, genre, duration_minutes, status, author, director, cast, cover_image_url, featured";
